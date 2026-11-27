@@ -1,207 +1,594 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mewat Connect Admin</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mewat Connect Admin Panel</title>
+
 <style>
-:root{--bg:#04261c;--bg2:#0a4a36;--em:#12805a;--gold:#f2c85b;--gold2:#a9781f;--tx:#f4efdc;--mut:#a9c4b5;--red:#e0584f;--card:rgba(14,74,54,.55)}
-*{box-sizing:border-box;margin:0}html,body{height:100%}
-body{font:15px/1.45 Georgia,'Segoe UI',serif;color:var(--tx);background:radial-gradient(1200px 700px at 20% -10%,#12805a55,transparent),radial-gradient(900px 600px at 100% 100%,#a9781f33,transparent),var(--bg);overflow-x:hidden}
-button,input,select,textarea{font:inherit;color:inherit}
-.gold{background:linear-gradient(180deg,#fff2b8,var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.card{background:linear-gradient(160deg,rgba(255,255,255,.12),var(--card));border:1px solid rgba(242,200,91,.55);border-radius:18px;box-shadow:0 14px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 8px rgba(0,0,0,.25);backdrop-filter:blur(8px);padding:16px}
-.btn{cursor:pointer;border:1px solid #6b4a0e;border-radius:12px;padding:9px 16px;font-weight:700;color:#2b1c00;background:linear-gradient(180deg,#ffe58f,var(--gold) 50%,#c8922c);box-shadow:0 4px 0 #7a5410,0 8px 14px rgba(0,0,0,.4),inset 0 1px 0 #fff8;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7a5410,0 3px 6px rgba(0,0,0,.4)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.em{color:var(--tx);border-color:#04261c;background:linear-gradient(180deg,#27a778,var(--em) 55%,#0a5a40);box-shadow:0 4px 0 #04261c,0 8px 14px rgba(0,0,0,.4),inset 0 1px 0 #fff4}
-.btn.red{color:#fff;border-color:#4a0f0a;background:linear-gradient(180deg,#f0786f,var(--red) 55%,#a02a22);box-shadow:0 4px 0 #4a0f0a,0 8px 14px rgba(0,0,0,.4)}
-.btn.sm{padding:5px 10px;font-size:13px}
-input,select,textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(242,200,91,.45);background:rgba(2,24,17,.7);box-shadow:inset 0 3px 6px rgba(0,0,0,.5);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}option{background:#04261c}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-#app{display:none;min-height:100%}
-aside{position:fixed;inset:0 auto 0 0;width:250px;z-index:30;padding:14px;background:linear-gradient(180deg,#0a4a36,#04261c);border-right:2px solid var(--gold2);box-shadow:8px 0 24px rgba(0,0,0,.5);overflow-y:auto;transition:transform .25s}
-.brand{display:flex;gap:10px;align-items:center;margin-bottom:14px;font-size:18px;font-weight:700}
-.nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;margin:5px 0;border-radius:12px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--tx)}
-.nav:hover{background:rgba(255,255,255,.08)}
-.nav.on{border-color:var(--gold);background:linear-gradient(160deg,rgba(242,200,91,.28),rgba(18,128,90,.35));box-shadow:inset 0 1px 0 #fff3,0 4px 10px rgba(0,0,0,.4)}
-.gem{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;clip-path:polygon(50% 0,100% 28%,100% 72%,50% 100%,0 72%,0 28%);background:linear-gradient(145deg,#ffe58f,#a9781f);font-size:16px}
-.gem i{display:grid;place-items:center;width:28px;height:28px;font-style:normal;clip-path:inherit;background:linear-gradient(145deg,#27a778,#06382a)}
-main{margin-left:250px;padding:18px;padding-bottom:90px;max-width:1300px}
-.top{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
-.top h1{font-size:24px;flex:1;min-width:150px}
-#burger{display:none}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.stat{text-align:center;transition:transform .2s}.stat:hover{transform:translateY(-4px) rotateX(4deg)}
-.stat b{display:block;font-size:30px;margin-top:6px}.stat small{color:var(--mut)}
-.posts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.post img{width:100%;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--gold2);background:#02180f}
-.noimg{height:150px;border-radius:12px;display:grid;place-items:center;font-size:40px;background:#02180f;border:1px dashed var(--gold2)}
-.post h3{margin:8px 0 4px;font-size:17px;word-break:break-word}
-.post p{color:var(--mut);font-size:13px;max-height:58px;overflow:hidden;word-break:break-word}
-.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;margin:6px 4px 0 0;border:1px solid var(--gold);background:rgba(0,0,0,.3)}
-.s-approved{border-color:#4fe0a0;color:#8dffc8}.s-pending{color:var(--gold)}.s-rejected{border-color:var(--red);color:#ff9d96}
-.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.bar{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:14px}
-.row2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-#toasts{position:fixed;top:12px;right:12px;left:12px;z-index:99;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
-.toast{pointer-events:auto;max-width:380px;padding:11px 14px;border-radius:12px;border:1px solid var(--gold);background:#06382a;box-shadow:0 8px 20px #000a;animation:in .25s}
-.toast.err{border-color:var(--red);background:#3a1210}@keyframes in{from{opacity:0;transform:translateY(-10px)}}
-.modal{position:fixed;inset:0;z-index:60;background:rgba(0,10,6,.75);display:grid;place-items:center;padding:12px;overflow-y:auto}
-.modal .card{width:100%;max-width:560px;max-height:94vh;overflow-y:auto;background:linear-gradient(160deg,#0f5d43,#06382a)}
-.prog{height:10px;border-radius:9px;background:#02180f;overflow:hidden;margin-top:6px;border:1px solid var(--gold2)}.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--gold2),#fff2b8)}
-.prev{max-width:100%;max-height:180px;border-radius:12px;margin-top:8px;border:1px solid var(--gold2)}
-.loader{width:46px;height:46px;margin:30px auto;clip-path:polygon(50% 0,100% 28%,100% 72%,50% 100%,0 72%,0 28%);background:conic-gradient(var(--gold),var(--em),var(--gold));animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-#login{min-height:100%;display:grid;place-items:center;padding:16px}#login .card{width:100%;max-width:380px;padding:26px}
-#bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0a4a36,#04261c);border-top:2px solid var(--gold2);justify-content:space-around}
-#bnav button{background:none;border:0;cursor:pointer;font-size:11px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mut)}#bnav button.on{color:var(--gold)}
-#shade{display:none;position:fixed;inset:0;z-index:25;background:#0008}
-@media(max-width:860px){aside{transform:translateX(-105%)}aside.open{transform:none}aside.open~#shade{display:block}main{margin-left:0;padding:12px 12px 90px}#burger{display:inline-block}#bnav{display:flex}.grid{grid-template-columns:repeat(2,1fr)}.top h1{font-size:20px}}
-@media(max-width:360px){.posts{grid-template-columns:1fr}.stat b{font-size:24px}}
-</style></head><body>
-<div id="toasts"></div>
-<div id="boot"><div class="loader"></div></div>
-<section id="login" style="display:none"><form class="card" id="lf"><div style="text-align:center"><span class="gem" style="width:64px;height:64px;font-size:28px"><i style="width:54px;height:54px">🛡️</i></span><h1 class="gold" style="margin:8px 0 2px">Mewat Connect</h1><small style="color:var(--mut)">Admin Realm · Sign in</small></div>
-<label>Admin email</label><input type="email" id="em" required autocomplete="username">
-<label>Password</label><input type="password" id="pw" required autocomplete="current-password">
-<button class="btn" id="lb" style="width:100%;margin-top:18px">Enter the Realm</button></form></section>
-<div id="app"><aside id="side"><div class="brand"><span class="gem"><i>🛡️</i></span><span class="gold">Mewat Connect</span></div>
-<label>Application</label><select id="appsel"></select><div id="navs" style="margin-top:8px"></div></aside><div id="shade"></div>
-<main><div class="top"><button class="btn sm" id="burger" aria-label="Menu">☰</button><h1 class="gold" id="ttl"></h1><button class="btn em sm" id="rf">⟳ Refresh</button></div><div id="view"></div></main>
-<nav id="bnav"></nav></div>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101a18;color:#f4f4e9;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#172923;padding:17px 20px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #b8954b
+}
+header h2{margin:0;color:#e9c878;font-size:20px}
+button{
+ border:0;border-radius:8px;padding:11px 15px;
+ background:#c39a4b;color:#172018;
+ font-weight:bold;cursor:pointer
+}
+button:hover{opacity:.85}
+input,textarea,select{
+ width:100%;padding:12px;margin:7px 0 14px;
+ border:1px solid #53685e;border-radius:8px;
+ background:#1c2b25;color:white;font-size:15px
+}
+textarea{min-height:100px;resize:vertical}
+label{font-size:13px;color:#d8c58e}
+.container{max-width:1100px;margin:auto;padding:18px}
+.card{
+ background:#1b2a24;border:1px solid #34483e;
+ border-radius:12px;padding:17px;margin-bottom:15px
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px
+}
+.stat{
+ background:#263b30;border-radius:10px;padding:17px;
+ border:1px solid #52664f
+}
+.stat h3{font-size:26px;margin:8px 0;color:#f1ce78}
+.stat p{margin:0;color:#c4d0c5}
+.nav{
+ display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px
+}
+.nav button{background:#30463a;color:white}
+.nav button.active{background:#c39a4b;color:#172018}
+.hidden{display:none!important}
+.post{
+ background:#22342b;padding:14px;border-radius:10px;
+ margin:12px 0;border:1px solid #415849
+}
+.post img{
+ width:100%;max-height:200px;object-fit:cover;
+ border-radius:8px;margin-bottom:10px
+}
+.post h3{margin:5px 0;color:#f0d18a}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.actions button{padding:9px 12px}
+.green{background:#34865c;color:white}
+.red{background:#a94343;color:white}
+.blue{background:#3b7199;color:white}
+.gray{background:#59645e;color:white}
+#loginBox{max-width:400px;margin:70px auto;padding:22px}
+small{color:#b8c7bc}
+#message{padding:10px;border-radius:8px;margin-bottom:12px}
+.success{background:#245d3c}
+.error{background:#702f2f}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr 1fr}
+ header h2{font-size:16px}
+ .container{padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h2>🌿 Mewat Connect Admin</h2>
+ <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+</header>
+
+<div id="loginBox" class="card">
+ <h2 style="color:#e9c878">Admin Login</h2>
+ <p><small>Mewat Connect: Community</small></p>
+
+ <label>Email Address</label>
+ <input id="email" type="email" placeholder="Admin email">
+
+ <label>Password</label>
+ <input id="password" type="password" placeholder="Password">
+
+ <button style="width:100%" onclick="login()">Login</button>
+ <p id="loginMessage"></p>
+</div>
+
+<div id="app" class="hidden">
+ <div class="container">
+
+  <div id="message" class="hidden"></div>
+
+  <div class="nav">
+   <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+   <button onclick="showPage('create',this)">Add Post</button>
+   <button onclick="showPage('manage',this)">Manage Posts</button>
+   <button onclick="showPage('pending',this)">Pending</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard">
+   <div class="card">
+    <h2 style="color:#e9c878">Dashboard</h2>
+    <p>Mewat Connect: Community</p>
+    <small>App ID: mewat_connect</small>
+   </div>
+
+   <div class="grid">
+    <div class="stat">
+     <p>Total Posts</p><h3 id="totalCount">0</h3>
+    </div>
+    <div class="stat">
+     <p>Pending Posts</p><h3 id="pendingCount">0</h3>
+    </div>
+    <div class="stat">
+     <p>Approved Posts</p><h3 id="approvedCount">0</h3>
+    </div>
+    <div class="stat">
+     <p>Rejected Posts</p><h3 id="rejectedCount">0</h3>
+    </div>
+   </div>
+
+   <div class="card" style="margin-top:15px">
+    <button onclick="loadPosts()">Refresh Dashboard</button>
+   </div>
+  </section>
+
+  <!-- CREATE POST -->
+  <section id="create" class="hidden">
+   <div class="card">
+    <h2 id="formHeading" style="color:#e9c878">Create New Post</h2>
+
+    <form id="postForm">
+     <input type="hidden" id="editId">
+
+     <label>Post Title</label>
+     <input id="title" required placeholder="Enter post title">
+
+     <label>Description</label>
+     <textarea id="description" required placeholder="Write post description"></textarea>
+
+     <label>Category</label>
+     <select id="category">
+      <option value="News">News</option>
+      <option value="Community">Community</option>
+      <option value="Jobs">Jobs</option>
+      <option value="Education">Education</option>
+      <option value="Business">Business</option>
+      <option value="Events">Events</option>
+      <option value="Help">Help</option>
+      <option value="Other">Other</option>
+     </select>
+
+     <label>Area / Location</label>
+     <input id="area" placeholder="Example: Nuh, Punhana, Taoru">
+
+     <label>Image URL</label>
+     <input id="imageUrl" type="url" placeholder="https://example.com/image.jpg">
+
+     <label>Status</label>
+     <select id="status">
+      <option value="pending">Pending</option>
+      <option value="approved">Approved</option>
+      <option value="rejected">Rejected</option>
+     </select>
+
+     <button type="submit" id="saveBtn">Save Post</button>
+     <button type="button" class="gray" onclick="resetForm()">Clear</button>
+    </form>
+   </div>
+  </section>
+
+  <!-- MANAGE POSTS -->
+  <section id="manage" class="hidden">
+   <div class="card">
+    <h2 style="color:#e9c878">Manage Posts</h2>
+
+    <input id="searchBox" placeholder="Search title, category or area..." oninput="renderPosts()">
+
+    <select id="filterStatus" onchange="renderPosts()">
+     <option value="">All Status</option>
+     <option value="pending">Pending</option>
+     <option value="approved">Approved</option>
+     <option value="rejected">Rejected</option>
+    </select>
+
+    <button onclick="loadPosts()">Refresh Posts</button>
+   </div>
+
+   <div id="postsList"></div>
+  </section>
+
+  <!-- PENDING POSTS -->
+  <section id="pending" class="hidden">
+   <div class="card">
+    <h2 style="color:#e9c878">Pending Posts</h2>
+    <p>Posts waiting for admin approval.</p>
+   </div>
+   <div id="pendingList"></div>
+  </section>
+
+ </div>
+</div>
+
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,query,where,orderBy,limit,startAfter,getDocs,addDoc,updateDoc,deleteDoc,doc,serverTimestamp,getCountFromServer}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// Apna Firebase config yahan daalein:
-const firebaseConfig={apiKey:"AIzaSyB6qjtZkTSZNnx2an59FXLq13sCHrYPH8w",authDomain:"mewat-connect-community.firebaseapp.com",projectId:"mewat-connect-community",storageBucket:"mewat-connect-community.firebasestorage.app",messagingSenderId:"46913709556",appId:"1:46913709556:web:e0a57f568276b9104245a1"};
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-// Cloudflare Worker URL set hai:
-const IMAGE_UPLOAD_ENDPOINT="https://mewat-image-proxy.alhaqapp-official.workers.dev";
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-const APPS=[["mewat_connect","Mewat Connect: Community"],["mewat_news","Mewat News"],["mewat_jobs","Mewat Jobs"],["mewat_directory","Mewat Directory"],["mewat_blood","Mewat Blood Connect"],["mewat_market","Mewat Buy & Sell"]];
-const CATS=[["news","News","📜"],["directory","Directory","🏰"],["jobs","Jobs","⚔️"],["blood","Blood","🩸"],["buy_sell","Buy & Sell","💰"]];
-const AREAS=["All Mewat","Nuh","Punhana","Ferozepur Jhirka","Taoru","Hathin"],STAT=["pending","approved","rejected"],PAGE=12;
-const NAV=[["dash","Dashboard","🏠"],["create","Create Post","✒️"],["manage","Manage Posts","📚"],["pending","Pending Posts","⏳"],["approved","Approved Posts","✅"],["rejected","Rejected Posts","🚫"],["apps","App Management","🗺️"],["images","Image Management","🖼️"],["settings","Settings","⚙️"],["logout","Logout","🚪"]];
-const BN=["dash","create","manage","pending"];
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),posts=collection(db,"posts");
-const $=s=>document.querySelector(s);
-const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(n==="class")e.className=v;else if(v!==false&&v!=null)e.setAttribute(n,v)}k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c??"")));return e};
-const toast=(m,err)=>{const t=h("div",{class:"toast"+(err?" err":"")},m);$("#toasts").append(t);setTimeout(()=>t.remove(),4500)};
-const fbErr=e=>({"permission-denied":"Permission denied (not an admin or rules block it).","unavailable":"Network error. Check connection.","failed-precondition":"A Firestore index is required; see browser console for the link.","auth/invalid-credential":"Wrong email or password.","auth/too-many-requests":"Too many attempts. Try later.","auth/network-request-failed":"Network error."}[e.code?.replace("firestore/","")]||e.message||"Something went wrong");
-let appId="mewat_connect",route="dash",busy=false,isAdminOk=false;
-const modal=(title,body)=>{const m=h("div",{class:"modal",onclick:e=>e.target===m&&m.remove()},h("div",{class:"card"},h("div",{class:"top"},h("h2",{class:"gold",style:"flex:1"},title),h("button",{class:"btn sm red",onclick:()=>m.remove()},"✕")),body));document.body.append(m);return m};
-const confirmBox=(msg,ok)=>{const m=modal("Confirm",h("div",{},h("p",{},msg),h("div",{class:"acts"},h("button",{class:"btn red",onclick:async()=>{m.remove();await ok()}},"Yes, delete"),h("button",{class:"btn",onclick:()=>m.remove()},"Cancel"))))};
-const cnt=async(...c)=>(await getCountFromServer(query(posts,where("appId","==",appId),...c))).data().count;
-const sel=(opts,val,id)=>{const s=h("select",{id},opts.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return h("option",{value:v},l)}));s.value=val;return s};
-const fmt=p=>p.createdAt?.toDate?p.createdAt.toDate().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"—";
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ addDoc,
+ updateDoc,
+ deleteDoc,
+ doc,
+ serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// ---------- Auth ----------
-$("#lf").addEventListener("submit",async e=>{e.preventDefault();const b=$("#lb");b.disabled=true;
-try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value);toast("Welcome back, admin!")}catch(x){toast(fbErr(x),1)}b.disabled=false});
-const logout=async()=>{await signOut(auth);toast("Signed out")};
-onAuthStateChanged(auth,async u=>{$("#boot").style.display="none";
-if(!u){$("#app").style.display="none";$("#login").style.display="grid";isAdminOk=false;return}
-try{await getDocs(query(posts,where("appId","==","mewat_connect"),where("status","==","pending"),limit(1)));isAdminOk=true}
-catch(e){isAdminOk=false;toast("This account is not an authorized admin.",1);await signOut(auth);return}
-$("#login").style.display="none";$("#app").style.display="block";go(route)});
 
-// ---------- Shell ----------
-$("#appsel").append(...APPS.map(([v,l])=>h("option",{value:v},l)));
-$("#appsel").onchange=e=>{appId=e.target.value;go(route)};
-$("#navs").append(...NAV.map(([k,l,i])=>h("button",{class:"nav","data-k":k,onclick:()=>go(k)},h("span",{class:"gem"},h("i",{},i)),l)));
-$("#bnav").append(...BN.map(k=>{const n=NAV.find(x=>x[0]===k);return h("button",{"data-k":k,onclick:()=>go(k)},h("span",{style:"font-size:20px"},n[2]),n[1].split(" ")[0])}),h("button",{onclick:()=>$("#side").classList.add("open")},h("span",{style:"font-size:20px"},"☰"),"More"));
-$("#burger").onclick=()=>$("#side").classList.toggle("open");$("#shade").onclick=()=>$("#side").classList.remove("open");
-$("#rf").onclick=()=>go(route);
-function go(k){if(k==="logout")return logout();route=k;$("#side").classList.remove("open");
-document.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
-$("#ttl").textContent=NAV.find(n=>n[0]===k)[1]+" · "+APPS.find(a=>a[0]===appId)[1];
-const v=$("#view");v.replaceChildren(h("div",{class:"loader"}));
-const R={dash:dashboard,create:()=>createView(v),manage:()=>manage(v,""),pending:()=>manage(v,"pending"),approved:()=>manage(v,"approved"),rejected:()=>manage(v,"rejected"),apps:appsView,images:imagesView,settings:settings};
-Promise.resolve(R[k](v)).catch(e=>{v.replaceChildren(h("div",{class:"card"},"Error: "+fbErr(e)));console.error(e)})}
+/* FIREBASE CONFIG */
 
-// ---------- Dashboard ----------
-async function dashboard(v){
-const items=[["Total Posts","📦",[]],["Approved","✅",[where("status","==","approved")]],["Pending","⏳",[where("status","==","pending")]],["Rejected","🚫",[where("status","==","rejected")]],...CATS.map(c=>[c[1],c[2],[where("category","==",c[0])]])];
-const n=await Promise.all(items.map(i=>cnt(...i[2])));
-v.replaceChildren(h("div",{class:"grid"},items.map((it,i)=>h("div",{class:"card stat"},h("span",{class:"gem",style:"width:48px;height:48px;font-size:22px"},h("i",{style:"width:40px;height:40px"},it[1])),h("b",{class:"gold"},String(n[i])),h("small",{},it[0])))))}
+const firebaseConfig = {
+ apiKey: "AIzaSyCD7oYAHtMY9PYA0Pd1iUXP4TZzcbcojSY",
+ authDomain: "mewat-connect-community.firebaseapp.com",
+ projectId: "mewat-connect-community",
+ storageBucket: "mewat-connect-community.firebasestorage.app",
+ messagingSenderId: "46913709556",
+ appId: "1:46913709556:web:e0a57f568276b9104245a1",
+ measurementId: "G-0XNNWZL0Z6"
+};
 
-// ---------- Post form (create/edit) ----------
-function postForm(p,done){
-const f=h("form",{novalidate:""});let sending=false;
-const F={category:sel(CATS.map(c=>[c[0],c[1]]),p?.category||"news"),area:sel(AREAS,p?.area||"All Mewat"),status:sel(STAT,p?.status||"approved"),
-title:h("input",{maxlength:150,value:p?.title||"",required:""}),description:h("textarea",{rows:5,maxlength:5000,required:""}),
-phone:h("input",{type:"tel",maxlength:20,value:p?.phone||""}),whatsapp:h("input",{type:"tel",maxlength:20,value:p?.whatsapp||""}),imageUrl:h("input",{type:"url",maxlength:600,placeholder:"https://…",value:p?.imageUrl||""})};
-F.description.value=p?.description||"";
-const file=h("input",{type:"file",accept:"image/jpeg,image/png,image/webp"}),bar=h("div"),pr=h("div",{class:"prog",style:"display:none"},bar),prev=h("img",{class:"prev",alt:"Preview",style:p?.imageUrl?"":"display:none",src:p?.imageUrl||""}),save=h("button",{class:"btn",type:"submit"},p?"Save Changes":"Publish Post");
-const showPrev=u=>{if(/^https?:\/\//.test(u)){prev.src=u;prev.style.display="block"}else prev.style.display="none"};
-F.imageUrl.oninput=()=>showPrev(F.imageUrl.value.trim());
-file.onchange=async()=>{const x=file.files[0];if(!x)return;
-if(!["image/jpeg","image/png","image/webp"].includes(x.type))return toast("Only JPG, JPEG, PNG, WEBP allowed",1),file.value="";
-if(x.size>5*1024*1024)return toast("Image must be under 5 MB",1),file.value="";
-showPrev(URL.createObjectURL(x));save.disabled=true;pr.style.display="block";bar.style.width="0";
-try{F.imageUrl.value=await upload(x,pc=>bar.style.width=pc+"%");toast("Image uploaded");showPrev(F.imageUrl.value)}catch(e){toast(e.message,1);prev.style.display="none"}
-save.disabled=false;pr.style.display="none"};
-const fld=(l,e)=>[h("label",{},l),e];
-f.append(h("div",{class:"row2"},fld("Application",h("input",{value:APPS.find(a=>a[0]===(p?.appId||appId))[1],disabled:""})),fld("Category",F.category),fld("Area",F.area),fld("Status",F.status)),
-...fld("Title *",F.title),...fld("Description *",F.description),h("div",{class:"row2"},fld("Phone",F.phone),fld("WhatsApp",F.whatsapp)),
-...fld("Upload image (JPG/PNG/WEBP, max 5 MB)",file),pr,...fld("Or direct image URL",F.imageUrl),prev,h("div",{class:"acts",style:"margin-top:16px"},save));
-f.onsubmit=async e=>{e.preventDefault();if(sending||busy)return;
-const d={category:F.category.value,area:F.area.value,title:F.title.value.trim(),description:F.description.value.trim(),phone:F.phone.value.trim(),whatsapp:F.whatsapp.value.trim(),imageUrl:F.imageUrl.value.trim(),status:F.status.value};
-if(d.title.length<3)return toast("Title needs at least 3 characters",1);if(d.description.length<5)return toast("Description needs at least 5 characters",1);
-if(d.phone&&!/^[+\d][\d\s-]{6,18}$/.test(d.phone))return toast("Invalid phone number",1);if(d.whatsapp&&!/^[+\d][\d\s-]{6,18}$/.test(d.whatsapp))return toast("Invalid WhatsApp number",1);
-if(d.imageUrl&&!/^https:\/\/\S+$/.test(d.imageUrl))return toast("Image URL must start with https://",1);
-sending=busy=true;save.disabled=true;save.textContent="Saving…";
-try{if(p){await updateDoc(doc(db,"posts",p.id),d);toast("Post updated")}else{await addDoc(posts,{appId,...d,createdAt:serverTimestamp()});toast("Post published!");f.reset();prev.style.display="none"}done&&done()}
-catch(x){toast(fbErr(x),1)}sending=busy=false;save.disabled=false;save.textContent=p?"Save Changes":"Publish Post"};
-return f}
-function upload(file,onp){return new Promise((res,rej)=>{if(IMAGE_UPLOAD_ENDPOINT.startsWith("YOUR_"))return rej(new Error("Set IMAGE_UPLOAD_ENDPOINT first"));
-auth.currentUser.getIdToken().then(t=>{const x=new XMLHttpRequest(),fd=new FormData();fd.append("file",file);x.open("POST",IMAGE_UPLOAD_ENDPOINT);x.setRequestHeader("Authorization","Bearer "+t);
-x.upload.onprogress=e=>e.lengthComputable&&onp(Math.round(e.loaded/e.total*100));x.onerror=()=>rej(new Error("Network error during upload"));
-x.onload=()=>{try{const j=JSON.parse(x.responseText);j.success&&j.imageUrl?res(j.imageUrl):rej(new Error(j.error||"Upload failed"))}catch{rej(new Error("Bad upload response"))}};x.send(fd)}).catch(()=>rej(new Error("Auth error")))})}
-const createView=v=>v.replaceChildren(h("div",{class:"card",style:"max-width:720px"},postForm(null)));
 
-// ---------- Manage ----------
-async function manage(v,fixed){
-const S={status:fixed,cat:"",area:"",q:"",page:0,cur:[]};let docs=[],hasNext=false;
-const q=h("input",{placeholder:"🔍 Search title/description…"}),
-cs=sel([["","All categories"],...CATS.map(c=>[c[0],c[1]])],""),as=sel([["","All areas"],...AREAS],""),ss=fixed?null:sel([["","All statuses"],...STAT],""),
-list=h("div",{class:"posts"}),pg=h("div",{class:"acts",style:"justify-content:center;margin-top:16px"});
-const prevB=h("button",{class:"btn sm",onclick:()=>{S.page--;load()}},"◀ Prev"),nextB=h("button",{class:"btn sm",onclick:()=>{S.page++;load()}},"Next ▶"),lbl=h("span",{style:"align-self:center"});
-pg.append(prevB,lbl,nextB);
-v.replaceChildren(h("div",{class:"card bar"},q,cs,as,ss||""),list,pg);
-const reset=()=>{S.page=0;S.cur=[];S.cat=cs.value;S.area=as.value;if(ss)S.status=ss.value;load()};
-[cs,as,ss].forEach(s=>s&&(s.onchange=reset));q.oninput=()=>{S.q=q.value.toLowerCase().trim();draw()};
-async function load(){list.replaceChildren(h("div",{class:"loader"}));
-const c=[where("appId","==",appId)];if(S.status)c.push(where("status","==",S.status));if(S.cat)c.push(where("category","==",S.cat));if(S.area)c.push(where("area","==",S.area));
-c.push(orderBy("createdAt","desc"));if(S.page>0)c.push(startAfter(S.cur[S.page-1]));c.push(limit(PAGE+1));
-try{const s=await getDocs(query(posts,...c));docs=s.docs.slice(0,PAGE);hasNext=s.docs.length>PAGE;S.cur[S.page]=docs[docs.length-1];draw()}
-catch(e){list.replaceChildren(h("div",{class:"card"},fbErr(e)));console.error(e)}}
-function draw(){const rows=docs.map(d=>({id:d.id,...d.data()})).filter(p=>!S.q||(p.title+" "+p.description).toLowerCase().includes(S.q));
-list.replaceChildren(...(rows.length?rows.map(card):[h("div",{class:"card"},"No posts found.")]));
-prevB.disabled=S.page===0;nextB.disabled=!hasNext;lbl.textContent="Page "+(S.page+1)}
-const setSt=async(p,s)=>{try{await updateDoc(doc(db,"posts",p.id),{status:s});toast("Post "+s);load()}catch(e){toast(fbErr(e),1)}};
-function card(p){const cat=CATS.find(c=>c[0]===p.category);
-const img=p.imageUrl?h("img",{src:p.imageUrl,alt:"",loading:"lazy",decoding:"async",referrerpolicy:"no-referrer",onerror:e=>e.target.replaceWith(h("div",{class:"noimg"},"🖼️"))}):h("div",{class:"noimg"},cat?cat[2]:"📜");
-return h("div",{class:"card post"},img,h("h3",{},p.title),h("p",{},p.description),h("span",{class:"badge"},cat?cat[1]:p.category),h("span",{class:"badge"},"📍 "+p.area),h("span",{class:"badge s-"+p.status},p.status),h("span",{class:"badge"},"🗓 "+fmt(p)),
-h("div",{class:"acts"},h("button",{class:"btn sm em",onclick:()=>view(p)},"View"),h("button",{class:"btn sm",onclick:()=>{const m=modal("Edit Post",postForm(p,()=>{m.remove();load()}))}},"Edit"),
-p.status!=="approved"?h("button",{class:"btn sm em",onclick:()=>setSt(p,"approved")},"Approve"):"",p.status!=="rejected"?h("button",{class:"btn sm red",onclick:()=>setSt(p,"rejected")},"Reject"):"",
-h("button",{class:"btn sm red",onclick:()=>confirmBox('Delete "'+p.title+'" permanently?',async()=>{try{await deleteDoc(doc(db,"posts",p.id));toast("Post deleted");load()}catch(e){toast(fbErr(e),1)}})},"Delete")))}
-function view(p){modal("View Post",h("div",{class:"post"},p.imageUrl?h("img",{src:p.imageUrl,alt:"",referrerpolicy:"no-referrer"}):"",h("h3",{},p.title),h("p",{style:"max-height:none;white-space:pre-wrap"},p.description),h("span",{class:"badge"},p.category),h("span",{class:"badge"},p.area),h("span",{class:"badge s-"+p.status},p.status),h("span",{class:"badge"},fmt(p)),
-h("p",{},"📞 "+(p.phone||"—")+"   💬 "+(p.whatsapp||"—"))))}
-await load()}
+/* APP SETTINGS */
 
-// ---------- Apps / Images / Settings ----------
-async function appsView(v){const n=await Promise.all(APPS.map(async a=>{const c=q=>getCountFromServer(query(posts,where("appId","==",a[0]),...q)).then(r=>r.data().count);return[await c([]),await c([where("status","==","pending")])]}));
-v.replaceChildren(h("div",{class:"posts"},APPS.map((a,i)=>h("div",{class:"card"},h("h3",{class:"gold"},a[1]),h("small",{style:"color:var(--mut)"},"ID: "+a[0]),h("p",{},n[i][0]+" posts · "+n[i][1]+" pending"),
-h("div",{class:"acts"},h("button",{class:"btn sm"+(a[0]===appId?" em":""),onclick:()=>{appId=a[0];$("#appsel").value=a[0];toast("Selected "+a[1]);go("apps")}},a[0]===appId?"✓ Selected":"Select"),h("button",{class:"btn sm em",onclick:()=>{appId=a[0];$("#appsel").value=a[0];go("manage")}},"Manage posts"))))))}
-async function imagesView(v){const out=h("div"),file=h("input",{type:"file",accept:"image/jpeg,image/png,image/webp"}),bar=h("div"),pr=h("div",{class:"prog",style:"display:none"},bar),res=h("div");
-file.onchange=async()=>{const x=file.files[0];if(!x)return;if(!["image/jpeg","image/png","image/webp"].includes(x.type)||x.size>5242880)return toast("JPG/PNG/WEBP up to 5 MB only",1);
-pr.style.display="block";try{const u=await upload(x,p=>bar.style.width=p+"%");res.replaceChildren(h("input",{readonly:"",value:u,onclick:e=>e.target.select()}),h("button",{class:"btn sm",style:"margin-top:8px",onclick:()=>navigator.clipboard.writeText(u).then(()=>toast("URL copied"),()=>toast("Copy failed",1))},"Copy URL"),h("img",{class:"prev",src:u,alt:""}));toast("Uploaded")}catch(e){toast(e.message,1)}pr.style.display="none"};
-const s=await getDocs(query(posts,where("appId","==",appId),orderBy("createdAt","desc"),limit(60)));
-const imgs=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.imageUrl);
-out.append(h("div",{class:"card",style:"margin-bottom:14px;max-width:560px"},h("h3",{class:"gold"},"Upload image"),file,pr,res),
-h("div",{class:"posts"},imgs.length?imgs.map(p=>h("div",{class:"card post"},h("img",{src:p.imageUrl,alt:"",loading:"lazy",referrerpolicy:"no-referrer"}),h("p",{},p.title),h("button",{class:"btn sm",onclick:()=>navigator.clipboard.writeText(p.imageUrl).then(()=>toast("URL copied"))},"Copy URL"))):[h("div",{class:"card"},"No post images yet.")]));v.replaceChildren(out)}
-function settings(v){v.replaceChildren(h("div",{class:"card",style:"max-width:560px"},h("h3",{class:"gold"},"Account & Config"),h("p",{},"Signed in as: "+auth.currentUser.email),h("p",{style:"word-break:break-all"},"UID: "+auth.currentUser.uid),h("p",{},"Upload endpoint: "+IMAGE_UPLOAD_ENDPOINT),h("p",{},"Firebase project: "+firebaseConfig.projectId),
-h("div",{class:"acts"},h("button",{class:"btn sm",onclick:()=>navigator.clipboard.writeText(auth.currentUser.uid).then(()=>toast("UID copied"))},"Copy UID"),h("button",{class:"btn red",onclick:logout},"Logout"))))}
-</script></body></html>
+const APP_ID = "mewat_connect";
+const APP_NAME = "Mewat Connect: Community";
+const ADMIN_UID = "khCUfdItxCgpAxQZiy2wu2ryMgG2";
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+
+const postsRef = collection(db,"posts");
+
+let allPosts = [];
+let currentUser = null;
+
+
+/* MESSAGE */
+
+function message(text,type="success"){
+ const box = document.getElementById("message");
+ box.textContent = text;
+ box.className = type;
+ box.classList.remove("hidden");
+ setTimeout(()=>box.classList.add("hidden"),4000);
+}
+
+
+/* LOGIN */
+
+window.login = async function(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ const output = document.getElementById("loginMessage");
+
+ if(!email || !password){
+  output.textContent = "Email aur password dono bharein.";
+  return;
+ }
+
+ try{
+  output.textContent = "Logging in...";
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(error){
+  output.textContent = error.message;
+ }
+};
+
+
+/* AUTH CHECK */
+
+onAuthStateChanged(auth,async(user)=>{
+ if(user && user.uid === ADMIN_UID){
+  currentUser = user;
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("logoutBtn").classList.remove("hidden");
+  await loadPosts();
+ }else{
+  currentUser = null;
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("logoutBtn").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+
+  if(user){
+   await signOut(auth);
+   document.getElementById("loginMessage").textContent =
+    "This account is not authorized as admin.";
+  }
+ }
+});
+
+
+/* LOGOUT */
+
+window.logout = async function(){
+ await signOut(auth);
+};
+
+
+/* PAGE NAVIGATION */
+
+window.showPage = function(page,button){
+ document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(button) button.classList.add("active");
+
+ if(page==="create") resetForm();
+ if(page==="manage") renderPosts();
+ if(page==="pending") renderPending();
+};
+
+
+/* LOAD POSTS */
+
+window.loadPosts = async function(){
+ try{
+  const snapshot = await getDocs(postsRef);
+
+  allPosts = [];
+
+  snapshot.forEach(item=>{
+   const data = item.data();
+
+   if(data.appId === APP_ID){
+    allPosts.push({
+     id:item.id,
+     ...data
+    });
+   }
+  });
+
+  allPosts.sort((a,b)=>{
+   const dateA = a.createdAt?.seconds || 0;
+   const dateB = b.createdAt?.seconds || 0;
+   return dateB-dateA;
+  });
+
+  updateDashboard();
+  renderPosts();
+  renderPending();
+
+ }catch(error){
+  message("Posts load nahi hue: "+error.message,"error");
+ }
+};
+
+
+/* DASHBOARD COUNTS */
+
+function updateDashboard(){
+ document.getElementById("totalCount").textContent = allPosts.length;
+
+ document.getElementById("pendingCount").textContent =
+  allPosts.filter(p=>p.status==="pending").length;
+
+ document.getElementById("approvedCount").textContent =
+  allPosts.filter(p=>p.status==="approved").length;
+
+ document.getElementById("rejectedCount").textContent =
+  allPosts.filter(p=>p.status==="rejected").length;
+}
+
+
+/* RENDER POSTS */
+
+window.renderPosts = function(){
+ const list = document.getElementById("postsList");
+ const search = (document.getElementById("searchBox").value || "").toLowerCase();
+ const filter = document.getElementById("filterStatus").value;
+
+ const filtered = allPosts.filter(p=>{
+  const text = `${p.title||""} ${p.category||""} ${p.area||""}`.toLowerCase();
+
+  return text.includes(search) && (!filter || p.status===filter);
+ });
+
+ if(!filtered.length){
+  list.innerHTML = '<div class="card">No posts found.</div>';
+  return;
+ }
+
+ list.innerHTML = filtered.map(p=>postHTML(p)).join("");
+};
+
+
+/* PENDING POSTS */
+
+window.renderPending = function(){
+ const list = document.getElementById("pendingList");
+
+ const pending = allPosts.filter(p=>p.status==="pending");
+
+ if(!pending.length){
+  list.innerHTML = '<div class="card">No pending posts.</div>';
+  return;
+ }
+
+ list.innerHTML = pending.map(p=>postHTML(p)).join("");
+};
+
+
+/* POST HTML */
+
+function postHTML(p){
+ const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+
+ const image = p.imageUrl
+  ? `<img src="${safe(p.imageUrl)}" alt="Post image" onerror="this.style.display='none'">`
+  : "";
+
+ return `
+ <div class="post">
+  ${image}
+  <h3>${safe(p.title)}</h3>
+  <p>${safe(p.description)}</p>
+  <small>Category: ${safe(p.category)} | Area: ${safe(p.area)}</small>
+  <p>Status: <b>${safe(p.status)}</b></p>
+
+  <div class="actions">
+   <button class="blue" onclick="editPost('${p.id}')">Edit</button>
+   <button class="green" onclick="changeStatus('${p.id}','approved')">Approve</button>
+   <button class="red" onclick="changeStatus('${p.id}','rejected')">Reject</button>
+   <button class="gray" onclick="deletePost('${p.id}')">Delete</button>
+  </div>
+ </div>`;
+}
+
+
+/* CREATE / UPDATE POST */
+
+document.getElementById("postForm").addEventListener("submit",async(e)=>{
+ e.preventDefault();
+
+ if(!currentUser || currentUser.uid!==ADMIN_UID){
+  message("Admin login required.","error");
+  return;
+ }
+
+ const editId = document.getElementById("editId").value;
+
+ const data = {
+  appId: APP_ID,
+  title: document.getElementById("title").value.trim(),
+  description: document.getElementById("description").value.trim(),
+  category: document.getElementById("category").value,
+  area: document.getElementById("area").value.trim(),
+  imageUrl: document.getElementById("imageUrl").value.trim(),
+  status: document.getElementById("status").value,
+  updatedAt: serverTimestamp()
+ };
+
+ if(!data.title || !data.description){
+  message("Title aur description zaroori hain.","error");
+  return;
+ }
+
+ const saveBtn = document.getElementById("saveBtn");
+ saveBtn.disabled = true;
+ saveBtn.textContent = "Saving...";
+
+ try{
+  if(editId){
+   await updateDoc(doc(db,"posts",editId),data);
+   message("Post updated successfully.");
+  }else{
+   data.createdAt = serverTimestamp();
+   await addDoc(postsRef,data);
+   message("New post created successfully.");
+  }
+
+  resetForm();
+  await loadPosts();
+  showPage("manage",document.querySelectorAll(".nav button")[2]);
+
+ }catch(error){
+  message("Save error: "+error.message,"error");
+ }finally{
+  saveBtn.disabled = false;
+  saveBtn.textContent = "Save Post";
+ }
+});
+
+
+/* EDIT POST */
+
+window.editPost = function(id){
+ const p = allPosts.find(item=>item.id===id);
+ if(!p) return;
+
+ document.getElementById("editId").value = p.id;
+ document.getElementById("title").value = p.title || "";
+ document.getElementById("description").value = p.description || "";
+ document.getElementById("category").value = p.category || "Other";
+ document.getElementById("area").value = p.area || "";
+ document.getElementById("imageUrl").value = p.imageUrl || "";
+ document.getElementById("status").value = p.status || "pending";
+
+ document.getElementById("formHeading").textContent = "Edit Post";
+
+ showPage("create",document.querySelectorAll(".nav button")[1]);
+};
+
+
+/* CHANGE STATUS */
+
+window.changeStatus = async function(id,status){
+ if(!confirm("Post status "+status+" karna hai?")) return;
+
+ try{
+  await updateDoc(doc(db,"posts",id),{
+   status:status,
+   updatedAt:serverTimestamp()
+  });
+
+  message("Post status updated.");
+  await loadPosts();
+
+ }catch(error){
+  message("Status update error: "+error.message,"error");
+ }
+};
+
+
+/* DELETE POST */
+
+window.deletePost = async function(id){
+ if(!confirm("Kya aap is post ko permanently delete karna chahte hain?")) return;
+
+ try{
+  await deleteDoc(doc(db,"posts",id));
+  message("Post deleted successfully.");
+  await loadPosts();
+
+ }catch(error){
+  message("Delete error: "+error.message,"error");
+ }
+};
+
+
+/* RESET FORM */
+
+window.resetForm = function(){
+ document.getElementById("postForm").reset();
+ document.getElementById("editId").value = "";
+ document.getElementById("formHeading").textContent = "Create New Post";
+};
+
+</script>
+
+</body>
+</html>
