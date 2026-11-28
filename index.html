@@ -1,594 +1,717 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mewat Connect Admin Panel</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mewat Digital Studio - Super Admin</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#101a18;color:#f4f4e9;
- font-family:Arial,sans-serif
-}
-header{
- background:#172923;padding:17px 20px;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #b8954b
-}
-header h2{margin:0;color:#e9c878;font-size:20px}
-button{
- border:0;border-radius:8px;padding:11px 15px;
- background:#c39a4b;color:#172018;
- font-weight:bold;cursor:pointer
-}
-button:hover{opacity:.85}
-input,textarea,select{
- width:100%;padding:12px;margin:7px 0 14px;
- border:1px solid #53685e;border-radius:8px;
- background:#1c2b25;color:white;font-size:15px
-}
-textarea{min-height:100px;resize:vertical}
-label{font-size:13px;color:#d8c58e}
-.container{max-width:1100px;margin:auto;padding:18px}
-.card{
- background:#1b2a24;border:1px solid #34483e;
- border-radius:12px;padding:17px;margin-bottom:15px
-}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px
-}
-.stat{
- background:#263b30;border-radius:10px;padding:17px;
- border:1px solid #52664f
-}
-.stat h3{font-size:26px;margin:8px 0;color:#f1ce78}
-.stat p{margin:0;color:#c4d0c5}
-.nav{
- display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px
-}
-.nav button{background:#30463a;color:white}
-.nav button.active{background:#c39a4b;color:#172018}
-.hidden{display:none!important}
-.post{
- background:#22342b;padding:14px;border-radius:10px;
- margin:12px 0;border:1px solid #415849
-}
-.post img{
- width:100%;max-height:200px;object-fit:cover;
- border-radius:8px;margin-bottom:10px
-}
-.post h3{margin:5px 0;color:#f0d18a}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.actions button{padding:9px 12px}
-.green{background:#34865c;color:white}
-.red{background:#a94343;color:white}
-.blue{background:#3b7199;color:white}
-.gray{background:#59645e;color:white}
-#loginBox{max-width:400px;margin:70px auto;padding:22px}
-small{color:#b8c7bc}
-#message{padding:10px;border-radius:8px;margin-bottom:12px}
-.success{background:#245d3c}
-.error{background:#702f2f}
-@media(max-width:600px){
- .grid{grid-template-columns:1fr 1fr}
- header h2{font-size:16px}
- .container{padding:12px}
-}
+  :root {
+    --bg: #0b1020;
+    --panel: #141c31;
+    --panel2: #1b2741;
+    --line: #2b3856;
+    --text: #eef3ff;
+    --muted: #9aa9c5;
+    --accent: #7c9cff;
+    --green: #42d6a4;
+    --red: #ff7185;
+    --amber: #ffc66d;
+    --purple: #c084fc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px system-ui, -apple-system, sans-serif; }
+  button, input, select, textarea { font: inherit; }
+  button { cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px; background: var(--accent); color: #081126; font-weight: 700; transition: 0.2s; }
+  button:hover { opacity: 0.9; transform: translateY(-1px); }
+  button.secondary { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+  button.danger { background: rgba(255, 113, 133, 0.1); color: var(--red); border: 1px solid var(--red); }
+  button.danger:hover { background: var(--red); color: #fff; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  header { padding: 16px max(16px, calc((100% - 1200px)/2)); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: rgba(14, 22, 41, 0.95); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  h1 { font-size: 20px; margin: 0; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+  main { max-width: 1200px; margin: 22px auto; padding: 0 16px; }
+
+  .toolbar, .row, .stats, .grid { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .toolbar { margin: 0 0 20px; background: var(--panel); padding: 16px; border-radius: 16px; border: 1px solid var(--line); }
+  .toolbar select { min-width: 220px; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin: 16px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+  .panel h2 { margin-top: 0; font-size: 18px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 16px; }
+
+  .stats { margin: 16px 0; }
+  .stat { flex: 1; min-width: 120px; background: var(--panel); border: 1px solid var(--line); padding: 16px; border-radius: 14px; text-align: center; }
+  .stat b { display: block; font-size: 26px; margin-top: 6px; color: var(--accent); }
+  
+  .muted { color: var(--muted); font-size: 13px; }
+  label { display: block; color: var(--muted); font-size: 13px; margin: 12px 0 6px; font-weight: 500; }
+  input, select, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: #0d1528; color: var(--text); outline: none; transition: 0.2s; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(124, 156, 255, 0.2); }
+  textarea { min-height: 110px; resize: vertical; }
+  
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .hidden { display: none !important; }
+
+  /* Records Grid */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; transition: 0.2s; }
+  .card:hover { border-color: var(--panel2); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+  .card h3 { margin: 12px 0 8px; font-size: 17px; word-break: break-word; }
+  .card p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: #cbd5e1; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; background: var(--panel2); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .badge.pending { background: rgba(255, 198, 109, 0.15); color: var(--amber); border: 1px solid var(--amber); }
+  .badge.approved { background: rgba(66, 214, 164, 0.15); color: var(--green); border: 1px solid var(--green); }
+  .badge.rejected { background: rgba(255, 113, 133, 0.15); color: var(--red); border: 1px solid var(--red); }
+  .badge.heard_seen { background: rgba(192, 132, 252, 0.15); color: var(--purple); border: 1px solid var(--purple); }
+  
+  /* Media */
+  .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin: 8px 0; background: #000; }
+  .card audio { width: 100%; margin: 8px 0; border-radius: 8px; }
+  .small { font-size: 12px; color: var(--muted); margin-bottom: 4px; overflow-wrap: anywhere; }
+  
+  .notice { padding: 14px; border-radius: 10px; margin: 16px 0; background: rgba(66, 214, 164, 0.1); color: var(--green); border: 1px solid var(--green); text-align: center; font-weight: 500; }
+  .error { background: rgba(255, 113, 133, 0.1); color: var(--red); border-color: var(--red); }
+  
+  /* Field Builder */
+  .field-builder { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr 1.5fr auto; gap: 10px; margin: 10px 0; align-items: end; }
+  .field-row button { height: 42px; }
+  .rm-field-btn { background: var(--red); color: #fff; }
+
+  @media(max-width: 768px) {
+    .field-row { grid-template-columns: 1fr 1fr; }
+    .field-row input:last-of-type { grid-column: 1 / -1; }
+    .toolbar > * { flex: 1 1 100%; }
+    header { flex-direction: column; align-items: flex-start; }
+    .grid > * { flex: 1 1 100%; }
+  }
 </style>
 </head>
-
 <body>
 
 <header>
- <h2>🌿 Mewat Connect Admin</h2>
- <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+  <h1>✦ Mewat Digital Studio</h1>
+  <div class="row">
+    <span id="who" class="muted"></span>
+    <button id="logout" class="secondary hidden">Sign out</button>
+  </div>
 </header>
 
-<div id="loginBox" class="card">
- <h2 style="color:#e9c878">Admin Login</h2>
- <p><small>Mewat Connect: Community</small></p>
+<main>
+  <div id="notice" class="hidden"></div>
 
- <label>Email Address</label>
- <input id="email" type="email" placeholder="Admin email">
+  <!-- LOGIN -->
+  <section id="login" class="panel" style="max-width:420px;margin:60px auto;">
+    <h2 style="text-align:center; border:none;">Mewat Digital Studio</h2>
+    <p class="muted" style="text-align:center; margin-bottom:24px;">Secure Admin Access</p>
+    <label>Email</label>
+    <input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
+    <label>Password</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div class="actions">
+      <button id="loginBtn" style="width:100%; padding:14px;">Sign In</button>
+    </div>
+  </section>
 
- <label>Password</label>
- <input id="password" type="password" placeholder="Password">
+  <!-- APP DASHBOARD -->
+  <div id="app" class="hidden">
+    
+    <!-- TOP CONTROLS -->
+    <div class="toolbar">
+      <select id="appSwitch" aria-label="Active app"></select>
+      <button class="secondary" id="renameBtn">✏️ Rename App</button>
+      <button id="newAppBtn">+ New App</button>
+      <div style="flex:1;"></div>
+      <select id="module"></select>
+      <button id="newRecordBtn">+ Add Record</button>
+    </div>
 
- <button style="width:100%" onclick="login()">Login</button>
- <p id="loginMessage"></p>
-</div>
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat"><span class="muted">Total Records</span><b id="total">0</b></div>
+      <div class="stat"><span class="muted">Pending</span><b id="pending" style="color:var(--amber)">0</b></div>
+      <div class="stat"><span class="muted">Approved</span><b id="approved" style="color:var(--green)">0</b></div>
+      <div class="stat"><span class="muted">Rejected</span><b id="rejected" style="color:var(--red)">0</b></div>
+    </div>
 
-<div id="app" class="hidden">
- <div class="container">
+    <!-- SEARCH & FILTER -->
+    <section class="panel">
+      <div class="grid">
+        <div>
+          <label>🔍 Search records</label>
+          <input id="search" placeholder="Search by title, area, category, content...">
+        </div>
+        <div>
+          <label>Status Filter</label>
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="heard_seen">Heard / Seen</option>
+            <option value="blocked">Blocked</option>
+            <option value="Need Testing">Need Testing</option>
+            <option value="Testing Done">Testing Done</option>
+            <option value="Return Pending">Return Pending</option>
+          </select>
+        </div>
+      </div>
+    </section>
 
-  <div id="message" class="hidden"></div>
+    <!-- EDITOR (CREATE / EDIT) -->
+    <section class="panel hidden" id="editor">
+      <h2 id="editorTitle">Add Record</h2>
+      <div class="grid" id="formFields"></div>
+      <div class="actions">
+        <button id="saveBtn">Save Record</button>
+        <button class="secondary" id="cancelBtn">Cancel</button>
+      </div>
+    </section>
 
-  <div class="nav">
-   <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
-   <button onclick="showPage('create',this)">Add Post</button>
-   <button onclick="showPage('manage',this)">Manage Posts</button>
-   <button onclick="showPage('pending',this)">Pending</button>
+    <!-- DYNAMIC FIELD BUILDER -->
+    <section class="panel">
+      <h2>⚙️ Dynamic Columns & Options</h2>
+      <p class="muted">Add custom fields to this specific app. For a dropdown (select), enter options separated by commas.</p>
+      <div class="field-row">
+        <div>
+          <label>Field Label</label>
+          <input id="fieldLabel" placeholder="e.g. Author Name">
+        </div>
+        <div>
+          <label>Field Type</label>
+          <select id="fieldType">
+            <option value="text">Text</option>
+            <option value="textarea">Textarea</option>
+            <option value="url">URL</option>
+            <option value="number">Number</option>
+            <option value="select">Dropdown Select</option>
+          </select>
+        </div>
+        <div>
+          <label>Options (Comma Separated)</label>
+          <input id="fieldOptions" placeholder="Opt 1, Opt 2, Opt 3">
+        </div>
+        <button id="addFieldBtn">Add Field</button>
+      </div>
+      <div id="fieldList" class="muted" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
+    </section>
+
+    <!-- RECORDS LIST -->
+    <div id="records" class="cards"></div>
   </div>
-
-  <!-- DASHBOARD -->
-  <section id="dashboard">
-   <div class="card">
-    <h2 style="color:#e9c878">Dashboard</h2>
-    <p>Mewat Connect: Community</p>
-    <small>App ID: mewat_connect</small>
-   </div>
-
-   <div class="grid">
-    <div class="stat">
-     <p>Total Posts</p><h3 id="totalCount">0</h3>
-    </div>
-    <div class="stat">
-     <p>Pending Posts</p><h3 id="pendingCount">0</h3>
-    </div>
-    <div class="stat">
-     <p>Approved Posts</p><h3 id="approvedCount">0</h3>
-    </div>
-    <div class="stat">
-     <p>Rejected Posts</p><h3 id="rejectedCount">0</h3>
-    </div>
-   </div>
-
-   <div class="card" style="margin-top:15px">
-    <button onclick="loadPosts()">Refresh Dashboard</button>
-   </div>
-  </section>
-
-  <!-- CREATE POST -->
-  <section id="create" class="hidden">
-   <div class="card">
-    <h2 id="formHeading" style="color:#e9c878">Create New Post</h2>
-
-    <form id="postForm">
-     <input type="hidden" id="editId">
-
-     <label>Post Title</label>
-     <input id="title" required placeholder="Enter post title">
-
-     <label>Description</label>
-     <textarea id="description" required placeholder="Write post description"></textarea>
-
-     <label>Category</label>
-     <select id="category">
-      <option value="News">News</option>
-      <option value="Community">Community</option>
-      <option value="Jobs">Jobs</option>
-      <option value="Education">Education</option>
-      <option value="Business">Business</option>
-      <option value="Events">Events</option>
-      <option value="Help">Help</option>
-      <option value="Other">Other</option>
-     </select>
-
-     <label>Area / Location</label>
-     <input id="area" placeholder="Example: Nuh, Punhana, Taoru">
-
-     <label>Image URL</label>
-     <input id="imageUrl" type="url" placeholder="https://example.com/image.jpg">
-
-     <label>Status</label>
-     <select id="status">
-      <option value="pending">Pending</option>
-      <option value="approved">Approved</option>
-      <option value="rejected">Rejected</option>
-     </select>
-
-     <button type="submit" id="saveBtn">Save Post</button>
-     <button type="button" class="gray" onclick="resetForm()">Clear</button>
-    </form>
-   </div>
-  </section>
-
-  <!-- MANAGE POSTS -->
-  <section id="manage" class="hidden">
-   <div class="card">
-    <h2 style="color:#e9c878">Manage Posts</h2>
-
-    <input id="searchBox" placeholder="Search title, category or area..." oninput="renderPosts()">
-
-    <select id="filterStatus" onchange="renderPosts()">
-     <option value="">All Status</option>
-     <option value="pending">Pending</option>
-     <option value="approved">Approved</option>
-     <option value="rejected">Rejected</option>
-    </select>
-
-    <button onclick="loadPosts()">Refresh Posts</button>
-   </div>
-
-   <div id="postsList"></div>
-  </section>
-
-  <!-- PENDING POSTS -->
-  <section id="pending" class="hidden">
-   <div class="card">
-    <h2 style="color:#e9c878">Pending Posts</h2>
-    <p>Posts waiting for admin approval.</p>
-   </div>
-   <div id="pendingList"></div>
-  </section>
-
- </div>
-</div>
+</main>
 
 <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
- getAuth,
- signInWithEmailAndPassword,
- onAuthStateChanged,
- signOut
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore,
- collection,
- getDocs,
- addDoc,
- updateDoc,
- deleteDoc,
- doc,
- serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-
-/* FIREBASE CONFIG */
-
+/* =========================================
+   1. FIREBASE CONFIGURATION
+   ========================================= */
 const firebaseConfig = {
- apiKey: "AIzaSyCD7oYAHtMY9PYA0Pd1iUXP4TZzcbcojSY",
- authDomain: "mewat-connect-community.firebaseapp.com",
- projectId: "mewat-connect-community",
- storageBucket: "mewat-connect-community.firebasestorage.app",
- messagingSenderId: "46913709556",
- appId: "1:46913709556:web:e0a57f568276b9104245a1",
- measurementId: "G-0XNNWZL0Z6"
+  apiKey: "AIzaSyCD7oYAHtMY9PYA0Pd1iUXP4TZzcbcojSY",
+  authDomain: "mewat-connect-community.firebaseapp.com",
+  projectId: "mewat-connect-community",
+  storageBucket: "mewat-connect-community.firebasestorage.app",
+  messagingSenderId: "46913709556",
+  appId: "1:46913709556:web:e0a57f568276b9104245a1",
+  measurementId: "G-0XNNWZL0Z6"
 };
 
+const ADMIN_UID = "khCUfdItxCgpAxQZiy2wu2ryMgG2"; // Your strict Admin UID
+const TELEGRAM_WEBHOOK_URL = ""; // Set your HTTPS Cloud Function URL here (DO NOT put bot tokens here)
 
-/* APP SETTINGS */
+const fb = initializeApp(firebaseConfig);
+const auth = getAuth(fb);
+const db = getFirestore(fb);
+const $ = id => document.getElementById(id);
 
-const APP_ID = "mewat_connect";
-const APP_NAME = "Mewat Connect: Community";
-const ADMIN_UID = "khCUfdItxCgpAxQZiy2wu2ryMgG2";
+/* =========================================
+   2. APP DEFINITIONS & SCHEMA
+   ========================================= */
+const DEFAULT_APPS = [
+  { appId: "mewat_connect", name: "Mewat Connect: Community" },
+  { appId: "sout_al_haq", name: "Sout Al Haq" },
+  { appId: "qalivo", name: "Qalivo: Islamic Audio & Naat" },
+  { appId: "shaadi_matrimony", name: "Matrimony Profiles" },
+  { appId: "falasteen_hub", name: "Falasteen Hub" },
+  { appId: "salahuddin_legacy", name: "Salahuddin Legacy" },
+  { appId: "bjp_connect", name: "BJP Connect" },
+  { appId: "indialove", name: "IndiaLove" },
+  { appId: "sout_ul_qalb", name: "Sout-ul-Qalb" },
+  { appId: "test_for_test", name: "Test-for-Test" }
+];
 
-const firebaseApp = initializeApp(firebaseConfig);
-const auth = getAuth(firebaseApp);
-const db = getFirestore(firebaseApp);
+const MODULES = {
+  sout_al_haq: ["Articles", "Duaa", "Images", "Alarm/Elaan", "Masjid Mashwara"],
+  qalivo: ["Audio Entries"],
+  shaadi_matrimony: ["Matrimony Profiles"],
+  falasteen_hub: ["History", "Stories", "Posts & Pics", "Info & Pics"],
+  salahuddin_legacy: ["History", "Stories", "Posts & Pics", "Info & Pics"],
+  bjp_connect: ["News", "Posts", "Gallery", "Samaj", "Daily Updates"],
+  indialove: ["News", "Posts", "Gallery", "Samaj", "Daily Updates"],
+  mewat_connect: ["News", "Posts", "Gallery", "Samaj", "Daily Updates"],
+  sout_ul_qalb: ["Dil Ki Baat Submissions"],
+  test_for_test: ["Test Exchanges"]
+};
 
-const postsRef = collection(db,"posts");
+const MASHWARA_OPTIONS = ["Aaj apni masjid ka gast", "Mera elaan", "Taleem", "Dusra gast", "Budha ka maswara", "Jumma ka maswara"];
 
-let allPosts = [];
-let currentUser = null;
+// Specific field schemas per module
+const BASE_FIELDS = {
+  "Articles": ["title", "content", "category", "imageUrl", "status"],
+  "Duaa": ["title", "content", "category", "imageUrl", "status"],
+  "Images": ["title", "imageUrl", "category", "status"],
+  "Alarm/Elaan": ["title", "content", "category", "status"],
+  "Masjid Mashwara": ["title", "content", "option", "area", "status"],
+  "Audio Entries": ["title", "artist", "category", "driveLink", "driveFileId", "rawUrl", "status"],
+  "Matrimony Profiles": ["name", "age", "city", "education", "details", "photoUrl", "approvalStatus", "reportBlock"],
+  "History": ["title", "content", "era", "imageUrl", "status"],
+  "Stories": ["title", "content", "era", "imageUrl", "status"],
+  "Posts & Pics": ["title", "content", "topic", "imageUrl", "status"],
+  "Info & Pics": ["title", "content", "topic", "imageUrl", "status"],
+  "News": ["title", "description", "category", "area", "imageUrl", "status"],
+  "Posts": ["title", "description", "category", "area", "imageUrl", "status"],
+  "Gallery": ["title", "description", "category", "area", "imageUrl", "status"],
+  "Samaj": ["title", "description", "category", "area", "imageUrl", "status"],
+  "Daily Updates": ["title", "description", "category", "area", "imageUrl", "status"],
+  "Dil Ki Baat Submissions": ["title", "content", "submissionType", "videoUrl", "status"],
+  "Test Exchanges": ["testAppName", "playLink", "tester", "exchangeStatus", "notes"]
+};
 
+const LABELS = {
+  content: "Story / Content", description: "Description", artist: "Reciter / Artist",
+  driveLink: "Google Drive Link", driveFileId: "Google Drive File ID", rawUrl: "GitHub Raw Audio URL",
+  approvalStatus: "Approval Status", reportBlock: "Report / Block Flag", photoUrl: "Photo URL",
+  era: "Era / Topic", topic: "Era / Topic", option: "Mashwara Option", submissionType: "Submission Type",
+  videoUrl: "Video URL", testAppName: "App Name", playLink: "Test / Play Store Link",
+  tester: "Tester Email / Group", exchangeStatus: "Test Exchange Status"
+};
 
-/* MESSAGE */
+let apps = [], activeApp = "mewat_connect", activeModule = "", fields = [], records = [], editing = null;
 
-function message(text,type="success"){
- const box = document.getElementById("message");
- box.textContent = text;
- box.className = type;
- box.classList.remove("hidden");
- setTimeout(()=>box.classList.add("hidden"),4000);
+/* =========================================
+   3. UTILITIES & SECURITY
+   ========================================= */
+const slug = s => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function notice(msg, bad = false) {
+  $("notice").textContent = msg;
+  $("notice").className = "notice" + (bad ? " error" : "");
+  $("notice").classList.remove("hidden");
+  setTimeout(() => $("notice").classList.add("hidden"), 5000);
 }
 
+function activeName() { return apps.find(a => a.appId === activeApp)?.name || activeApp; }
+function modulesFor(id) { return MODULES[id] || ["Posts", "Updates", "Gallery", "Information"]; }
 
-/* LOGIN */
-
-window.login = async function(){
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
-
- const output = document.getElementById("loginMessage");
-
- if(!email || !password){
-  output.textContent = "Email aur password dono bharein.";
-  return;
- }
-
- try{
-  output.textContent = "Logging in...";
-  await signInWithEmailAndPassword(auth,email,password);
- }catch(error){
-  output.textContent = error.message;
- }
-};
-
-
-/* AUTH CHECK */
-
-onAuthStateChanged(auth,async(user)=>{
- if(user && user.uid === ADMIN_UID){
-  currentUser = user;
-  document.getElementById("loginBox").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
-  document.getElementById("logoutBtn").classList.remove("hidden");
-  await loadPosts();
- }else{
-  currentUser = null;
-  document.getElementById("app").classList.add("hidden");
-  document.getElementById("logoutBtn").classList.add("hidden");
-  document.getElementById("loginBox").classList.remove("hidden");
-
-  if(user){
-   await signOut(auth);
-   document.getElementById("loginMessage").textContent =
-    "This account is not authorized as admin.";
+/* =========================================
+   4. DATA FETCHING & RENDERING
+   ========================================= */
+async function loadApps() {
+  const snap = await getDocs(collection(db, "apps"));
+  apps = snap.docs.map(d => ({ appId: d.id, ...d.data() }));
+  
+  // Seed defaults if missing
+  for (const a of DEFAULT_APPS) {
+    if (!apps.some(x => x.appId === a.appId)) {
+      apps.push(a);
+      await setDoc(doc(db, "apps", a.appId), { name: a.name, appId: a.appId, createdAt: serverTimestamp() }, { merge: true });
+    }
   }
- }
-});
-
-
-/* LOGOUT */
-
-window.logout = async function(){
- await signOut(auth);
-};
-
-
-/* PAGE NAVIGATION */
-
-window.showPage = function(page,button){
- document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(page).classList.remove("hidden");
-
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- if(button) button.classList.add("active");
-
- if(page==="create") resetForm();
- if(page==="manage") renderPosts();
- if(page==="pending") renderPending();
-};
-
-
-/* LOAD POSTS */
-
-window.loadPosts = async function(){
- try{
-  const snapshot = await getDocs(postsRef);
-
-  allPosts = [];
-
-  snapshot.forEach(item=>{
-   const data = item.data();
-
-   if(data.appId === APP_ID){
-    allPosts.push({
-     id:item.id,
-     ...data
-    });
-   }
-  });
-
-  allPosts.sort((a,b)=>{
-   const dateA = a.createdAt?.seconds || 0;
-   const dateB = b.createdAt?.seconds || 0;
-   return dateB-dateA;
-  });
-
-  updateDashboard();
-  renderPosts();
-  renderPending();
-
- }catch(error){
-  message("Posts load nahi hue: "+error.message,"error");
- }
-};
-
-
-/* DASHBOARD COUNTS */
-
-function updateDashboard(){
- document.getElementById("totalCount").textContent = allPosts.length;
-
- document.getElementById("pendingCount").textContent =
-  allPosts.filter(p=>p.status==="pending").length;
-
- document.getElementById("approvedCount").textContent =
-  allPosts.filter(p=>p.status==="approved").length;
-
- document.getElementById("rejectedCount").textContent =
-  allPosts.filter(p=>p.status==="rejected").length;
+  
+  const saved = localStorage.getItem("multiAdminActiveApp");
+  activeApp = apps.some(a => a.appId === saved) ? saved : "mewat_connect";
+  renderApps();
 }
 
-
-/* RENDER POSTS */
-
-window.renderPosts = function(){
- const list = document.getElementById("postsList");
- const search = (document.getElementById("searchBox").value || "").toLowerCase();
- const filter = document.getElementById("filterStatus").value;
-
- const filtered = allPosts.filter(p=>{
-  const text = `${p.title||""} ${p.category||""} ${p.area||""}`.toLowerCase();
-
-  return text.includes(search) && (!filter || p.status===filter);
- });
-
- if(!filtered.length){
-  list.innerHTML = '<div class="card">No posts found.</div>';
-  return;
- }
-
- list.innerHTML = filtered.map(p=>postHTML(p)).join("");
-};
-
-
-/* PENDING POSTS */
-
-window.renderPending = function(){
- const list = document.getElementById("pendingList");
-
- const pending = allPosts.filter(p=>p.status==="pending");
-
- if(!pending.length){
-  list.innerHTML = '<div class="card">No pending posts.</div>';
-  return;
- }
-
- list.innerHTML = pending.map(p=>postHTML(p)).join("");
-};
-
-
-/* POST HTML */
-
-function postHTML(p){
- const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-
- const image = p.imageUrl
-  ? `<img src="${safe(p.imageUrl)}" alt="Post image" onerror="this.style.display='none'">`
-  : "";
-
- return `
- <div class="post">
-  ${image}
-  <h3>${safe(p.title)}</h3>
-  <p>${safe(p.description)}</p>
-  <small>Category: ${safe(p.category)} | Area: ${safe(p.area)}</small>
-  <p>Status: <b>${safe(p.status)}</b></p>
-
-  <div class="actions">
-   <button class="blue" onclick="editPost('${p.id}')">Edit</button>
-   <button class="green" onclick="changeStatus('${p.id}','approved')">Approve</button>
-   <button class="red" onclick="changeStatus('${p.id}','rejected')">Reject</button>
-   <button class="gray" onclick="deletePost('${p.id}')">Delete</button>
-  </div>
- </div>`;
+function renderApps() {
+  $("appSwitch").innerHTML = apps.map(a => `<option value="${esc(a.appId)}">${esc(a.name)} (${esc(a.appId)})</option>`).join("");
+  $("appSwitch").value = activeApp;
+  renderModules();
 }
 
+function renderModules() {
+  const ms = modulesFor(activeApp);
+  activeModule = ms.includes(activeModule) ? activeModule : ms[0];
+  $("module").innerHTML = ms.map(m => `<option>${esc(m)}</option>`).join("");
+  $("module").value = activeModule;
+}
 
-/* CREATE / UPDATE POST */
+async function loadFields() {
+  const s = await getDoc(doc(db, "appFields", activeApp));
+  fields = s.exists() ? (s.data().fields || []) : [];
+  renderFieldList();
+}
 
-document.getElementById("postForm").addEventListener("submit",async(e)=>{
- e.preventDefault();
+function renderFieldList() {
+  $("fieldList").innerHTML = fields.map((f, i) => `
+    <div class="row" style="justify-content:space-between; background:var(--bg); padding:8px 12px; border-radius:8px; border:1px solid var(--line);">
+      <span><b>${esc(f.label)}</b> <span class="badge" style="text-transform:none;">${esc(f.type)}</span> ${f.type === "select" ? " — " + esc((f.options || []).join(", ")) : ""}</span>
+      <button class="danger" style="padding:4px 8px; font-size:12px;" data-rmfield="${i}">Remove</button>
+    </div>
+  `).join("") || "No custom fields yet for this app.";
+}
 
- if(!currentUser || currentUser.uid!==ADMIN_UID){
-  message("Admin login required.","error");
-  return;
- }
+async function loadRecords() {
+  const snap = await getDocs(collection(db, "posts"));
+  // Legacy fallback: If appId is missing, treat as mewat_connect
+  records = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => {
+    const rAppId = r.appId || "mewat_connect";
+    return rAppId === activeApp && ((r.module || r.categoryModule || "") === activeModule || (activeApp === "mewat_connect" && activeModule === "Posts" && !r.module && !r.categoryModule));
+  });
+  renderRecords();
+}
 
- const editId = document.getElementById("editId").value;
+function statusOf(r) { return r.approvalStatus || r.status || r.exchangeStatus || "pending"; }
 
- const data = {
-  appId: APP_ID,
-  title: document.getElementById("title").value.trim(),
-  description: document.getElementById("description").value.trim(),
-  category: document.getElementById("category").value,
-  area: document.getElementById("area").value.trim(),
-  imageUrl: document.getElementById("imageUrl").value.trim(),
-  status: document.getElementById("status").value,
-  updatedAt: serverTimestamp()
- };
+function renderRecords() {
+  const q = $("search").value.toLowerCase(), st = $("statusFilter").value;
+  const shown = records.filter(r => {
+    const hay = JSON.stringify(r).toLowerCase();
+    return hay.includes(q) && (!st || statusOf(r) === st);
+  });
 
- if(!data.title || !data.description){
-  message("Title aur description zaroori hain.","error");
-  return;
- }
+  // Stats
+  $("total").textContent = records.length;
+  $("pending").textContent = records.filter(r => ["pending", "Need Testing", "Return Pending"].includes(statusOf(r))).length;
+  $("approved").textContent = records.filter(r => ["approved", "heard_seen", "Testing Done"].includes(statusOf(r))).length;
+  $("rejected").textContent = records.filter(r => ["rejected", "blocked"].includes(statusOf(r))).length;
 
- const saveBtn = document.getElementById("saveBtn");
- saveBtn.disabled = true;
- saveBtn.textContent = "Saving...";
+  // Cards
+  $("records").innerHTML = shown.map(r => {
+    const title = r.title || r.name || r.testAppName || "Untitled";
+    const body = r.content || r.description || r.details || r.notes || "";
+    const image = r.imageUrl || r.photoUrl || "";
+    const audio = r.rawUrl || r.driveLink || "";
+    
+    // Custom fields rendering
+    const custom = Object.entries(r.custom || {}).map(([k, v]) => `<div class="small"><b>${esc(k)}:</b> ${esc(v)}</div>`).join("");
+    
+    // Media elements
+    const media = image ? `<img src="${esc(image)}" alt="Media" loading="lazy" onerror="this.style.display='none'">` : "";
+    const player = audio && /^https:\/\/(raw\.githubusercontent\.com|drive\.google\.com)\//.test(audio) ? `<audio controls preload="none" src="${esc(audio)}"></audio>` : "";
 
- try{
-  if(editId){
-   await updateDoc(doc(db,"posts",editId),data);
-   message("Post updated successfully.");
-  }else{
-   data.createdAt = serverTimestamp();
-   await addDoc(postsRef,data);
-   message("New post created successfully.");
+    return `
+      <article class="card">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge">${esc(r.module || activeModule)}</span>
+          <span class="badge ${esc(statusOf(r))}">${esc(statusOf(r)).replace("_", " ")}</span>
+        </div>
+        <h3>${esc(title)}</h3>
+        ${media}
+        ${player}
+        <p>${esc(String(body).slice(0, 150))}${String(body).length > 150 ? '...' : ''}</p>
+        <div class="small">📍 ${esc(r.area || r.city || r.category || r.era || "No location/topic")}</div>
+        ${custom}
+        <div class="actions" style="margin-top:auto; padding-top:12px; border-top:1px solid var(--line);">
+          <button class="secondary" style="flex:1;" data-edit="${esc(r.id)}">Edit</button>
+          <button class="secondary" style="flex:1;" data-status="${esc(r.id)}">Status</button>
+          <button class="danger" data-delete="${esc(r.id)}">Delete</button>
+        </div>
+      </article>
+    `;
+  }).join("") || '<div class="panel muted" style="grid-column:1/-1; text-align:center;">No records found for this app and module.</div>';
+}
+
+/* =========================================
+   5. FORM BUILDER & SAVING
+   ========================================= */
+function inputFor(key, val = "", custom = null) {
+  const label = custom?.label || LABELS[key] || key.replace(/([A-Z])/g, " $1").replace(/^./, x => x.toUpperCase());
+  let type = custom?.type || "text";
+  
+  // Status Dropdowns
+  if (key === "status" || key === "approvalStatus") {
+    return `<div><label>${esc(label)}</label><select name="${esc(key)}">
+      <option value="pending" ${val==='pending'?'selected':''}>Pending</option>
+      <option value="approved" ${val==='approved'?'selected':''}>Approved</option>
+      <option value="rejected" ${val==='rejected'?'selected':''}>Rejected</option>
+      <option value="heard_seen" ${val==='heard_seen'?'selected':''}>Heard / Seen</option>
+      <option value="blocked" ${val==='blocked'?'selected':''}>Blocked</option>
+    </select></div>`;
+  }
+  
+  if (key === "reportBlock") {
+    return `<div><label>${esc(label)}</label><select name="${esc(key)}">
+      <option value="none" ${val==='none'?'selected':''}>None</option>
+      <option value="reported" ${val==='reported'?'selected':''}>Reported</option>
+      <option value="blocked" ${val==='blocked'?'selected':''}>Blocked</option>
+    </select></div>`;
+  }
+  
+  if (key === "exchangeStatus") {
+    return `<div><label>${esc(label)}</label><select name="${esc(key)}">
+      <option value="Need Testing" ${val==='Need Testing'?'selected':''}>Need Testing</option>
+      <option value="Testing Done" ${val==='Testing Done'?'selected':''}>Testing Done</option>
+      <option value="Return Pending" ${val==='Return Pending'?'selected':''}>Return Pending</option>
+    </select></div>`;
+  }
+  
+  if (key === "submissionType") {
+    return `<div><label>${esc(label)}</label><select name="${esc(key)}">
+      <option value="text" ${val==='text'?'selected':''}>Text (Dil Ki Baat)</option>
+      <option value="video" ${val==='video'?'selected':''}>Video (Dil Ki Baat)</option>
+    </select></div>`;
+  }
+  
+  // Masjid Mashwara options (Combines default + custom fields if type is select)
+  if (key === "option") {
+    const defaultOpts = MASHWARA_OPTIONS.map(x => `<option value="${esc(x)}" ${val===x?'selected':''}>${esc(x)}</option>`).join("");
+    return `<div><label>${esc(label)}</label><select name="${esc(key)}">${defaultOpts}</select></div>`;
   }
 
-  resetForm();
-  await loadPosts();
-  showPage("manage",document.querySelectorAll(".nav button")[2]);
+  if (type === "select") {
+    return `<div><label>${esc(label)}</label><select name="custom.${esc(custom.key)}">
+      ${(custom.options || []).map(x => `<option value="${esc(x)}" ${val===x?'selected':''}>${esc(x)}</option>`).join("")}
+    </select></div>`;
+  }
 
- }catch(error){
-  message("Save error: "+error.message,"error");
- }finally{
-  saveBtn.disabled = false;
-  saveBtn.textContent = "Save Post";
- }
-});
+  if (type === "textarea" || ["content", "description", "details", "notes"].includes(key)) {
+    return `<div><label>${esc(label)}</label><textarea name="${esc(key)}">${esc(val)}</textarea></div>`;
+  }
 
+  return `<div><label>${esc(label)}</label><input name="${esc(key)}" type="${type === "url" ? "url" : type === "number" ? "number" : "text"}" value="${esc(val)}" ${type === "url" ? 'placeholder="https://"' : ""}></div>`;
+}
 
-/* EDIT POST */
+function openEditor(r = null) {
+  editing = r;
+  $("editorTitle").textContent = r ? "Edit Record" : "Add New Record";
+  
+  let keys = BASE_FIELDS[activeModule] || ["title", "description", "category", "status"];
+  
+  // Default values for new records
+  let html = keys.map(k => inputFor(k, r?.[k] ?? (["status", "approvalStatus"].includes(k) ? "pending" : ""))).join("");
+  
+  // Append custom fields
+  html += fields.map(f => inputFor(f.key, r?.custom?.[f.key] ?? "", f)).join("");
+  
+  $("formFields").innerHTML = html;
+  
+  // Fix for selects
+  if (r) {
+    for (const [k, v] of Object.entries(r)) {
+      const el = $("formFields").querySelector(`[name="${CSS.escape(k)}"]`);
+      if (el && el.tagName === "SELECT") el.value = v;
+    }
+  }
+  
+  $("editor").classList.remove("hidden");
+  $("editor").scrollIntoView({ behavior: "smooth" });
+}
 
-window.editPost = function(id){
- const p = allPosts.find(item=>item.id===id);
- if(!p) return;
+function closeEditor() {
+  $("editor").classList.add("hidden");
+  editing = null;
+}
 
- document.getElementById("editId").value = p.id;
- document.getElementById("title").value = p.title || "";
- document.getElementById("description").value = p.description || "";
- document.getElementById("category").value = p.category || "Other";
- document.getElementById("area").value = p.area || "";
- document.getElementById("imageUrl").value = p.imageUrl || "";
- document.getElementById("status").value = p.status || "pending";
-
- document.getElementById("formHeading").textContent = "Edit Post";
-
- showPage("create",document.querySelectorAll(".nav button")[1]);
-};
-
-
-/* CHANGE STATUS */
-
-window.changeStatus = async function(id,status){
- if(!confirm("Post status "+status+" karna hai?")) return;
-
- try{
-  await updateDoc(doc(db,"posts",id),{
-   status:status,
-   updatedAt:serverTimestamp()
+async function saveRecord() {
+  const data = {};
+  $("formFields").querySelectorAll("[name]").forEach(el => {
+    const n = el.name;
+    if (n.startsWith("custom.")) {
+      data.custom ??= {};
+      data.custom[n.slice(7)] = el.value;
+    } else {
+      data[n] = el.value;
+    }
   });
 
-  message("Post status updated.");
-  await loadPosts();
+  // Preserve original appId if editing, otherwise use active
+  data.appId = editing ? (editing.appId || "mewat_connect") : activeApp; 
+  data.module = editing?.module || activeModule;
+  data.updatedAt = serverTimestamp();
+  if (!editing) data.createdAt = serverTimestamp();
 
- }catch(error){
-  message("Status update error: "+error.message,"error");
- }
+  // 1. Save to Firestore
+  let savedId = editing?.id;
+  if (editing) {
+    await updateDoc(doc(db, "posts", editing.id), data);
+  } else {
+    const ref = await addDoc(collection(db, "posts"), data);
+    savedId = ref.id;
+  }
+
+  // 2. Telegram Webhook for Dil Ki Baat (or custom triggers)
+  if (!editing && TELEGRAM_WEBHOOK_URL && activeApp === "sout_ul_qalb") {
+    try {
+      const user = auth.currentUser;
+      const idToken = await user.getIdToken();
+      const response = await fetch(TELEGRAM_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + idToken },
+        body: JSON.stringify({
+          app_id: activeApp,
+          app_name: activeName(),
+          submission_id: savedId,
+          type: data.submissionType || "text",
+          content: data.content || "",
+          media_url: data.videoUrl || ""
+        })
+      });
+      if (!response.ok) throw new Error("Webhook failed");
+    } catch (e) {
+      console.error("Telegram forwarding error:", e);
+      notice("Saved to DB, but Telegram notification failed.", true);
+    }
+  }
+
+  closeEditor();
+  await loadRecords();
+  notice("Record saved successfully!");
+}
+
+/* =========================================
+   6. AUTH & EVENT LISTENERS
+   ========================================= */
+async function initAdmin(user) {
+  if (user.uid !== ADMIN_UID) {
+    await signOut(auth);
+    notice("Access denied: You are not the configured Super Admin.", true);
+    return;
+  }
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("logout").classList.remove("hidden");
+  $("who").textContent = user.email || "Admin";
+  
+  try {
+    await loadApps();
+    await loadFields();
+    await loadRecords();
+  } catch (e) {
+    notice(e.message, true);
+  }
+}
+
+$("loginBtn").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(auth, $("email").value, $("password").value);
+  } catch (e) {
+    notice(e.message, true);
+  }
 };
 
+$("logout").onclick = () => signOut(auth);
 
-/* DELETE POST */
+onAuthStateChanged(auth, user => {
+  if (user) initAdmin(user);
+  else {
+    $("login").classList.remove("hidden");
+    $("app").classList.add("hidden");
+    $("logout").classList.add("hidden");
+    $("who").textContent = "";
+  }
+});
 
-window.deletePost = async function(id){
- if(!confirm("Kya aap is post ko permanently delete karna chahte hain?")) return;
-
- try{
-  await deleteDoc(doc(db,"posts",id));
-  message("Post deleted successfully.");
-  await loadPosts();
-
- }catch(error){
-  message("Delete error: "+error.message,"error");
- }
+$("appSwitch").onchange = async e => {
+  activeApp = e.target.value;
+  localStorage.setItem("multiAdminActiveApp", activeApp);
+  activeModule = "";
+  renderModules();
+  await loadFields();
+  await loadRecords();
 };
 
-
-/* RESET FORM */
-
-window.resetForm = function(){
- document.getElementById("postForm").reset();
- document.getElementById("editId").value = "";
- document.getElementById("formHeading").textContent = "Create New Post";
+$("module").onchange = async e => {
+  activeModule = e.target.value;
+  closeEditor();
+  await loadRecords();
 };
 
+$("newAppBtn").onclick = async () => {
+  const name = prompt("Enter new app display name:");
+  if (!name?.trim()) return;
+  const appId = slug(name);
+  if (!appId) return notice("Invalid name.", true);
+  if (apps.some(a => a.appId === appId)) return notice("App ID already exists.", true);
+  
+  const a = { appId, name: name.trim() };
+  await setDoc(doc(db, "apps", appId), { ...a, createdAt: serverTimestamp() });
+  apps.push(a);
+  activeApp = appId;
+  localStorage.setItem("multiAdminActiveApp", appId);
+  renderApps();
+  await loadFields();
+  await loadRecords();
+  notice("App created: " + appId);
+};
+
+$("renameBtn").onclick = async () => {
+  const name = prompt("New display name for " + activeName() + ":", activeName());
+  if (!name?.trim()) return;
+  await setDoc(doc(db, "apps", activeApp), { appId: activeApp, name: name.trim(), updatedAt: serverTimestamp() }, { merge: true });
+  apps = apps.map(a => a.appId === activeApp ? { ...a, name: name.trim() } : a);
+  renderApps();
+  notice("App renamed. appId and existing records remain intact.");
+};
+
+$("newRecordBtn").onclick = () => openEditor();
+$("cancelBtn").onclick = closeEditor;
+$("saveBtn").onclick = async () => {
+  try { await saveRecord(); } catch (e) { notice(e.message, true); }
+};
+
+$("addFieldBtn").onclick = async () => {
+  const label = $("fieldLabel").value.trim();
+  const type = $("fieldType").value;
+  const options = $("fieldOptions").value.split(",").map(x => x.trim()).filter(Boolean);
+  
+  if (!label) return notice("Enter a field label.", true);
+  const f = { key: slug(label), label, type, options: type === "select" ? options : [] };
+  if (fields.some(x => x.key === f.key)) return notice("A field with this key already exists.", true);
+  
+  fields.push(f);
+  await setDoc(doc(db, "appFields", activeApp), { appId: activeApp, fields, updatedAt: serverTimestamp() }, { merge: true });
+  $("fieldLabel").value = "";
+  $("fieldOptions").value = "";
+  renderFieldList();
+  notice("Custom field added.");
+};
+
+$("fieldList").onclick = async e => {
+  const b = e.target.closest("[data-rmfield]");
+  if (!b) return;
+  fields.splice(Number(b.dataset.rmfield), 1);
+  await setDoc(doc(db, "appFields", activeApp), { appId: activeApp, fields, updatedAt: serverTimestamp() }, { merge: true });
+  renderFieldList();
+};
+
+$("search").oninput = renderRecords;
+$("statusFilter").onchange = renderRecords;
+
+$("records").onclick = async e => {
+  const edit = e.target.closest("[data-edit]");
+  const del = e.target.closest("[data-delete]");
+  const st = e.target.closest("[data-status]");
+  
+  try {
+    if (edit) {
+      const r = records.find(x => x.id === edit.dataset.edit);
+      if (r) openEditor(r);
+    }
+    
+    if (del && confirm("Permanently delete this record?")) {
+      await deleteDoc(doc(db, "posts", del.dataset.delete));
+      await loadRecords();
+      notice("Record deleted.");
+    }
+    
+    if (st) {
+      const r = records.find(x => x.id === st.dataset.status);
+      if (!r) return;
+      const next = prompt("Enter status: pending, approved, rejected, heard_seen, blocked", statusOf(r));
+      if (next) {
+        const key = r.approvalStatus !== undefined ? "approvalStatus" : r.exchangeStatus !== undefined ? "exchangeStatus" : "status";
+        await updateDoc(doc(db, "posts", r.id), { [key]: next, updatedAt: serverTimestamp() });
+        await loadRecords();
+        notice("Status updated.");
+      }
+    }
+  } catch (err) { notice(err.message, true); }
+};
 </script>
-
 </body>
 </html>
