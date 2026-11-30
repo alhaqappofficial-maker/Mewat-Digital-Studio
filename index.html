@@ -13,12 +13,12 @@
     --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
     --shadow-md: 0 12px 32px -12px rgba(0,0,0,0.55);
     --shadow-lg: 0 30px 80px -20px rgba(0,0,0,0.75);
-    --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+    --ring: 0 0 0 3px rgba(124,156,255,0.28);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body { background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; transition: background-color .25s, color .25s; -webkit-font-smoothing: antialiased; }
-  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(1000px 520px at 15% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%), radial-gradient(800px 420px at 95% 5%, color-mix(in srgb, var(--purple) 6%, transparent), transparent 55%); }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(1000px 520px at 15% -10%, rgba(124,156,255,0.10), transparent 60%), radial-gradient(800px 420px at 95% 5%, rgba(192,132,252,0.06), transparent 55%); }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; border: 0; background: transparent; }
   h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
@@ -30,35 +30,35 @@
   .btn:active { transform: translateY(0); }
   .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
   .btn.primary { background: var(--accent); color: #081126; }
-  .btn.primary:hover { box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .btn.primary:hover { box-shadow: 0 8px 20px -6px rgba(124,156,255,0.55); }
   .btn.ghost { background: var(--panel2); color: var(--text); border-color: var(--line); }
-  .btn.ghost:hover { background: color-mix(in srgb, var(--panel2) 70%, var(--accent) 30%); }
-  .btn.danger { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); border-color: color-mix(in srgb, var(--red) 40%, transparent); }
+  .btn.ghost:hover { background: rgba(124,156,255,0.15); }
+  .btn.danger { background: rgba(255,113,133,0.14); color: var(--red); border-color: rgba(255,113,133,0.4); }
   .btn.danger:hover { background: var(--red); color: #fff; }
   .btn.full { width: 100%; justify-content: center; }
   .btn.sm { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
   .icon-btn { width: 34px; height: 34px; border-radius: 9px; display: inline-grid; place-items: center; color: var(--muted); background: transparent; border: 1px solid transparent; transition: background .2s, color .2s, border-color .2s; }
   .icon-btn:hover { background: var(--panel2); color: var(--text); border-color: var(--line); }
 
-  .topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px max(16px, calc((100% - 1240px)/2)); background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--line-soft); }
+  .topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px max(16px, calc((100% - 1240px)/2)); background: rgba(11,16,32,0.82); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--line-soft); }
   .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-mark { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 40%, var(--purple))); color: #081126; font-size: 20px; font-weight: 800; box-shadow: var(--shadow-sm); }
+  .brand-mark { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), #b18bff); color: #081126; font-size: 20px; font-weight: 800; box-shadow: var(--shadow-sm); }
   .brand-name { font-size: 16px; font-weight: 700; }
   .brand-sub { font-size: 12px; color: var(--muted); }
   .topbar-right { display: flex; align-items: center; gap: 8px; }
   .user-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); }
-  .user-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); }
+  .user-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(66,214,164,0.25); }
 
   main { max-width: 1240px; margin: 0 auto; padding: 22px 16px 80px; }
 
   .login-wrap { display: grid; place-items: center; min-height: calc(100vh - 160px); padding: 20px; }
   .login-card { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-lg); }
-  .login-mark { width: 52px; height: 52px; margin: 0 auto 18px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; font-weight: 800; color: #081126; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 40%, var(--purple))); box-shadow: var(--shadow-md); }
+  .login-mark { width: 52px; height: 52px; margin: 0 auto 18px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; font-weight: 800; color: #081126; background: linear-gradient(135deg, var(--accent), #b18bff); box-shadow: var(--shadow-md); }
   .login-card h2 { text-align: center; font-size: 22px; }
   .login-card .muted { text-align: center; margin: 6px 0 24px; color: var(--muted); font-size: 13.5px; }
 
   label { display: block; font-size: 12.5px; color: var(--muted); margin: 14px 0 6px; font-weight: 500; }
-  input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 60%, var(--panel)); color: var(--text); outline: none; transition: border-color .15s, box-shadow .15s, background .15s; }
+  input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line); background: #0d1528; color: var(--text); outline: none; transition: border-color .15s, box-shadow .15s; }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: var(--ring); }
   textarea { min-height: 100px; resize: vertical; }
   select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
@@ -66,14 +66,14 @@
   .app-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px; border-radius: var(--radius-lg); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); margin-bottom: 16px; }
   .app-select { min-width: 260px; padding: 9px 34px 9px 12px; border-radius: 10px; background-color: var(--panel2); border: 1px solid var(--line); font-weight: 600; cursor: pointer; }
   .spacer { flex: 1; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); color: var(--text); }
-  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(124,156,255,0.14); border: 1px solid rgba(124,156,255,0.4); color: var(--text); }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(124,156,255,0.25); }
 
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); transition: all .15s; }
-  .tab:hover { color: var(--text); border-color: color-mix(in srgb, var(--line) 40%, var(--accent) 60%); }
-  .tab.active { background: var(--accent); color: #081126; border-color: transparent; box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
-  .tab-count { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 55%, transparent); color: inherit; font-weight: 700; }
+  .tab:hover { color: var(--text); border-color: rgba(124,156,255,0.6); }
+  .tab.active { background: var(--accent); color: #081126; border-color: transparent; box-shadow: 0 6px 16px -6px rgba(124,156,255,0.5); }
+  .tab-count { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: rgba(11,16,32,0.35); color: inherit; font-weight: 700; }
 
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
   .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
@@ -90,13 +90,12 @@
   .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .filter-chips .chip { background: var(--panel); border-color: var(--line); color: var(--muted); cursor: pointer; padding: 7px 12px; }
   .filter-chips .chip:hover { color: var(--text); }
-  .filter-chips .chip.active { background: var(--panel2); color: var(--text); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-  .filter-chips .chip.active::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .filter-chips .chip.active { background: var(--panel2); color: var(--text); border-color: rgba(124,156,255,0.55); }
   .sort-select { width: auto; min-width: 150px; padding: 9px 34px 9px 12px; }
 
   .records { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px; transition: border-color .15s, transform .15s, box-shadow .2s; }
-  .card:hover { border-color: color-mix(in srgb, var(--line) 40%, var(--accent) 60%); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .card:hover { border-color: rgba(124,156,255,0.6); box-shadow: var(--shadow-md); transform: translateY(-2px); }
   .card .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .card h3 { font-size: 16px; line-height: 1.35; word-break: break-word; margin: 2px 0; }
   .card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
@@ -106,25 +105,25 @@
   .card-meta b { color: var(--text); font-weight: 500; }
   .card-actions { display: flex; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line-soft); margin-top: auto; }
   .card-actions .btn { flex: 1; justify-content: center; }
-  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: capitalize; letter-spacing: .02em; background: color-mix(in srgb, var(--tone, var(--accent)) 15%, transparent); color: var(--tone, var(--accent)); border: 1px solid color-mix(in srgb, var(--tone, var(--accent)) 40%, transparent); }
-  .badge[data-tone="amber"] { --tone: var(--amber); }
-  .badge[data-tone="green"] { --tone: var(--green); }
-  .badge[data-tone="red"]   { --tone: var(--red); }
-  .badge[data-tone="purple"]{ --tone: var(--purple); }
-  .badge[data-tone="slate"] { --tone: var(--muted); }
+
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .02em; background: rgba(148,163,184,0.14); color: var(--muted); border: 1px solid rgba(148,163,184,0.35); }
+  .badge[data-tone="amber"]  { background: rgba(255,198,109,0.15); color: var(--amber); border-color: rgba(255,198,109,0.45); }
+  .badge[data-tone="green"]  { background: rgba(66,214,164,0.15); color: var(--green); border-color: rgba(66,214,164,0.45); }
+  .badge[data-tone="red"]    { background: rgba(255,113,133,0.15); color: var(--red); border-color: rgba(255,113,133,0.45); }
+  .badge[data-tone="purple"] { background: rgba(192,132,252,0.15); color: var(--purple); border-color: rgba(192,132,252,0.45); }
 
   .skeleton { pointer-events: none; }
-  .sk-line { height: 11px; border-radius: 6px; background: linear-gradient(90deg, var(--panel2), color-mix(in srgb, var(--panel2) 60%, var(--line)), var(--panel2)); background-size: 200% 100%; animation: sk 1.4s ease-in-out infinite; }
+  .sk-line { height: 11px; border-radius: 6px; background: linear-gradient(90deg, var(--panel2), #263553, var(--panel2)); background-size: 200% 100%; animation: sk 1.4s ease-in-out infinite; }
   .sk-line.sk-sm { width: 40%; }
   .sk-line.sk-lg { height: 16px; width: 75%; }
-  .sk-img { height: 170px; border-radius: 9px; background: var(--panel2); animation: sk 1.4s ease-in-out infinite; background-image: linear-gradient(90deg, var(--panel2), color-mix(in srgb, var(--panel2) 60%, var(--line)), var(--panel2)); background-size: 200% 100%; }
+  .sk-img { height: 170px; border-radius: 9px; animation: sk 1.4s ease-in-out infinite; background-image: linear-gradient(90deg, var(--panel2), #263553, var(--panel2)); background-size: 200% 100%; }
   @keyframes sk { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
   .empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 56px 20px; text-align: center; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: var(--radius-lg); }
   .empty-icon { font-size: 40px; opacity: .55; }
   .empty h4 { color: var(--text); font-size: 16px; }
 
   #modalRoot { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; pointer-events: none; }
-  .modal-backdrop { position: absolute; inset: 0; background: rgba(3, 7, 18, 0.68); backdrop-filter: blur(4px); opacity: 0; transition: opacity .18s ease; pointer-events: auto; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(3,7,18,0.68); backdrop-filter: blur(4px); opacity: 0; transition: opacity .18s ease; pointer-events: auto; }
   .modal-backdrop.show { opacity: 1; }
   .modal { position: relative; width: 100%; max-width: 520px; max-height: calc(100vh - 40px); display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); transform: scale(.96) translateY(8px); opacity: 0; transition: transform .18s ease, opacity .18s ease; pointer-events: auto; }
   .modal-backdrop.show .modal { transform: scale(1) translateY(0); opacity: 1; }
@@ -132,7 +131,7 @@
   .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--line-soft); }
   .modal-head h3 { font-size: 17px; }
   .modal-body { padding: 20px; overflow-y: auto; }
-  .modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--line-soft); background: color-mix(in srgb, var(--bg) 40%, transparent); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+  .modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--line-soft); background: rgba(11,16,32,0.4); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
   .modal .muted { color: var(--muted); font-size: 13.5px; }
 
   .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 16px; }
@@ -140,8 +139,8 @@
 
   .image-field { display: flex; flex-direction: column; gap: 10px; }
   .image-preview-box { position: relative; height: 180px; border: 2px dashed var(--line); border-radius: 12px; overflow: hidden; display: grid; place-items: center; background: var(--panel2); cursor: pointer; transition: border-color .15s, background .15s; }
-  .image-preview-box:hover { border-color: color-mix(in srgb, var(--line) 30%, var(--accent) 70%); }
-  .image-preview-box.dragover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel2)); }
+  .image-preview-box:hover { border-color: rgba(124,156,255,0.7); }
+  .image-preview-box.dragover { border-color: var(--accent); background: rgba(124,156,255,0.1); }
   .image-preview-box img { width: 100%; height: 100%; object-fit: contain; background: #000; }
   .image-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; text-align: center; padding: 16px; }
   .image-placeholder span:first-child { font-size: 32px; }
@@ -155,8 +154,8 @@
   .status-list { display: flex; flex-direction: column; gap: 8px; }
   .status-opt { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font-weight: 500; text-align: left; transition: all .15s; }
   .status-opt:hover { border-color: var(--accent); }
-  .status-opt.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--panel2)); }
-  .status-opt .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tone, var(--accent)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone, var(--accent)) 22%, transparent); }
+  .status-opt.active { border-color: var(--accent); background: rgba(124,156,255,0.14); }
+  .status-opt .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tone, var(--accent)); box-shadow: 0 0 0 3px rgba(148,163,184,0.22); }
   .status-opt[data-tone="amber"]  { --tone: var(--amber); }
   .status-opt[data-tone="green"]  { --tone: var(--green); }
   .status-opt[data-tone="red"]    { --tone: var(--red); }
@@ -171,9 +170,9 @@
   .toast-root { position: fixed; bottom: 20px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 10px; max-width: calc(100vw - 40px); }
   .toast { display: flex; align-items: flex-start; gap: 10px; min-width: 240px; max-width: 380px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-md); color: var(--text); font-size: 14px; transform: translateX(20px); opacity: 0; transition: transform .2s ease, opacity .2s ease; }
   .toast.show { transform: translateX(0); opacity: 1; }
-  .toast .toast-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent); }
-  .toast.error .toast-dot { background: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 22%, transparent); }
-  .toast.info .toast-dot { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .toast .toast-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; background: var(--green); box-shadow: 0 0 0 3px rgba(66,214,164,0.22); }
+  .toast.error .toast-dot { background: var(--red); box-shadow: 0 0 0 3px rgba(255,113,133,0.22); }
+  .toast.info .toast-dot { background: var(--accent); box-shadow: 0 0 0 3px rgba(124,156,255,0.22); }
 
   @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) {
@@ -274,6 +273,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from
 import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
+/* ============================= CONFIG ============================= */
 const firebaseConfig = {
   apiKey: "AIzaSyCD7oYAHtMY9PYA0Pd1iUXP4TZzcbcojSY",
   authDomain: "mewat-connect-community.firebaseapp.com",
@@ -294,6 +294,7 @@ const db = getFirestore(fb);
 const storage = getStorage(fb);
 const $ = id => document.getElementById(id);
 
+/* ============================= APPS & SCHEMA ============================= */
 const DEFAULT_APPS = [
   { appId: "mewat_connect", name: "Mewat Connect: Community" },
   { appId: "sout_al_haq", name: "Sout Al Haq" },
@@ -307,7 +308,6 @@ const DEFAULT_APPS = [
   { appId: "test_for_test", name: "Test-for-Test" }
 ];
 
-/* ============ MODULES — EXACT MATCH WITH OLD CODE (do not change) ============ */
 const MODULES = {
   sout_al_haq: ["Articles", "Duaa", "Images", "Alarm/Elaan", "Masjid Mashwara"],
   qalivo: ["Audio Entries"],
@@ -322,24 +322,23 @@ const MODULES = {
 };
 
 const APP_THEMES = {
-  falasteen_hub: { label: "Green · Black · White", bg: "#0a120c", panel: "#12211a", panel2: "#182b21", line: "#2a4032", text: "#f4fff7", muted: "#9bb5a4", accent: "#2ecc71" },
-  salahuddin_legacy: { label: "Dark green · Gold", bg: "#0b120e", panel: "#132018", panel2: "#1c2f22", line: "#3a4f2e", text: "#f7f3e6", muted: "#b0a88a", accent: "#d4a017" },
-  bjp_connect: { label: "Saffron · Orange · White", bg: "#1a120a", panel: "#24180e", panel2: "#2f1f12", line: "#5a3a1a", text: "#fff8f0", muted: "#c9a882", accent: "#ff6f00" },
-  indialove: { label: "Tricolor · Saffron · Blue", bg: "#0b1020", panel: "#141c31", panel2: "#1b2741", line: "#2b3856", text: "#eef3ff", muted: "#9aa9c5", accent: "#ff9933" },
-  qalivo: { label: "Emerald · Soft gold", bg: "#06231e", panel: "#0d332c", panel2: "#13443a", line: "#1f5c4f", text: "#f4ecd8", muted: "#a8bdb6", accent: "#42d6a4" },
-  default: { label: "Studio blue", bg: "#0b1020", panel: "#141c31", panel2: "#1b2741", line: "#2b3856", text: "#eef3ff", muted: "#9aa9c5", accent: "#7c9cff" }
+  falasteen_hub:    { label: "Green · Black · White",  bg: "#0a120c", panel: "#12211a", panel2: "#182b21", line: "#2a4032", text: "#f4fff7", muted: "#9bb5a4", accent: "#2ecc71" },
+  salahuddin_legacy:{ label: "Dark green · Gold",      bg: "#0b120e", panel: "#132018", panel2: "#1c2f22", line: "#3a4f2e", text: "#f7f3e6", muted: "#b0a88a", accent: "#d4a017" },
+  bjp_connect:      { label: "Saffron · Orange · White",bg: "#1a120a", panel: "#24180e", panel2: "#2f1f12", line: "#5a3a1a", text: "#fff8f0", muted: "#c9a882", accent: "#ff6f00" },
+  indialove:        { label: "Tricolor · Saffron · Blue",bg: "#0b1020", panel: "#141c31", panel2: "#1b2741", line: "#2b3856", text: "#eef3ff", muted: "#9aa9c5", accent: "#ff9933" },
+  qalivo:           { label: "Emerald · Soft gold",    bg: "#06231e", panel: "#0d332c", panel2: "#13443a", line: "#1f5c4f", text: "#f4ecd8", muted: "#a8bdb6", accent: "#42d6a4" },
+  default:          { label: "Studio blue",            bg: "#0b1020", panel: "#141c31", panel2: "#1b2741", line: "#2b3856", text: "#eef3ff", muted: "#9aa9c5", accent: "#7c9cff" }
 };
 
 const MASHWARA_OPTIONS = ["Aaj apni masjid ka gast", "Mera elaan", "Taleem", "Dusra gast", "Budha ka maswara", "Jumma ka maswara"];
 
-/* ============ BASE FIELDS — EXACT MATCH WITH OLD CODE ============ */
 const BASE_FIELDS = {
   "Articles": ["title", "content", "category", "imageUrl", "status"],
   "Duaa": ["title", "content", "category", "imageUrl", "status"],
   "Images": ["title", "imageUrl", "category", "status"],
   "Alarm/Elaan": ["title", "content", "category", "status"],
   "Masjid Mashwara": ["title", "content", "option", "area", "status"],
-  "Audio Entries": ["title", "artist", "category", "driveLink", "driveFileId", "rawUrl", "status"],
+  "Audio Entries": ["title", "artist", "category", "driveLink", "driveFileId", "rawUrl", "audioUrl", "githubRawUrl", "status"],
   "Matrimony Profiles": ["name", "age", "city", "education", "details", "photoUrl", "approvalStatus", "reportBlock"],
   "History": ["title", "content", "era", "imageUrl", "status"],
   "Stories": ["title", "content", "era", "imageUrl", "status"],
@@ -358,47 +357,49 @@ const LABELS = {
   content: "Story / Content", description: "Description", artist: "Reciter / Artist",
   driveLink: "Google Drive Link", driveFileId: "Google Drive File ID",
   rawUrl: "GitHub Raw Audio URL", audioUrl: "Direct Audio URL", githubRawUrl: "GitHub Raw URL",
-  approvalStatus: "Approval status", reportBlock: "Report / Block flag", photoUrl: "Photo",
-  imageUrl: "Cover image",
-  era: "Era / Topic", topic: "Era / Topic", option: "Mashwara option", submissionType: "Submission type",
-  videoUrl: "Video URL", testAppName: "App name", playLink: "Test / Play Store link",
+  approvalStatus: "Approval status", reportBlock: "Report / Block flag",
+  photoUrl: "Photo", imageUrl: "Cover image",
+  era: "Era / Topic", topic: "Era / Topic", option: "Mashwara option",
+  submissionType: "Submission type", videoUrl: "Video URL",
+  testAppName: "App name", playLink: "Test / Play Store link",
   tester: "Tester email / group", exchangeStatus: "Test exchange status"
 };
 
-const STATUSES = ["pending", "approved", "rejected", "heard_seen", "blocked", "Need Testing", "Testing Done", "Return Pending"];
-const STATUS_TONE = { pending: "amber", approved: "green", rejected: "red", heard_seen: "purple", blocked: "red", "Need Testing": "amber", "Testing Done": "green", "Return Pending": "purple" };
-const STATUS_BUCKET = { pending: "pending", "Need Testing": "pending", "Return Pending": "pending", approved: "approved", heard_seen: "approved", "Testing Done": "approved", rejected: "rejected", blocked: "rejected" };
+const STATUSES = ["pending","approved","rejected","heard_seen","blocked","Need Testing","Testing Done","Return Pending"];
+const STATUS_TONE = { pending:"amber", approved:"green", rejected:"red", heard_seen:"purple", blocked:"red", "Need Testing":"amber", "Testing Done":"green", "Return Pending":"purple" };
+const STATUS_BUCKET = { pending:"pending", "Need Testing":"pending", "Return Pending":"pending", approved:"approved", heard_seen:"approved", "Testing Done":"approved", rejected:"rejected", blocked:"rejected" };
 
 let apps = [], activeApp = "mewat_connect", activeModule = "", fields = [], records = [];
 let editing = null, currentStatus = "";
 
+/* ============================= HELPERS ============================= */
 const slug = s => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const pretty = s => String(s || "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-const activeName = () => apps.find(a => a.appId === activeApp)?.name || activeApp;
+const activeName = () => { const a = apps.find(x => x.appId === activeApp); return a ? a.name : activeApp; };
 const modulesFor = id => MODULES[id] || ["Posts", "Updates", "Gallery", "Information"];
 
-/* ---------- Session image uploads ---------- */
+/* ============================= IMAGE UPLOADER STATE ============================= */
 const sessionUploadPaths = new Set();
 const activeUploadTasks = new Set();
 
 function uploadImage(file, onProgress) {
   if (!file.type.startsWith("image/")) return Promise.reject(new Error("Only image files allowed."));
-  if (file.size > MAX_IMAGE_MB * 1024 * 1024) return Promise.reject(new Error(`Max ${MAX_IMAGE_MB} MB allowed.`));
+  if (file.size > MAX_IMAGE_MB * 1024 * 1024) return Promise.reject(new Error("Max " + MAX_IMAGE_MB + " MB allowed."));
   const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const path = `posts/${activeApp}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const path = "posts/" + activeApp + "/" + Date.now() + "_" + Math.random().toString(36).slice(2, 8) + "." + ext;
   const ref = storageRef(storage, path);
   const task = uploadBytesResumable(ref, file, { contentType: file.type });
   activeUploadTasks.add(task);
   return new Promise((resolve, reject) => {
     task.on("state_changed",
-      snap => onProgress?.((snap.bytesTransferred / snap.totalBytes) * 100),
+      snap => { if (onProgress) onProgress((snap.bytesTransferred / snap.totalBytes) * 100); },
       err => { activeUploadTasks.delete(task); reject(err); },
       async () => {
         activeUploadTasks.delete(task);
         try {
           const url = await getDownloadURL(task.snapshot.ref);
-          resolve({ url, path });
+          resolve({ url: url, path: path });
         } catch (e) { reject(e); }
       }
     );
@@ -406,7 +407,7 @@ function uploadImage(file, onProgress) {
 }
 async function deleteByPath(path) {
   try { await deleteObject(storageRef(storage, path)); }
-  catch (e) { console.warn("Storage delete failed:", path, e?.code || e?.message); }
+  catch (e) { console.warn("Storage delete failed:", path, e && (e.code || e.message)); }
 }
 async function deleteByUrl(url) {
   if (!url || typeof url !== "string") return;
@@ -416,29 +417,30 @@ async function deleteByUrl(url) {
   await deleteByPath(decodeURIComponent(m[1]));
 }
 async function cleanupSessionUploads() {
-  for (const task of activeUploadTasks) { try { task.cancel(); } catch {} }
+  activeUploadTasks.forEach(t => { try { t.cancel(); } catch (_) {} });
   activeUploadTasks.clear();
   await new Promise(r => setTimeout(r, 120));
-  for (const path of sessionUploadPaths) { await deleteByPath(path); }
+  for (const path of sessionUploadPaths) await deleteByPath(path);
   sessionUploadPaths.clear();
 }
 
-/* ---------- Toasts ---------- */
-function toast(msg, type = "success") {
+/* ============================= TOAST ============================= */
+function toast(msg, type) {
   const el = document.createElement("div");
   el.className = "toast" + (type === "error" ? " error" : type === "info" ? " info" : "");
-  el.innerHTML = `<span class="toast-dot"></span><span>${esc(msg)}</span>`;
+  el.innerHTML = '<span class="toast-dot"></span><span>' + esc(msg) + '</span>';
   $("toastRoot").appendChild(el);
   requestAnimationFrame(() => el.classList.add("show"));
   setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 220); }, 4000);
 }
 
-/* ---------- Modals ---------- */
+/* ============================= MODALS ============================= */
 let modalCloseCb = null;
-function openModal(html, opts = {}) {
+function openModal(html, opts) {
+  opts = opts || {};
   modalCloseCb = opts.onClose || null;
   const root = $("modalRoot");
-  root.innerHTML = `<div class="modal-backdrop"><div class="modal ${opts.lg ? "modal-lg" : ""}" role="dialog" aria-modal="true">${html}</div></div>`;
+  root.innerHTML = '<div class="modal-backdrop"><div class="modal ' + (opts.lg ? "modal-lg" : "") + '" role="dialog" aria-modal="true">' + html + '</div></div>';
   const backdrop = root.firstElementChild;
   backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
   const escHandler = e => { if (e.key === "Escape") closeModal(); };
@@ -454,17 +456,19 @@ function closeModal() {
   document.removeEventListener("keydown", backdrop._esc);
   backdrop.classList.remove("show");
   const cb = modalCloseCb; modalCloseCb = null;
-  setTimeout(() => { root.innerHTML = ""; if (cb) { try { cb(); } catch {} } }, 180);
+  setTimeout(() => { root.innerHTML = ""; if (cb) { try { cb(); } catch (_) {} } }, 180);
 }
-function promptModal({ title, label, value = "", placeholder = "", confirmText = "Save" }) {
+function promptModal(opts) {
   return new Promise(resolve => {
     let settled = false;
     const done = v => { if (settled) return; settled = true; closeModal(); resolve(v); };
-    const modal = openModal(`
-      <div class="modal-head"><h3>${esc(title)}</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>
-      <div class="modal-body"><label>${esc(label)}</label><input id="modalInput" value="${esc(value)}" placeholder="${esc(placeholder)}"></div>
-      <div class="modal-foot"><button class="btn ghost" data-cancel>Cancel</button><button class="btn primary" data-ok>${esc(confirmText)}</button></div>
-    `, { onClose: () => resolve(null) });
+    const bodyHtml =
+      '<div class="modal-head"><h3>' + esc(opts.title) + '</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>' +
+      '<div class="modal-body"><label>' + esc(opts.label) + '</label>' +
+      '<input id="modalInput" value="' + esc(opts.value || "") + '" placeholder="' + esc(opts.placeholder || "") + '"></div>' +
+      '<div class="modal-foot"><button class="btn ghost" data-cancel>Cancel</button>' +
+      '<button class="btn primary" data-ok>' + esc(opts.confirmText || "Save") + '</button></div>';
+    const modal = openModal(bodyHtml, { onClose: () => resolve(null) });
     const input = modal.querySelector("#modalInput");
     setTimeout(() => { input.focus(); input.select(); }, 60);
     const submit = () => { const v = input.value.trim(); done(v || null); };
@@ -473,15 +477,17 @@ function promptModal({ title, label, value = "", placeholder = "", confirmText =
     input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
   });
 }
-function confirmModal({ title, message, confirmText = "Confirm", danger = false }) {
+function confirmModal(opts) {
   return new Promise(resolve => {
     let settled = false;
     const done = v => { if (settled) return; settled = true; closeModal(); resolve(v); };
-    const modal = openModal(`
-      <div class="modal-head"><h3>${esc(title)}</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>
-      <div class="modal-body"><p class="muted" style="margin:0">${esc(message)}</p></div>
-      <div class="modal-foot"><button class="btn ghost" data-cancel>Cancel</button><button class="btn ${danger ? "danger" : "primary"}" data-ok>${esc(confirmText)}</button></div>
-    `, { onClose: () => resolve(false) });
+    const btnCls = opts.danger ? "danger" : "primary";
+    const bodyHtml =
+      '<div class="modal-head"><h3>' + esc(opts.title) + '</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>' +
+      '<div class="modal-body"><p class="muted" style="margin:0">' + esc(opts.message) + '</p></div>' +
+      '<div class="modal-foot"><button class="btn ghost" data-cancel>Cancel</button>' +
+      '<button class="btn ' + btnCls + '" data-ok>' + esc(opts.confirmText || "Confirm") + '</button></div>';
+    const modal = openModal(bodyHtml, { onClose: () => resolve(false) });
     modal.querySelector("[data-ok]").onclick = () => done(true);
     modal.querySelectorAll("[data-cancel]").forEach(b => b.onclick = () => done(false));
   });
@@ -490,29 +496,33 @@ function statusPickerModal(current) {
   return new Promise(resolve => {
     let settled = false;
     const done = v => { if (settled) return; settled = true; closeModal(); resolve(v); };
-    const list = STATUSES.map(s => `<button class="status-opt ${s === current ? "active" : ""}" data-tone="${STATUS_TONE[s] || "slate"}" data-val="${esc(s)}"><span class="status-dot"></span>${esc(pretty(s))}</button>`).join("");
-    const modal = openModal(`
-      <div class="modal-head"><h3>Change status</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>
-      <div class="modal-body"><div class="status-list">${list}</div></div>
-      <div class="modal-foot"><button class="btn ghost" data-cancel>Cancel</button></div>
-    `, { onClose: () => resolve(null) });
+    let list = "";
+    for (const s of STATUSES) {
+      list += '<button class="status-opt ' + (s === current ? "active" : "") + '" data-tone="' + (STATUS_TONE[s] || "slate") + '" data-val="' + esc(s) + '">' +
+        '<span class="status-dot"></span>' + esc(pretty(s)) + '</button>';
+    }
+    const bodyHtml =
+      '<div class="modal-head"><h3>Change status</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>' +
+      '<div class="modal-body"><div class="status-list">' + list + '</div></div>' +
+      '<div class="modal-foot"><button class="btn ghost" data-cancel>Cancel</button></div>';
+    const modal = openModal(bodyHtml, { onClose: () => resolve(null) });
     modal.querySelectorAll("[data-val]").forEach(b => b.onclick = () => done(b.dataset.val));
     modal.querySelectorAll("[data-cancel]").forEach(b => b.onclick = () => done(null));
   });
 }
 
-/* ---------- Theme ---------- */
+/* ============================= THEME ============================= */
 function applyTheme(appId) {
   const t = APP_THEMES[appId] || APP_THEMES.default;
   const root = document.documentElement;
-  ["bg", "panel", "panel2", "line", "text", "muted", "accent"].forEach(k => root.style.setProperty("--" + k, t[k]));
+  ["bg","panel","panel2","line","text","muted","accent"].forEach(k => root.style.setProperty("--" + k, t[k]));
   $("themeLabel").textContent = t.label;
 }
 
-/* ---------- Apps ---------- */
+/* ============================= APPS ============================= */
 async function loadApps() {
   const snap = await getDocs(collection(db, "apps"));
-  apps = snap.docs.map(d => ({ appId: d.id, ...d.data() }));
+  apps = snap.docs.map(d => Object.assign({ appId: d.id }, d.data()));
   for (const a of DEFAULT_APPS) {
     if (!apps.some(x => x.appId === a.appId)) {
       apps.push(a);
@@ -525,7 +535,7 @@ async function loadApps() {
   applyTheme(activeApp);
 }
 function renderApps() {
-  $("appSwitch").innerHTML = apps.map(a => `<option value="${esc(a.appId)}">${esc(a.name)}</option>`).join("");
+  $("appSwitch").innerHTML = apps.map(a => '<option value="' + esc(a.appId) + '">' + esc(a.name) + '</option>').join("");
   $("appSwitch").value = activeApp;
   renderTabs();
 }
@@ -534,7 +544,9 @@ function renderTabs() {
   if (!ms.includes(activeModule)) activeModule = ms[0];
   $("sectionTabs").innerHTML = ms.map(m => {
     const count = recordsForModule(m).length;
-    return `<button class="tab ${m === activeModule ? "active" : ""}" data-section="${esc(m)}" role="tab">${esc(m)} <span class="tab-count">${count}</span></button>`;
+    const cls = m === activeModule ? "tab active" : "tab";
+    return '<button class="' + cls + '" data-section="' + esc(m) + '" role="tab">' + esc(m) +
+      ' <span class="tab-count">' + count + '</span></button>';
   }).join("");
 }
 function recordsForModule(m) {
@@ -546,31 +558,34 @@ function recordsForModule(m) {
   });
 }
 
-/* ---------- Records ---------- */
+/* ============================= RECORDS ============================= */
 async function loadFields() {
   const s = await getDoc(doc(db, "appFields", activeApp));
   fields = s.exists() ? (s.data().fields || []) : [];
 }
 function renderSkeletons() {
-  $("records").innerHTML = Array(6).fill(0).map(() => `
-    <div class="card skeleton">
-      <div class="sk-line sk-sm"></div>
-      <div class="sk-line sk-lg"></div>
-      <div class="sk-img"></div>
-      <div class="sk-line"></div>
-      <div class="sk-line sk-sm"></div>
-    </div>`).join("");
+  let cards = "";
+  for (let i = 0; i < 6; i++) {
+    cards += '<div class="card skeleton">' +
+      '<div class="sk-line sk-sm"></div>' +
+      '<div class="sk-line sk-lg"></div>' +
+      '<div class="sk-img"></div>' +
+      '<div class="sk-line"></div>' +
+      '<div class="sk-line sk-sm"></div>' +
+    '</div>';
+  }
+  $("records").innerHTML = cards;
 }
 async function loadRecords() {
   renderSkeletons();
   try {
     const snap = await getDocs(collection(db, "posts"));
-    const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const all = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
     records = all.filter(r => (r.appId || "mewat_connect") === activeApp);
     renderAll();
   } catch (e) {
     toast(e.message, "error");
-    $("records").innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div><h4>Could not load records</h4><p class="muted">${esc(e.message)}</p></div>`;
+    $("records").innerHTML = '<div class="empty"><div class="empty-icon">⚠️</div><h4>Could not load records</h4><p class="muted">' + esc(e.message) + '</p></div>';
   }
 }
 function timeOf(r) {
@@ -583,13 +598,14 @@ function timeOf(r) {
 }
 function relTime(ms) {
   if (!ms) return "—";
-  const diff = Date.now() - ms, m = Math.floor(diff / 60000);
+  const diff = Date.now() - ms;
+  const m = Math.floor(diff / 60000);
   if (m < 1) return "just now";
-  if (m < 60) return `${m}m ago`;
+  if (m < 60) return m + "m ago";
   const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
+  if (h < 24) return h + "h ago";
   const d = Math.floor(h / 24);
-  if (d < 7) return `${d}d ago`;
+  if (d < 7) return d + "d ago";
   return new Date(ms).toLocaleDateString();
 }
 function statusKey(r) {
@@ -610,913 +626,173 @@ function renderStats() {
   $("rejected").textContent = totals.rejected;
 }
 function renderStatusChips() {
-  const opts = [["", "All"], ...STATUSES.map(s => [s, pretty(s)])];
-  $("statusChips").innerHTML = opts.map(([val, label]) => `<button class="chip ${currentStatus === val ? "active" : ""}" data-status="${esc(val)}">${esc(label)}</button>`).join("");
+  const rows = [["", "All"]].concat(STATUSES.map(s => [s, pretty(s)]));
+  $("statusChips").innerHTML = rows.map(pair => {
+    const val = pair[0], label = pair[1];
+    const cls = currentStatus === val ? "chip active" : "chip";
+    return '<button class="' + cls + '" data-status="' + esc(val) + '">' + esc(label) + '</button>';
+  }).join("");
 }
 function renderRecords() {
   const q = $("search").value.trim().toLowerCase();
   const sort = $("sortBy").value;
   let shown = recordsForModule(activeModule);
-  if (q) shown = shown.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+  if (q) shown = shown.filter(r => JSON.stringify(r).toLowerCase().indexOf(q) !== -1);
   if (currentStatus) shown = shown.filter(r => statusOf(r) === currentStatus);
   shown.sort((a, b) => {
-    if (sort === "title") return String(a.title || a.name || a.testAppName || "").localeCompare(String(b.title || b.name || b.testAppName || ""));
-    const ta = timeOf(a), tb = timeOf(b);
-    return sort === "old" ? ta - tb : tb - ta;
-  });
-  if (!shown.length) {
-    $("records").innerHTML = `<div class="empty"><div class="empty-icon">🗂️</div><h4>No records here yet</h4><p class="muted">${q || currentStatus ? "Try clearing your search or status filter." : "Create your first post with an image."}</p>${(!q && !currentStatus) ? `<button class="btn primary" onclick="document.getElementById('newRecordBtn').click()">+ Create post</button>` : ""}</div>`;
-    return;
-  }
-  $("records").innerHTML = shown.map(r => {
-    const title = r.title || r.name || r.testAppName || "Untitled";
-    const body = r.content || r.description || r.details || r.notes || "";
-    const image = r.imageUrl || r.photoUrl || "";
-    const audio = r.audioUrl || r.githubRawUrl || r.rawUrl || r.driveLink || "";
-    const st = statusOf(r);
-    const custom = Object.entries(r.custom || {}).map(([k, v]) => `<div class="card-meta"><b>${esc(k)}:</b> ${esc(v)}</div>`).join("");
-    const media = image ? `<img src="${esc(image)}" alt="" loading="lazy" onerror="this.style.display='none'">` : "";
-    const player = audio && /^https:\/\//i.test(audio) ? `<audio controls preload="none" src="${esc(audio)}"></audio>` : "";
-    const meta = r.area || r.city || r.category || r.era || r.topic || "";
-    return `
-      <article class="card">
-        <div class="card-top">
-          <span class="badge" data-tone="slate">${esc(r.module || activeModule)}</span>
-          <span class="badge" data-tone="${statusTone(st)}">${esc(pretty(st))}</span>
-        </div>
-        <h3>${esc(title)}</h3>
-        ${media}${player}
-        ${body ? `<p>${esc(String(body).slice(0, 150))}${String(body).length > 150 ? "…" : ""}</p>` : ""}
-        <div class="card-meta">${meta ? `📍 <b>${esc(meta)}</b> · ` : ""}<span title="${esc(new Date(timeOf(r)).toLocaleString())}">🕒 ${esc(relTime(timeOf(r)))}</span></div>
-        ${custom}
-        <div class="card-actions">
-          <button class="btn ghost sm" data-edit="${esc(r.id)}">Edit</button>
-          <button class="btn ghost sm" data-status="${esc(r.id)}">Status</button>
-          <button class="btn danger sm" data-delete="${esc(r.id)}">Delete</button>
-        </div>
-      </article>`;
-  }).join("");
-}
-
-/* ---------- Image field ---------- */
-function imageFieldHtml(label, name, value) {
-  return `<div class="full">
-    <label>${esc(label)}</label>
-    <div class="image-field" data-image-field>
-      <div class="image-preview-box" data-drop>
-        <img data-preview alt="" src="${esc(value)}" ${value ? "" : 'style="display:none"'}>
-        <div class="image-placeholder" data-placeholder ${value ? 'style="display:none"' : ""}>
-          <span>🖼️</span>
-          <span>Click to upload, drag & drop, or paste</span>
-        </div>
-        <div class="upload-overlay hidden" data-progress-wrap>
-          <div class="upload-bar-track"><div class="upload-bar" data-bar></div></div>
-          <span data-progress-text>Uploading… 0%</span>
-        </div>
-      </div>
-      <div class="image-row">
-        <input type="url" name="${esc(name)}" value="${esc(value)}" placeholder="https://… or upload" data-url-input>
-        <button type="button" class="btn ghost sm" data-upload-btn>Upload</button>
-        <button type="button" class="btn danger sm" data-remove-image ${value ? "" : "disabled"}>Remove</button>
-      </div>
-      <input type="file" accept="image/*" hidden data-file-input>
-      <div class="image-hint" data-hint>JPG · PNG · WebP · max ${MAX_IMAGE_MB} MB</div>
-    </div>
-  </div>`;
-}
-
-/* ---------- Form inputs ---------- */
-function inputFor(key, val = "", custom = null) {
-  const label = custom?.label || LABELS[key] || pretty(key);
-  const type = custom?.type || "text";
-  const name = custom ? `custom.${custom.key}` : key;
-  const safeName = esc(name), safeVal = esc(val);
-  const full = type === "textarea" || ["content", "description", "details", "notes"].includes(key);
-
-  if (!custom && (key === "imageUrl" || key === "photoUrl")) return imageFieldHtml(label, name, val);
-
-  if (!custom && (key === "status" || key === "approvalStatus")) {
-    const opts = ["pending", "approved", "rejected", "heard_seen", "blocked"];
-    return `<div class="${full ? "full" : ""}"><label>${esc(label)}</label><select name="${safeName}">${opts.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${pretty(o)}</option>`).join("")}</select></div>`;
-  }
-  if (!custom && key === "reportBlock") {
-    const opts = ["none", "reported", "blocked"];
-    return `<div><label>${esc(label)}</label><select name="${safeName}">${opts.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${pretty(o)}</option>`).join("")}</select></div>`;
-  }
-  if (!custom && key === "exchangeStatus") {
-    const opts = ["Need Testing", "Testing Done", "Return Pending"];
-    return `<div><label>${esc(label)}</label><select name="${safeName}">${opts.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>`;
-  }
-  if (!custom && key === "submissionType") {
-    return `<div><label>${esc(label)}</label><select name="${safeName}"><option value="text" ${val === "text" ? "selected" : ""}>Text (Dil Ki Baat)</option><option value="video" ${val === "video" ? "selected" : ""}>Video (Dil Ki Baat)</option></select></div>`;
-  }
-  if (!custom && key === "option") {
-    return `<div><label>${esc(label)}</label><select name="${safeName}">${MASHWARA_OPTIONS.map(o => `<option value="${esc(o)}" ${val === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>`;
-  }
-  if (custom && type === "select") {
-    return `<div><label>${esc(label)}</label><select name="${safeName}">${(custom.options || []).map(o => `<option value="${esc(o)}" ${val === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>`;
-  }
-  if (type === "textarea") {
-    return `<div class="full"><label>${esc(label)}</label><textarea name="${safeName}">${safeVal}</textarea></div>`;
-  }
-  const inputType = type === "url" ? "url" : type === "number" ? "number" : "text";
-  return `<div class="${full ? "full" : ""}"><label>${esc(label)}</label><input name="${safeName}" type="${inputType}" value="${safeVal}" ${inputType === "url" ? 'placeholder="https://"' : ""}></div>`;
-}
-
-/* ---------- Wire image uploaders ---------- */
-function wireImageFields(modal) {
-  modal.querySelectorAll("[data-image-field]").forEach(box => {
-    const urlInput = box.querySelector("[data-url-input]");
-    const fileInput = box.querySelector("[data-file-input]");
-    const preview = box.querySelector("[data-preview]");
-    const placeholder = box.querySelector("[data-placeholder]");
-    const dropZone = box.querySelector("[data-drop]");
-    const progressWrap = box.querySelector("[data-progress-wrap]");
-    const bar = box.querySelector("[data-bar]");
-    const progressText = box.querySelector("[data-progress-text]");
-    const removeBtn = box.querySelector("[data-remove-image]");
-    const uploadBtn = box.querySelector("[data-upload-btn]");
-    const hint = box.querySelector("[data-hint]");
-    const defaultHint = `JPG · PNG · WebP · max ${MAX_IMAGE_MB} MB`;
-
-    const updatePreview = url => {
-      if (url) { preview.src = url; preview.style.display = ""; placeholder.style.display = "none"; removeBtn.disabled = false; }
-      else { preview.removeAttribute("src"); preview.style.display = "none"; placeholder.style.display = ""; removeBtn.disabled = true; }
-    };
-    preview.addEventListener("error", () => { preview.style.display = "none"; if (!urlInput.value.trim()) placeholder.style.display = ""; });
-    urlInput.addEventListener("input", () => updatePreview(urlInput.value.trim()));
-    urlInput.addEventListener("paste", e => {
-      const items = e.clipboardData?.items; if (!items) return;
-      for (const it of items) { if (it.type.startsWith("image/")) { e.preventDefault(); const f = it.getAsFile(); if (f) doUpload(f); return; } }
-    });
-    removeBtn.addEventListener("click", async () => {
-      if (urlInput._sessionPath) { await deleteByPath(urlInput._sessionPath); sessionUploadPaths.delete(urlInput._sessionPath); urlInput._sessionPath = null; }
-      urlInput.value = ""; updatePreview("");
-    });
-    uploadBtn.addEventListener("click", () => fileInput.click());
-    dropZone.addEventListener("click", () => fileInput.click());
-    fileInput.addEventListener("change", () => { const f = fileInput.files?.[0]; fileInput.value = ""; if (f) doUpload(f); });
-    ["dragenter", "dragover"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add("dragover"); }));
-    ["dragleave", "dragend"].forEach(ev => dropZone.addEventListener(ev, () => dropZone.classList.remove("dragover")));
-    dropZone.addEventListener("drop", e => { e.preventDefault(); dropZone.classList.remove("dragover"); const f = e.dataTransfer?.files?.[0]; if (f) doUpload(f); });
-
-    const doUpload = async file => {
-      hint.textContent = defaultHint;
-      if (urlInput._sessionPath) { await deleteByPath(urlInput._sessionPath); sessionUploadPaths.delete(urlInput._sessionPath); urlInput._sessionPath = null; }
-      progressWrap.classList.remove("hidden"); bar.style.width = "0%"; progressText.textContent = "Uploading… 0%";
-      try {
-        const { url, path } = await uploadImage(file, pct => { bar.style.width = pct + "%"; progressText.textContent = `Uploading… ${Math.round(pct)}%`; });
-        sessionUploadPaths.add(path); urlInput._sessionPath = path; urlInput.value = url; updatePreview(url);
-        toast("Image uploaded.");
-      } catch (e) { toast(e.message || "Upload failed.", "error"); }
-      finally { progressWrap.classList.add("hidden"); }
-    };
-  });
-}
-
-/* ---------- Editor ---------- */
-function defaultVal(key) {
-  if (["status", "approvalStatus"].includes(key)) return "pending";
-  if (key === "reportBlock") return "none";
-  if (key === "exchangeStatus") return "Need Testing";
-  if (key === "submissionType") return "text";
-  return "";
-}
-function openEditor(r = null) {
-  editing = r;
-  const keys = BASE_FIELDS[activeModule] || ["title", "description", "category", "status"];
-  const html = keys.map(k => inputFor(k, r?.[k] ?? defaultVal(k))).join("")
-    + fields.map(f => inputFor(f.key, r?.custom?.[f.key] ?? "", f)).join("");
-  const modal = openModal(`
-    <div class="modal-head"><h3>${r ? "Edit post" : "Create post"} · ${esc(activeModule)}</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>
-    <div class="modal-body"><div class="form-grid" id="formFields">${html}</div></div>
-    <div class="modal-foot">
-      <button class="btn ghost" data-cancel>Ca<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mewat Digital Studio — Super Admin</title>
-<style>
-  :root {
-    --bg: #0b1020; --panel: #141c31; --panel2: #1b2741; --line: #2b3856;
-    --line-soft: rgba(148,163,184,0.14); --text: #eef3ff; --muted: #9aa9c5;
-    --accent: #7c9cff; --green: #42d6a4; --red: #ff7185; --amber: #ffc66d; --purple: #c084fc;
-    --radius: 12px; --radius-lg: 18px;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
-    --shadow-md: 0 12px 32px -12px rgba(0,0,0,0.55);
-    --shadow-lg: 0 30px 80px -20px rgba(0,0,0,0.75);
-    --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body { background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; transition: background-color .25s, color .25s; -webkit-font-smoothing: antialiased; }
-  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(1000px 520px at 15% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%), radial-gradient(800px 420px at 95% 5%, color-mix(in srgb, var(--purple) 6%, transparent), transparent 55%); }
-  button, input, select, textarea { font: inherit; color: inherit; }
-  button { cursor: pointer; border: 0; background: transparent; }
-  h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
-  a { color: var(--accent); }
-  .hidden { display: none !important; }
-
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; transition: transform .12s ease, box-shadow .2s, background .2s, opacity .2s; border: 1px solid transparent; white-space: nowrap; }
-  .btn:hover { transform: translateY(-1px); }
-  .btn:active { transform: translateY(0); }
-  .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
-  .btn.primary { background: var(--accent); color: #081126; }
-  .btn.primary:hover { box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent) 55%, transparent); }
-  .btn.ghost { background: var(--panel2); color: var(--text); border-color: var(--line); }
-  .btn.ghost:hover { background: color-mix(in srgb, var(--panel2) 70%, var(--accent) 30%); }
-  .btn.danger { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); border-color: color-mix(in srgb, var(--red) 40%, transparent); }
-  .btn.danger:hover { background: var(--red); color: #fff; }
-  .btn.full { width: 100%; justify-content: center; }
-  .btn.sm { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
-  .icon-btn { width: 34px; height: 34px; border-radius: 9px; display: inline-grid; place-items: center; color: var(--muted); background: transparent; border: 1px solid transparent; transition: background .2s, color .2s, border-color .2s; }
-  .icon-btn:hover { background: var(--panel2); color: var(--text); border-color: var(--line); }
-
-  .topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px max(16px, calc((100% - 1240px)/2)); background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--line-soft); }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-mark { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 40%, var(--purple))); color: #081126; font-size: 20px; font-weight: 800; box-shadow: var(--shadow-sm); }
-  .brand-name { font-size: 16px; font-weight: 700; }
-  .brand-sub { font-size: 12px; color: var(--muted); }
-  .topbar-right { display: flex; align-items: center; gap: 8px; }
-  .user-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); }
-  .user-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); }
-
-  main { max-width: 1240px; margin: 0 auto; padding: 22px 16px 80px; }
-
-  .login-wrap { display: grid; place-items: center; min-height: calc(100vh - 160px); padding: 20px; }
-  .login-card { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-lg); }
-  .login-mark { width: 52px; height: 52px; margin: 0 auto 18px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; font-weight: 800; color: #081126; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 40%, var(--purple))); box-shadow: var(--shadow-md); }
-  .login-card h2 { text-align: center; font-size: 22px; }
-  .login-card .muted { text-align: center; margin: 6px 0 24px; color: var(--muted); font-size: 13.5px; }
-
-  label { display: block; font-size: 12.5px; color: var(--muted); margin: 14px 0 6px; font-weight: 500; }
-  input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 60%, var(--panel)); color: var(--text); outline: none; transition: border-color .15s, box-shadow .15s, background .15s; }
-  input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: var(--ring); }
-  textarea { min-height: 100px; resize: vertical; }
-  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
-
-  .app-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px; border-radius: var(--radius-lg); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm); margin-bottom: 16px; }
-  .app-select { min-width: 260px; padding: 9px 34px 9px 12px; border-radius: 10px; background-color: var(--panel2); border: 1px solid var(--line); font-weight: 600; cursor: pointer; }
-  .spacer { flex: 1; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); color: var(--text); }
-  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
-
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); transition: all .15s; }
-  .tab:hover { color: var(--text); border-color: color-mix(in srgb, var(--line) 40%, var(--accent) 60%); }
-  .tab.active { background: var(--accent); color: #081126; border-color: transparent; box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
-  .tab-count { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 55%, transparent); color: inherit; font-weight: 700; }
-
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
-  .stat span { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-  .stat b { font-size: 24px; line-height: 1.1; }
-  .stat.pending b { color: var(--amber); }
-  .stat.approved b { color: var(--green); }
-  .stat.rejected b { color: var(--red); }
-
-  .filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-  .search-wrap { position: relative; flex: 1 1 260px; max-width: 420px; }
-  .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-  .search-wrap input { padding-left: 38px; }
-  .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .filter-chips .chip { background: var(--panel); border-color: var(--line); color: var(--muted); cursor: pointer; padding: 7px 12px; }
-  .filter-chips .chip:hover { color: var(--text); }
-  .filter-chips .chip.active { background: var(--panel2); color: var(--text); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-  .filter-chips .chip.active::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-  .sort-select { width: auto; min-width: 150px; padding: 9px 34px 9px 12px; }
-
-  .records { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px; transition: border-color .15s, transform .15s, box-shadow .2s; }
-  .card:hover { border-color: color-mix(in srgb, var(--line) 40%, var(--accent) 60%); box-shadow: var(--shadow-md); transform: translateY(-2px); }
-  .card .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .card h3 { font-size: 16px; line-height: 1.35; word-break: break-word; margin: 2px 0; }
-  .card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
-  .card img { width: 100%; height: 170px; object-fit: cover; border-radius: 9px; background: #000; }
-  .card audio { width: 100%; border-radius: 8px; margin-top: 2px; }
-  .card-meta { font-size: 12px; color: var(--muted); }
-  .card-meta b { color: var(--text); font-weight: 500; }
-  .card-actions { display: flex; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line-soft); margin-top: auto; }
-  .card-actions .btn { flex: 1; justify-content: center; }
-  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: capitalize; letter-spacing: .02em; background: color-mix(in srgb, var(--tone, var(--accent)) 15%, transparent); color: var(--tone, var(--accent)); border: 1px solid color-mix(in srgb, var(--tone, var(--accent)) 40%, transparent); }
-  .badge[data-tone="amber"] { --tone: var(--amber); }
-  .badge[data-tone="green"] { --tone: var(--green); }
-  .badge[data-tone="red"]   { --tone: var(--red); }
-  .badge[data-tone="purple"]{ --tone: var(--purple); }
-  .badge[data-tone="slate"] { --tone: var(--muted); }
-
-  .skeleton { pointer-events: none; }
-  .sk-line { height: 11px; border-radius: 6px; background: linear-gradient(90deg, var(--panel2), color-mix(in srgb, var(--panel2) 60%, var(--line)), var(--panel2)); background-size: 200% 100%; animation: sk 1.4s ease-in-out infinite; }
-  .sk-line.sk-sm { width: 40%; }
-  .sk-line.sk-lg { height: 16px; width: 75%; }
-  .sk-img { height: 170px; border-radius: 9px; background: var(--panel2); animation: sk 1.4s ease-in-out infinite; background-image: linear-gradient(90deg, var(--panel2), color-mix(in srgb, var(--panel2) 60%, var(--line)), var(--panel2)); background-size: 200% 100%; }
-  @keyframes sk { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-  .empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 56px 20px; text-align: center; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: var(--radius-lg); }
-  .empty-icon { font-size: 40px; opacity: .55; }
-  .empty h4 { color: var(--text); font-size: 16px; }
-
-  #modalRoot { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; pointer-events: none; }
-  .modal-backdrop { position: absolute; inset: 0; background: rgba(3, 7, 18, 0.68); backdrop-filter: blur(4px); opacity: 0; transition: opacity .18s ease; pointer-events: auto; }
-  .modal-backdrop.show { opacity: 1; }
-  .modal { position: relative; width: 100%; max-width: 520px; max-height: calc(100vh - 40px); display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); transform: scale(.96) translateY(8px); opacity: 0; transition: transform .18s ease, opacity .18s ease; pointer-events: auto; }
-  .modal-backdrop.show .modal { transform: scale(1) translateY(0); opacity: 1; }
-  .modal.modal-lg { max-width: 780px; }
-  .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--line-soft); }
-  .modal-head h3 { font-size: 17px; }
-  .modal-body { padding: 20px; overflow-y: auto; }
-  .modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--line-soft); background: color-mix(in srgb, var(--bg) 40%, transparent); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
-  .modal .muted { color: var(--muted); font-size: 13.5px; }
-
-  .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 16px; }
-  .form-grid > div.full { grid-column: 1 / -1; }
-
-  .image-field { display: flex; flex-direction: column; gap: 10px; }
-  .image-preview-box { position: relative; height: 180px; border: 2px dashed var(--line); border-radius: 12px; overflow: hidden; display: grid; place-items: center; background: var(--panel2); cursor: pointer; transition: border-color .15s, background .15s; }
-  .image-preview-box:hover { border-color: color-mix(in srgb, var(--line) 30%, var(--accent) 70%); }
-  .image-preview-box.dragover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel2)); }
-  .image-preview-box img { width: 100%; height: 100%; object-fit: contain; background: #000; }
-  .image-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; text-align: center; padding: 16px; }
-  .image-placeholder span:first-child { font-size: 32px; }
-  .image-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .image-row input[type="url"] { flex: 1; min-width: 160px; }
-  .upload-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.65); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; color: #fff; z-index: 2; }
-  .upload-bar-track { width: 80%; max-width: 300px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.2); overflow: hidden; }
-  .upload-bar { height: 100%; background: var(--accent); width: 0%; transition: width .15s; }
-  .image-hint { font-size: 12px; color: var(--muted); }
-
-  .status-list { display: flex; flex-direction: column; gap: 8px; }
-  .status-opt { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font-weight: 500; text-align: left; transition: all .15s; }
-  .status-opt:hover { border-color: var(--accent); }
-  .status-opt.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--panel2)); }
-  .status-opt .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tone, var(--accent)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone, var(--accent)) 22%, transparent); }
-  .status-opt[data-tone="amber"]  { --tone: var(--amber); }
-  .status-opt[data-tone="green"]  { --tone: var(--green); }
-  .status-opt[data-tone="red"]    { --tone: var(--red); }
-  .status-opt[data-tone="purple"] { --tone: var(--purple); }
-  .status-opt[data-tone="slate"]  { --tone: var(--muted); }
-
-  .field-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-  .field-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; }
-  .field-item .field-name { font-weight: 600; }
-  .field-item .field-meta { font-size: 12px; color: var(--muted); }
-
-  .toast-root { position: fixed; bottom: 20px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 10px; max-width: calc(100vw - 40px); }
-  .toast { display: flex; align-items: flex-start; gap: 10px; min-width: 240px; max-width: 380px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-md); color: var(--text); font-size: 14px; transform: translateX(20px); opacity: 0; transition: transform .2s ease, opacity .2s ease; }
-  .toast.show { transform: translateX(0); opacity: 1; }
-  .toast .toast-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent); }
-  .toast.error .toast-dot { background: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 22%, transparent); }
-  .toast.info .toast-dot { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
-
-  @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) {
-    .topbar { padding: 12px 16px; }
-    .brand-sub { display: none; }
-    .app-bar { flex-direction: column; align-items: stretch; }
-    .app-select { min-width: 0; width: 100%; }
-    .app-bar .btn { justify-content: center; }
-    .spacer { display: none; }
-    .search-wrap { max-width: none; }
-    .records { grid-template-columns: 1fr; }
-    .modal { max-width: none; }
-    .modal-foot { flex-direction: column-reverse; }
-    .modal-foot .btn { width: 100%; justify-content: center; }
-    .toast-root { left: 16px; right: 16px; }
-    .toast { max-width: none; }
-  }
-</style>
-</head>
-<body>
-
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-mark">✦</div>
-    <div>
-      <div class="brand-name">Mewat Digital Studio</div>
-      <div class="brand-sub">Super Admin Console</div>
-    </div>
-  </div>
-  <div class="topbar-right">
-    <span id="who" class="user-chip hidden"></span>
-    <button id="logout" class="icon-btn hidden" title="Sign out" aria-label="Sign out">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-    </button>
-  </div>
-</header>
-
-<main>
-  <section id="login" class="login-wrap">
-    <div class="login-card">
-      <div class="login-mark">✦</div>
-      <h2>Welcome back</h2>
-      <p class="muted">Sign in to manage all studio apps.</p>
-      <form id="loginForm" autocomplete="on">
-        <label for="email">Email</label>
-        <input id="email" type="email" autocomplete="username" placeholder="admin@example.com" required>
-        <label for="password">Password</label>
-        <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
-        <div style="height:18px"></div>
-        <button type="submit" id="loginBtn" class="btn primary full">Sign in</button>
-      </form>
-    </div>
-  </section>
-
-  <div id="app" class="hidden">
-    <div class="app-bar">
-      <select id="appSwitch" class="app-select" aria-label="Active app"></select>
-      <span id="themeChip" class="chip"><span class="dot"></span><span id="themeLabel">Default</span></span>
-      <div class="spacer"></div>
-      <button class="btn ghost" id="renameBtn">Rename</button>
-      <button class="btn ghost" id="newAppBtn">+ New app</button>
-      <button class="btn ghost" id="manageFieldsBtn">Fields</button>
-      <button class="btn primary" id="newRecordBtn">+ Create post</button>
-    </div>
-
-    <div id="sectionTabs" class="tabs" role="tablist"></div>
-
-    <div class="stats">
-      <div class="stat"><span>Total</span><b id="total">0</b></div>
-      <div class="stat pending"><span>Pending</span><b id="pending">0</b></div>
-      <div class="stat approved"><span>Approved</span><b id="approved">0</b></div>
-      <div class="stat rejected"><span>Rejected</span><b id="rejected">0</b></div>
-    </div>
-
-    <div class="filters">
-      <div class="search-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="search" placeholder="Search title, area, category, content…" aria-label="Search records">
-      </div>
-      <div class="filter-chips" id="statusChips"></div>
-      <select id="sortBy" class="sort-select" aria-label="Sort records">
-        <option value="new">Newest first</option>
-        <option value="old">Oldest first</option>
-        <option value="title">Title A–Z</option>
-      </select>
-    </div>
-
-    <div id="records" class="records"></div>
-  </div>
-</main>
-
-<div id="modalRoot"></div>
-<div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCD7oYAHtMY9PYA0Pd1iUXP4TZzcbcojSY",
-  authDomain: "mewat-connect-community.firebaseapp.com",
-  projectId: "mewat-connect-community",
-  storageBucket: "mewat-connect-community.firebasestorage.app",
-  messagingSenderId: "46913709556",
-  appId: "1:46913709556:web:e0a57f568276b9104245a1",
-  measurementId: "G-0XNNWZL0Z6"
-};
-
-const ADMIN_UID = "khCUfdItxCgpAxQZiy2wu2ryMgG2";
-const TELEGRAM_WEBHOOK_URL = "";
-const MAX_IMAGE_MB = 5;
-
-const fb = initializeApp(firebaseConfig);
-const auth = getAuth(fb);
-const db = getFirestore(fb);
-const storage = getStorage(fb);
-const $ = id => document.getElementById(id);
-
-const DEFAULT_APPS = [
-  { appId: "mewat_connect", name: "Mewat Connect: Community" },
-  { appId: "sout_al_haq", name: "Sout Al Haq" },
-  { appId: "qalivo", name: "Qalivo: Islamic Audio & Naat" },
-  { appId: "shaadi_matrimony", name: "Matrimony Profiles" },
-  { appId: "falasteen_hub", name: "Falasteen Hub" },
-  { appId: "salahuddin_legacy", name: "Salahuddin Legacy" },
-  { appId: "bjp_connect", name: "BJP Connect" },
-  { appId: "indialove", name: "IndiaLove" },
-  { appId: "sout_ul_qalb", name: "Sout-ul-Qalb" },
-  { appId: "test_for_test", name: "Test-for-Test" }
-];
-
-/* ============ MODULES — EXACT MATCH WITH OLD CODE (do not change) ============ */
-const MODULES = {
-  sout_al_haq: ["Articles", "Duaa", "Images", "Alarm/Elaan", "Masjid Mashwara"],
-  qalivo: ["Audio Entries"],
-  shaadi_matrimony: ["Matrimony Profiles"],
-  falasteen_hub: ["History", "Stories", "Posts & Pics", "Info & Pics"],
-  salahuddin_legacy: ["History", "Stories", "Posts & Pics", "Info & Pics"],
-  bjp_connect: ["News", "Posts", "Gallery", "Samaj", "Daily Updates"],
-  indialove: ["News", "Posts", "Gallery", "Samaj", "Daily Updates"],
-  mewat_connect: ["News", "Posts", "Gallery", "Samaj", "Daily Updates"],
-  sout_ul_qalb: ["Dil Ki Baat Submissions"],
-  test_for_test: ["Test Exchanges"]
-};
-
-const APP_THEMES = {
-  falasteen_hub: { label: "Green · Black · White", bg: "#0a120c", panel: "#12211a", panel2: "#182b21", line: "#2a4032", text: "#f4fff7", muted: "#9bb5a4", accent: "#2ecc71" },
-  salahuddin_legacy: { label: "Dark green · Gold", bg: "#0b120e", panel: "#132018", panel2: "#1c2f22", line: "#3a4f2e", text: "#f7f3e6", muted: "#b0a88a", accent: "#d4a017" },
-  bjp_connect: { label: "Saffron · Orange · White", bg: "#1a120a", panel: "#24180e", panel2: "#2f1f12", line: "#5a3a1a", text: "#fff8f0", muted: "#c9a882", accent: "#ff6f00" },
-  indialove: { label: "Tricolor · Saffron · Blue", bg: "#0b1020", panel: "#141c31", panel2: "#1b2741", line: "#2b3856", text: "#eef3ff", muted: "#9aa9c5", accent: "#ff9933" },
-  qalivo: { label: "Emerald · Soft gold", bg: "#06231e", panel: "#0d332c", panel2: "#13443a", line: "#1f5c4f", text: "#f4ecd8", muted: "#a8bdb6", accent: "#42d6a4" },
-  default: { label: "Studio blue", bg: "#0b1020", panel: "#141c31", panel2: "#1b2741", line: "#2b3856", text: "#eef3ff", muted: "#9aa9c5", accent: "#7c9cff" }
-};
-
-const MASHWARA_OPTIONS = ["Aaj apni masjid ka gast", "Mera elaan", "Taleem", "Dusra gast", "Budha ka maswara", "Jumma ka maswara"];
-
-/* ============ BASE FIELDS — EXACT MATCH WITH OLD CODE ============ */
-const BASE_FIELDS = {
-  "Articles": ["title", "content", "category", "imageUrl", "status"],
-  "Duaa": ["title", "content", "category", "imageUrl", "status"],
-  "Images": ["title", "imageUrl", "category", "status"],
-  "Alarm/Elaan": ["title", "content", "category", "status"],
-  "Masjid Mashwara": ["title", "content", "option", "area", "status"],
-  "Audio Entries": ["title", "artist", "category", "driveLink", "driveFileId", "rawUrl", "status"],
-  "Matrimony Profiles": ["name", "age", "city", "education", "details", "photoUrl", "approvalStatus", "reportBlock"],
-  "History": ["title", "content", "era", "imageUrl", "status"],
-  "Stories": ["title", "content", "era", "imageUrl", "status"],
-  "Posts & Pics": ["title", "content", "topic", "imageUrl", "status"],
-  "Info & Pics": ["title", "content", "topic", "imageUrl", "status"],
-  "News": ["title", "description", "category", "area", "imageUrl", "status"],
-  "Posts": ["title", "description", "category", "area", "imageUrl", "status"],
-  "Gallery": ["title", "description", "category", "area", "imageUrl", "status"],
-  "Samaj": ["title", "description", "category", "area", "imageUrl", "status"],
-  "Daily Updates": ["title", "description", "category", "area", "imageUrl", "status"],
-  "Dil Ki Baat Submissions": ["title", "content", "submissionType", "videoUrl", "status"],
-  "Test Exchanges": ["testAppName", "playLink", "tester", "exchangeStatus", "notes"]
-};
-
-const LABELS = {
-  content: "Story / Content", description: "Description", artist: "Reciter / Artist",
-  driveLink: "Google Drive Link", driveFileId: "Google Drive File ID",
-  rawUrl: "GitHub Raw Audio URL", audioUrl: "Direct Audio URL", githubRawUrl: "GitHub Raw URL",
-  approvalStatus: "Approval status", reportBlock: "Report / Block flag", photoUrl: "Photo",
-  imageUrl: "Cover image",
-  era: "Era / Topic", topic: "Era / Topic", option: "Mashwara option", submissionType: "Submission type",
-  videoUrl: "Video URL", testAppName: "App name", playLink: "Test / Play Store link",
-  tester: "Tester email / group", exchangeStatus: "Test exchange status"
-};
-
-const STATUSES = ["pending", "approved", "rejected", "heard_seen", "blocked", "Need Testing", "Testing Done", "Return Pending"];
-const STATUS_TONE = { pending: "amber", approved: "green", rejected: "red", heard_seen: "purple", blocked: "red", "Need Testing": "amber", "Testing Done": "green", "Return Pending": "purple" };
-const STATUS_BUCKET = { pending: "pending", "Need Testing": "pending", "Return Pending": "pending", approved: "approved", heard_seen: "approved", "Testing Done": "approved", rejected: "rejected", blocked: "rejected" };
-
-let apps = [], activeApp = "mewat_connect", activeModule = "", fields = [], records = [];
-let editing = null, currentStatus = "";
-
-const slug = s => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const pretty = s => String(s || "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-const activeName = () => apps.find(a => a.appId === activeApp)?.name || activeApp;
-const modulesFor = id => MODULES[id] || ["Posts", "Updates", "Gallery", "Information"];
-
-/* ---------- Session image uploads ---------- */
-const sessionUploadPaths = new Set();
-const activeUploadTasks = new Set();
-
-function uploadImage(file, onProgress) {
-  if (!file.type.startsWith("image/")) return Promise.reject(new Error("Only image files allowed."));
-  if (file.size > MAX_IMAGE_MB * 1024 * 1024) return Promise.reject(new Error(`Max ${MAX_IMAGE_MB} MB allowed.`));
-  const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const path = `posts/${activeApp}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
-  const ref = storageRef(storage, path);
-  const task = uploadBytesResumable(ref, file, { contentType: file.type });
-  activeUploadTasks.add(task);
-  return new Promise((resolve, reject) => {
-    task.on("state_changed",
-      snap => onProgress?.((snap.bytesTransferred / snap.totalBytes) * 100),
-      err => { activeUploadTasks.delete(task); reject(err); },
-      async () => {
-        activeUploadTasks.delete(task);
-        try {
-          const url = await getDownloadURL(task.snapshot.ref);
-          resolve({ url, path });
-        } catch (e) { reject(e); }
-      }
-    );
-  });
-}
-async function deleteByPath(path) {
-  try { await deleteObject(storageRef(storage, path)); }
-  catch (e) { console.warn("Storage delete failed:", path, e?.code || e?.message); }
-}
-async function deleteByUrl(url) {
-  if (!url || typeof url !== "string") return;
-  if (!/firebasestorage\.(googleapis\.com|app)/.test(url)) return;
-  const m = url.match(/\/o\/([^?]+)/);
-  if (!m) return;
-  await deleteByPath(decodeURIComponent(m[1]));
-}
-async function cleanupSessionUploads() {
-  for (const task of activeUploadTasks) { try { task.cancel(); } catch {} }
-  activeUploadTasks.clear();
-  await new Promise(r => setTimeout(r, 120));
-  for (const path of sessionUploadPaths) { await deleteByPath(path); }
-  sessionUploadPaths.clear();
-}
-
-/* ---------- Toasts ---------- */
-function toast(msg, type = "success") {
-  const el = document.createElement("div");
-  el.className = "toast" + (type === "error" ? " error" : type === "info" ? " info" : "");
-  el.innerHTML = `<span class="toast-dot"></span><span>${esc(msg)}</span>`;
-  $("toastRoot").appendChild(el);
-  requestAnimationFrame(() => el.classList.add("show"));
-  setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 220); }, 4000);
-}
-
-/* ---------- Modals ---------- */
-let modalCloseCb = null;
-function openModal(html, opts = {}) {
-  modalCloseCb = opts.onClose || null;
-  const root = $("modalRoot");
-  root.innerHTML = `<div class="modal-backdrop"><div class="modal ${opts.lg ? "modal-lg" : ""}" role="dialog" aria-modal="true">${html}</div></div>`;
-  const backdrop = root.firstElementChild;
-  backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
-  const escHandler = e => { if (e.key === "Escape") closeModal(); };
-  document.addEventListener("keydown", escHandler);
-  backdrop._esc = escHandler;
-  requestAnimationFrame(() => backdrop.classList.add("show"));
-  return backdrop.querySelector(".modal");
-}
-function closeModal() {
-  const root = $("modalRoot");
-  const backdrop = root.firstElementChild;
-  if (!backdrop) return;
-  document.removeEventListener("keydown", backdrop._esc);
-  backdrop.classList.remove("show");
-  const cb = modalCloseCb; modalCloseCb = null;
-  setTimeout(() => { root.innerHTML = ""; if (cb) { try { cb(); } catch {} } }, 180);
-}
-function promptModal({ title, label, value = "", placeholder = "", confirmText = "Save" }) {
-  return new Promise(resolve => {
-    let settled = false;
-    const done = v => { if (settled) return; settled = true; closeModal(); resolve(v); };
-    const modal = openModal(`
-      <div class="modal-head"><h3>${esc(title)}</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>
-      <div class="modal-body"><label>${esc(label)}</label><input id="modalInput" value="${esc(value)}" placeholder="${esc(placeholder)}"></div>
-      <div class="modal-foot"><button class="btn ghost" data-cancel>Cancel</button><button class="btn primary" data-ok>${esc(confirmText)}</button></div>
-    `, { onClose: () => resolve(null) });
-    const input = modal.querySelector("#modalInput");
-    setTimeout(() => { input.focus(); input.select(); }, 60);
-    const submit = () => { const v = input.value.trim(); done(v || null); };
-    modal.querySelector("[data-ok]").onclick = submit;
-    modal.querySelectorAll("[data-cancel]").forEach(b => b.onclick = () => done(null));
-    input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
-  });
-}
-function confirmModal({ title, message, confirmText = "Confirm", danger = false }) {
-  return new Promise(resolve => {
-    let settled = false;
-    const done = v => { if (settled) return; settled = true; closeModal(); resolve(v); };
-    const modal = openModal(`
-      <div class="modal-head"><h3>${esc(title)}</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>
-      <div class="modal-body"><p class="muted" style="margin:0">${esc(message)}</p></div>
-      <div class="modal-foot"><button class="btn ghost" data-cancel>Cancel</button><button class="btn ${danger ? "danger" : "primary"}" data-ok>${esc(confirmText)}</button></div>
-    `, { onClose: () => resolve(false) });
-    modal.querySelector("[data-ok]").onclick = () => done(true);
-    modal.querySelectorAll("[data-cancel]").forEach(b => b.onclick = () => done(false));
-  });
-}
-function statusPickerModal(current) {
-  return new Promise(resolve => {
-    let settled = false;
-    const done = v => { if (settled) return; settled = true; closeModal(); resolve(v); };
-    const list = STATUSES.map(s => `<button class="status-opt ${s === current ? "active" : ""}" data-tone="${STATUS_TONE[s] || "slate"}" data-val="${esc(s)}"><span class="status-dot"></span>${esc(pretty(s))}</button>`).join("");
-    const modal = openModal(`
-      <div class="modal-head"><h3>Change status</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>
-      <div class="modal-body"><div class="status-list">${list}</div></div>
-      <div class="modal-foot"><button class="btn ghost" data-cancel>Cancel</button></div>
-    `, { onClose: () => resolve(null) });
-    modal.querySelectorAll("[data-val]").forEach(b => b.onclick = () => done(b.dataset.val));
-    modal.querySelectorAll("[data-cancel]").forEach(b => b.onclick = () => done(null));
-  });
-}
-
-/* ---------- Theme ---------- */
-function applyTheme(appId) {
-  const t = APP_THEMES[appId] || APP_THEMES.default;
-  const root = document.documentElement;
-  ["bg", "panel", "panel2", "line", "text", "muted", "accent"].forEach(k => root.style.setProperty("--" + k, t[k]));
-  $("themeLabel").textContent = t.label;
-}
-
-/* ---------- Apps ---------- */
-async function loadApps() {
-  const snap = await getDocs(collection(db, "apps"));
-  apps = snap.docs.map(d => ({ appId: d.id, ...d.data() }));
-  for (const a of DEFAULT_APPS) {
-    if (!apps.some(x => x.appId === a.appId)) {
-      apps.push(a);
-      await setDoc(doc(db, "apps", a.appId), { name: a.name, appId: a.appId, createdAt: serverTimestamp() }, { merge: true });
+    if (sort === "title") {
+      const ta = String(a.title || a.name || a.testAppName || "");
+      const tb = String(b.title || b.name || b.testAppName || "");
+      return ta.localeCompare(tb);
     }
-  }
-  const saved = localStorage.getItem("multiAdminActiveApp");
-  activeApp = apps.some(a => a.appId === saved) ? saved : "mewat_connect";
-  renderApps();
-  applyTheme(activeApp);
-}
-function renderApps() {
-  $("appSwitch").innerHTML = apps.map(a => `<option value="${esc(a.appId)}">${esc(a.name)}</option>`).join("");
-  $("appSwitch").value = activeApp;
-  renderTabs();
-}
-function renderTabs() {
-  const ms = modulesFor(activeApp);
-  if (!ms.includes(activeModule)) activeModule = ms[0];
-  $("sectionTabs").innerHTML = ms.map(m => {
-    const count = recordsForModule(m).length;
-    return `<button class="tab ${m === activeModule ? "active" : ""}" data-section="${esc(m)}" role="tab">${esc(m)} <span class="tab-count">${count}</span></button>`;
-  }).join("");
-}
-function recordsForModule(m) {
-  return records.filter(r => {
-    const rm = r.module || r.categoryModule || "";
-    if (rm === m) return true;
-    if (activeApp === "mewat_connect" && m === "Posts" && !rm) return true;
-    return false;
-  });
-}
-
-/* ---------- Records ---------- */
-async function loadFields() {
-  const s = await getDoc(doc(db, "appFields", activeApp));
-  fields = s.exists() ? (s.data().fields || []) : [];
-}
-function renderSkeletons() {
-  $("records").innerHTML = Array(6).fill(0).map(() => `
-    <div class="card skeleton">
-      <div class="sk-line sk-sm"></div>
-      <div class="sk-line sk-lg"></div>
-      <div class="sk-img"></div>
-      <div class="sk-line"></div>
-      <div class="sk-line sk-sm"></div>
-    </div>`).join("");
-}
-async function loadRecords() {
-  renderSkeletons();
-  try {
-    const snap = await getDocs(collection(db, "posts"));
-    const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    records = all.filter(r => (r.appId || "mewat_connect") === activeApp);
-    renderAll();
-  } catch (e) {
-    toast(e.message, "error");
-    $("records").innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div><h4>Could not load records</h4><p class="muted">${esc(e.message)}</p></div>`;
-  }
-}
-function timeOf(r) {
-  const t = r.createdAt || r.updatedAt;
-  if (!t) return 0;
-  if (typeof t.toMillis === "function") return t.toMillis();
-  if (typeof t.seconds === "number") return t.seconds * 1000;
-  const d = new Date(t);
-  return isNaN(d) ? 0 : d.getTime();
-}
-function relTime(ms) {
-  if (!ms) return "—";
-  const diff = Date.now() - ms, m = Math.floor(diff / 60000);
-  if (m < 1) return "just now";
-  if (m < 60) return `${m}m ago`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
-  const d = Math.floor(h / 24);
-  if (d < 7) return `${d}d ago`;
-  return new Date(ms).toLocaleDateString();
-}
-function statusKey(r) {
-  if (r.approvalStatus !== undefined) return "approvalStatus";
-  if (r.exchangeStatus !== undefined) return "exchangeStatus";
-  return "status";
-}
-function statusOf(r) { return r[statusKey(r)] || "pending"; }
-function statusTone(s) { return STATUS_TONE[s] || "slate"; }
-
-function renderAll() { renderStats(); renderTabs(); renderRecords(); }
-function renderStats() {
-  const totals = { pending: 0, approved: 0, rejected: 0 };
-  records.forEach(r => { const b = STATUS_BUCKET[statusOf(r)]; if (b) totals[b]++; });
-  $("total").textContent = records.length;
-  $("pending").textContent = totals.pending;
-  $("approved").textContent = totals.approved;
-  $("rejected").textContent = totals.rejected;
-}
-function renderStatusChips() {
-  const opts = [["", "All"], ...STATUSES.map(s => [s, pretty(s)])];
-  $("statusChips").innerHTML = opts.map(([val, label]) => `<button class="chip ${currentStatus === val ? "active" : ""}" data-status="${esc(val)}">${esc(label)}</button>`).join("");
-}
-function renderRecords() {
-  const q = $("search").value.trim().toLowerCase();
-  const sort = $("sortBy").value;
-  let shown = recordsForModule(activeModule);
-  if (q) shown = shown.filter(r => JSON.stringify(r).toLowerCase().includes(q));
-  if (currentStatus) shown = shown.filter(r => statusOf(r) === currentStatus);
-  shown.sort((a, b) => {
-    if (sort === "title") return String(a.title || a.name || a.testAppName || "").localeCompare(String(b.title || b.name || b.testAppName || ""));
     const ta = timeOf(a), tb = timeOf(b);
     return sort === "old" ? ta - tb : tb - ta;
   });
+
   if (!shown.length) {
-    $("records").innerHTML = `<div class="empty"><div class="empty-icon">🗂️</div><h4>No records here yet</h4><p class="muted">${q || currentStatus ? "Try clearing your search or status filter." : "Create your first post with an image."}</p>${(!q && !currentStatus) ? `<button class="btn primary" onclick="document.getElementById('newRecordBtn').click()">+ Create post</button>` : ""}</div>`;
+    let emptyBtn = "";
+    if (!q && !currentStatus) {
+      emptyBtn = '<button class="btn primary" data-new-record>+ Create post</button>';
+    }
+    $("records").innerHTML = '<div class="empty"><div class="empty-icon">🗂️</div>' +
+      '<h4>No records here yet</h4>' +
+      '<p class="muted">' + (q || currentStatus ? "Try clearing your search or status filter." : "Create your first post with an image.") + '</p>' +
+      emptyBtn + '</div>';
     return;
   }
-  $("records").innerHTML = shown.map(r => {
+
+  let cardsHtml = "";
+  for (const r of shown) {
     const title = r.title || r.name || r.testAppName || "Untitled";
     const body = r.content || r.description || r.details || r.notes || "";
     const image = r.imageUrl || r.photoUrl || "";
     const audio = r.audioUrl || r.githubRawUrl || r.rawUrl || r.driveLink || "";
     const st = statusOf(r);
-    const custom = Object.entries(r.custom || {}).map(([k, v]) => `<div class="card-meta"><b>${esc(k)}:</b> ${esc(v)}</div>`).join("");
-    const media = image ? `<img src="${esc(image)}" alt="" loading="lazy" onerror="this.style.display='none'">` : "";
-    const player = audio && /^https:\/\//i.test(audio) ? `<audio controls preload="none" src="${esc(audio)}"></audio>` : "";
+
+    let custom = "";
+    const customObj = r.custom || {};
+    for (const k of Object.keys(customObj)) {
+      custom += '<div class="card-meta"><b>' + esc(k) + ':</b> ' + esc(customObj[k]) + '</div>';
+    }
+    const media = image ? '<img src="' + esc(image) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : "";
+    const player = audio && /^https:\/\//i.test(audio) ? '<audio controls preload="none" src="' + esc(audio) + '"></audio>' : "";
     const meta = r.area || r.city || r.category || r.era || r.topic || "";
-    return `
-      <article class="card">
-        <div class="card-top">
-          <span class="badge" data-tone="slate">${esc(r.module || activeModule)}</span>
-          <span class="badge" data-tone="${statusTone(st)}">${esc(pretty(st))}</span>
-        </div>
-        <h3>${esc(title)}</h3>
-        ${media}${player}
-        ${body ? `<p>${esc(String(body).slice(0, 150))}${String(body).length > 150 ? "…" : ""}</p>` : ""}
-        <div class="card-meta">${meta ? `📍 <b>${esc(meta)}</b> · ` : ""}<span title="${esc(new Date(timeOf(r)).toLocaleString())}">🕒 ${esc(relTime(timeOf(r)))}</span></div>
-        ${custom}
-        <div class="card-actions">
-          <button class="btn ghost sm" data-edit="${esc(r.id)}">Edit</button>
-          <button class="btn ghost sm" data-status="${esc(r.id)}">Status</button>
-          <button class="btn danger sm" data-delete="${esc(r.id)}">Delete</button>
-        </div>
-      </article>`;
-  }).join("");
+    const metaHtml = meta ? '📍 <b>' + esc(meta) + '</b> · ' : "";
+    const bodyHtml = body ? '<p>' + esc(String(body).slice(0, 150)) + (String(body).length > 150 ? "…" : "") + '</p>' : "";
+
+    cardsHtml +=
+      '<article class="card">' +
+        '<div class="card-top">' +
+          '<span class="badge">' + esc(r.module || activeModule) + '</span>' +
+          '<span class="badge" data-tone="' + statusTone(st) + '">' + esc(pretty(st)) + '</span>' +
+        '</div>' +
+        '<h3>' + esc(title) + '</h3>' +
+        media + player +
+        bodyHtml +
+        '<div class="card-meta">' + metaHtml +
+          '<span title="' + esc(new Date(timeOf(r)).toLocaleString()) + '">🕒 ' + esc(relTime(timeOf(r))) + '</span>' +
+        '</div>' +
+        custom +
+        '<div class="card-actions">' +
+          '<button class="btn ghost sm" data-edit="' + esc(r.id) + '">Edit</button>' +
+          '<button class="btn ghost sm" data-status="' + esc(r.id) + '">Status</button>' +
+          '<button class="btn danger sm" data-delete="' + esc(r.id) + '">Delete</button>' +
+        '</div>' +
+      '</article>';
+  }
+  $("records").innerHTML = cardsHtml;
 }
 
-/* ---------- Image field ---------- */
+/* ============================= IMAGE FIELD ============================= */
 function imageFieldHtml(label, name, value) {
-  return `<div class="full">
-    <label>${esc(label)}</label>
-    <div class="image-field" data-image-field>
-      <div class="image-preview-box" data-drop>
-        <img data-preview alt="" src="${esc(value)}" ${value ? "" : 'style="display:none"'}>
-        <div class="image-placeholder" data-placeholder ${value ? 'style="display:none"' : ""}>
-          <span>🖼️</span>
-          <span>Click to upload, drag & drop, or paste</span>
-        </div>
-        <div class="upload-overlay hidden" data-progress-wrap>
-          <div class="upload-bar-track"><div class="upload-bar" data-bar></div></div>
-          <span data-progress-text>Uploading… 0%</span>
-        </div>
-      </div>
-      <div class="image-row">
-        <input type="url" name="${esc(name)}" value="${esc(value)}" placeholder="https://… or upload" data-url-input>
-        <button type="button" class="btn ghost sm" data-upload-btn>Upload</button>
-        <button type="button" class="btn danger sm" data-remove-image ${value ? "" : "disabled"}>Remove</button>
-      </div>
-      <input type="file" accept="image/*" hidden data-file-input>
-      <div class="image-hint" data-hint>JPG · PNG · WebP · max ${MAX_IMAGE_MB} MB</div>
-    </div>
-  </div>`;
+  const hasVal = !!value;
+  const previewStyle = hasVal ? "" : 'style="display:none"';
+  const placeholderStyle = hasVal ? 'style="display:none"' : "";
+  const removeDisabled = hasVal ? "" : "disabled";
+  return '<div class="full">' +
+    '<label>' + esc(label) + '</label>' +
+    '<div class="image-field" data-image-field>' +
+      '<div class="image-preview-box" data-drop>' +
+        '<img data-preview alt="" src="' + esc(value) + '" ' + previewStyle + '>' +
+        '<div class="image-placeholder" data-placeholder ' + placeholderStyle + '>' +
+          '<span>🖼️</span><span>Click to upload, drag & drop, or paste</span>' +
+        '</div>' +
+        '<div class="upload-overlay hidden" data-progress-wrap>' +
+          '<div class="upload-bar-track"><div class="upload-bar" data-bar></div></div>' +
+          '<span data-progress-text>Uploading… 0%</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="image-row">' +
+        '<input type="url" name="' + esc(name) + '" value="' + esc(value) + '" placeholder="https://… or upload" data-url-input>' +
+        '<button type="button" class="btn ghost sm" data-upload-btn>Upload</button>' +
+        '<button type="button" class="btn danger sm" data-remove-image ' + removeDisabled + '>Remove</button>' +
+      '</div>' +
+      '<input type="file" accept="image/*" hidden data-file-input>' +
+      '<div class="image-hint" data-hint>JPG · PNG · WebP · max ' + MAX_IMAGE_MB + ' MB</div>' +
+    '</div>' +
+  '</div>';
 }
 
-/* ---------- Form inputs ---------- */
-function inputFor(key, val = "", custom = null) {
-  const label = custom?.label || LABELS[key] || pretty(key);
-  const type = custom?.type || "text";
-  const name = custom ? `custom.${custom.key}` : key;
+/* ============================= FORM INPUTS ============================= */
+function inputFor(key, val, custom) {
+  if (val == null) val = "";
+  const label = (custom && custom.label) || LABELS[key] || pretty(key);
+  const type = (custom && custom.type) || "text";
+  const name = custom ? ("custom." + custom.key) : key;
   const safeName = esc(name), safeVal = esc(val);
-  const full = type === "textarea" || ["content", "description", "details", "notes"].includes(key);
+  const full = type === "textarea" || ["content","description","details","notes"].indexOf(key) !== -1;
+  const wrapCls = full ? "full" : "";
+  const labelHtml = '<label>' + esc(label) + '</label>';
 
-  if (!custom && (key === "imageUrl" || key === "photoUrl")) return imageFieldHtml(label, name, val);
+  if (!custom && (key === "imageUrl" || key === "photoUrl")) {
+    return imageFieldHtml(label, name, val);
+  }
 
   if (!custom && (key === "status" || key === "approvalStatus")) {
-    const opts = ["pending", "approved", "rejected", "heard_seen", "blocked"];
-    return `<div class="${full ? "full" : ""}"><label>${esc(label)}</label><select name="${safeName}">${opts.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${pretty(o)}</option>`).join("")}</select></div>`;
+    const opts = ["pending","approved","rejected","heard_seen","blocked"];
+    return '<div class="' + wrapCls + '">' + labelHtml + '<select name="' + safeName + '">' +
+      opts.map(o => '<option value="' + o + '"' + (val === o ? " selected" : "") + '>' + pretty(o) + '</option>').join("") +
+      '</select></div>';
   }
   if (!custom && key === "reportBlock") {
-    const opts = ["none", "reported", "blocked"];
-    return `<div><label>${esc(label)}</label><select name="${safeName}">${opts.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${pretty(o)}</option>`).join("")}</select></div>`;
+    const opts = ["none","reported","blocked"];
+    return '<div>' + labelHtml + '<select name="' + safeName + '">' +
+      opts.map(o => '<option value="' + o + '"' + (val === o ? " selected" : "") + '>' + pretty(o) + '</option>').join("") +
+      '</select></div>';
   }
   if (!custom && key === "exchangeStatus") {
-    const opts = ["Need Testing", "Testing Done", "Return Pending"];
-    return `<div><label>${esc(label)}</label><select name="${safeName}">${opts.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("")}</select></div>`;
+    const opts = ["Need Testing","Testing Done","Return Pending"];
+    return '<div>' + labelHtml + '<select name="' + safeName + '">' +
+      opts.map(o => '<option value="' + o + '"' + (val === o ? " selected" : "") + '>' + o + '</option>').join("") +
+      '</select></div>';
   }
   if (!custom && key === "submissionType") {
-    return `<div><label>${esc(label)}</label><select name="${safeName}"><option value="text" ${val === "text" ? "selected" : ""}>Text (Dil Ki Baat)</option><option value="video" ${val === "video" ? "selected" : ""}>Video (Dil Ki Baat)</option></select></div>`;
+    return '<div>' + labelHtml + '<select name="' + safeName + '">' +
+      '<option value="text"' + (val === "text" ? " selected" : "") + '>Text (Dil Ki Baat)</option>' +
+      '<option value="video"' + (val === "video" ? " selected" : "") + '>Video (Dil Ki Baat)</option>' +
+      '</select></div>';
   }
   if (!custom && key === "option") {
-    return `<div><label>${esc(label)}</label><select name="${safeName}">${MASHWARA_OPTIONS.map(o => `<option value="${esc(o)}" ${val === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>`;
+    return '<div>' + labelHtml + '<select name="' + safeName + '">' +
+      MASHWARA_OPTIONS.map(o => '<option value="' + esc(o) + '"' + (val === o ? " selected" : "") + '>' + esc(o) + '</option>').join("") +
+      '</select></div>';
   }
   if (custom && type === "select") {
-    return `<div><label>${esc(label)}</label><select name="${safeName}">${(custom.options || []).map(o => `<option value="${esc(o)}" ${val === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>`;
+    const opts = custom.options || [];
+    return '<div>' + labelHtml + '<select name="' + safeName + '">' +
+      opts.map(o => '<option value="' + esc(o) + '"' + (val === o ? " selected" : "") + '>' + esc(o) + '</option>').join("") +
+      '</select></div>';
   }
   if (type === "textarea") {
-    return `<div class="full"><label>${esc(label)}</label><textarea name="${safeName}">${safeVal}</textarea></div>`;
+    return '<div class="full">' + labelHtml + '<textarea name="' + safeName + '">' + safeVal + '</textarea></div>';
   }
   const inputType = type === "url" ? "url" : type === "number" ? "number" : "text";
-  return `<div class="${full ? "full" : ""}"><label>${esc(label)}</label><input name="${safeName}" type="${inputType}" value="${safeVal}" ${inputType === "url" ? 'placeholder="https://"' : ""}></div>`;
+  const ph = inputType === "url" ? 'placeholder="https://"' : "";
+  return '<div class="' + wrapCls + '">' + labelHtml +
+    '<input name="' + safeName + '" type="' + inputType + '" value="' + safeVal + '" ' + ph + '></div>';
 }
 
-/* ---------- Wire image uploaders ---------- */
+/* ============================= WIRE IMAGE UPLOADERS ============================= */
 function wireImageFields(modal) {
   modal.querySelectorAll("[data-image-field]").forEach(box => {
     const urlInput = box.querySelector("[data-url-input]");
@@ -1530,72 +806,140 @@ function wireImageFields(modal) {
     const removeBtn = box.querySelector("[data-remove-image]");
     const uploadBtn = box.querySelector("[data-upload-btn]");
     const hint = box.querySelector("[data-hint]");
-    const defaultHint = `JPG · PNG · WebP · max ${MAX_IMAGE_MB} MB`;
+    const defaultHint = "JPG · PNG · WebP · max " + MAX_IMAGE_MB + " MB";
 
     const updatePreview = url => {
-      if (url) { preview.src = url; preview.style.display = ""; placeholder.style.display = "none"; removeBtn.disabled = false; }
-      else { preview.removeAttribute("src"); preview.style.display = "none"; placeholder.style.display = ""; removeBtn.disabled = true; }
+      if (url) {
+        preview.src = url;
+        preview.style.display = "";
+        placeholder.style.display = "none";
+        removeBtn.disabled = false;
+      } else {
+        preview.removeAttribute("src");
+        preview.style.display = "none";
+        placeholder.style.display = "";
+        removeBtn.disabled = true;
+      }
     };
-    preview.addEventListener("error", () => { preview.style.display = "none"; if (!urlInput.value.trim()) placeholder.style.display = ""; });
+
+    preview.addEventListener("error", () => {
+      preview.style.display = "none";
+      if (!urlInput.value.trim()) placeholder.style.display = "";
+    });
+
     urlInput.addEventListener("input", () => updatePreview(urlInput.value.trim()));
+
     urlInput.addEventListener("paste", e => {
-      const items = e.clipboardData?.items; if (!items) return;
-      for (const it of items) { if (it.type.startsWith("image/")) { e.preventDefault(); const f = it.getAsFile(); if (f) doUpload(f); return; } }
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (const it of items) {
+        if (it.type && it.type.indexOf("image/") === 0) {
+          e.preventDefault();
+          const f = it.getAsFile();
+          if (f) doUpload(f);
+          return;
+        }
+      }
     });
+
     removeBtn.addEventListener("click", async () => {
-      if (urlInput._sessionPath) { await deleteByPath(urlInput._sessionPath); sessionUploadPaths.delete(urlInput._sessionPath); urlInput._sessionPath = null; }
-      urlInput.value = ""; updatePreview("");
+      if (urlInput._sessionPath) {
+        await deleteByPath(urlInput._sessionPath);
+        sessionUploadPaths.delete(urlInput._sessionPath);
+        urlInput._sessionPath = null;
+      }
+      urlInput.value = "";
+      updatePreview("");
     });
+
     uploadBtn.addEventListener("click", () => fileInput.click());
     dropZone.addEventListener("click", () => fileInput.click());
-    fileInput.addEventListener("change", () => { const f = fileInput.files?.[0]; fileInput.value = ""; if (f) doUpload(f); });
-    ["dragenter", "dragover"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add("dragover"); }));
-    ["dragleave", "dragend"].forEach(ev => dropZone.addEventListener(ev, () => dropZone.classList.remove("dragover")));
-    dropZone.addEventListener("drop", e => { e.preventDefault(); dropZone.classList.remove("dragover"); const f = e.dataTransfer?.files?.[0]; if (f) doUpload(f); });
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files && fileInput.files[0];
+      fileInput.value = "";
+      if (f) doUpload(f);
+    });
+    ["dragenter","dragover"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add("dragover"); }));
+    ["dragleave","dragend"].forEach(ev => dropZone.addEventListener(ev, () => dropZone.classList.remove("dragover")));
+    dropZone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      const files = e.dataTransfer && e.dataTransfer.files;
+      const f = files && files[0];
+      if (f) doUpload(f);
+    });
 
     const doUpload = async file => {
       hint.textContent = defaultHint;
-      if (urlInput._sessionPath) { await deleteByPath(urlInput._sessionPath); sessionUploadPaths.delete(urlInput._sessionPath); urlInput._sessionPath = null; }
-      progressWrap.classList.remove("hidden"); bar.style.width = "0%"; progressText.textContent = "Uploading… 0%";
+      if (urlInput._sessionPath) {
+        await deleteByPath(urlInput._sessionPath);
+        sessionUploadPaths.delete(urlInput._sessionPath);
+        urlInput._sessionPath = null;
+      }
+      progressWrap.classList.remove("hidden");
+      bar.style.width = "0%";
+      progressText.textContent = "Uploading… 0%";
       try {
-        const { url, path } = await uploadImage(file, pct => { bar.style.width = pct + "%"; progressText.textContent = `Uploading… ${Math.round(pct)}%`; });
-        sessionUploadPaths.add(path); urlInput._sessionPath = path; urlInput.value = url; updatePreview(url);
+        const out = await uploadImage(file, pct => {
+          bar.style.width = pct + "%";
+          progressText.textContent = "Uploading… " + Math.round(pct) + "%";
+        });
+        sessionUploadPaths.add(out.path);
+        urlInput._sessionPath = out.path;
+        urlInput.value = out.url;
+        updatePreview(out.url);
         toast("Image uploaded.");
-      } catch (e) { toast(e.message || "Upload failed.", "error"); }
-      finally { progressWrap.classList.add("hidden"); }
+      } catch (e) {
+        toast((e && e.message) || "Upload failed.", "error");
+      } finally {
+        progressWrap.classList.add("hidden");
+      }
     };
   });
 }
 
-/* ---------- Editor ---------- */
+/* ============================= EDITOR ============================= */
 function defaultVal(key) {
-  if (["status", "approvalStatus"].includes(key)) return "pending";
+  if (key === "status" || key === "approvalStatus") return "pending";
   if (key === "reportBlock") return "none";
   if (key === "exchangeStatus") return "Need Testing";
   if (key === "submissionType") return "text";
   return "";
 }
-function openEditor(r = null) {
-  editing = r;
-  const keys = BASE_FIELDS[activeModule] || ["title", "description", "category", "status"];
-  const html = keys.map(k => inputFor(k, r?.[k] ?? defaultVal(k))).join("")
-    + fields.map(f => inputFor(f.key, r?.custom?.[f.key] ?? "", f)).join("");
-  const modal = openModal(`
-    <div class="modal-head"><h3>${r ? "Edit post" : "Create post"} · ${esc(activeModule)}</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>
-    <div class="modal-body"><div class="form-grid" id="formFields">${html}</div></div>
-    <div class="modal-foot">
-      <button class="btn ghost" data-cancel>Cancel</button>
-      <button class="btn primary" id="saveBtn">${r ? "Save changes" : "Publish post"}</button>
-    </div>`, { lg: true, onClose: () => { editing = null; cleanupSessionUploads(); } });
+function openEditor(r) {
+  editing = r || null;
+  const keys = BASE_FIELDS[activeModule] || ["title","description","category","status"];
+  let inner = keys.map(k => {
+    const v = r && r[k] != null ? r[k] : defaultVal(k);
+    return inputFor(k, v, null);
+  }).join("");
+  inner += fields.map(f => {
+    const v = r && r.custom && r.custom[f.key] != null ? r.custom[f.key] : "";
+    return inputFor(f.key, v, f);
+  }).join("");
+
+  const title = (r ? "Edit post" : "Create post") + " · " + activeModule;
+  const saveLabel = r ? "Save changes" : "Publish post";
+  const bodyHtml =
+    '<div class="modal-head"><h3>' + esc(title) + '</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>' +
+    '<div class="modal-body"><div class="form-grid" id="formFields">' + inner + '</div></div>' +
+    '<div class="modal-foot">' +
+      '<button class="btn ghost" data-cancel>Cancel</button>' +
+      '<button class="btn primary" id="saveBtn">' + esc(saveLabel) + '</button>' +
+    '</div>';
+
+  const modal = openModal(bodyHtml, { lg: true, onClose: () => { editing = null; cleanupSessionUploads(); } });
   wireImageFields(modal);
   modal.querySelectorAll("[data-cancel]").forEach(b => b.onclick = () => closeModal());
   const first = modal.querySelector("#formFields input:not([type=file]), #formFields textarea, #formFields select");
-  setTimeout(() => first?.focus(), 80);
+  setTimeout(() => { if (first) first.focus(); }, 80);
+
   modal.querySelector("#saveBtn").onclick = async e => {
     const btn = e.currentTarget;
     if (btn.disabled) return;
     const orig = btn.textContent;
-    btn.disabled = true; btn.textContent = "Saving…";
+    btn.disabled = true;
+    btn.textContent = "Saving…";
     try { await saveRecord(); }
     catch (err) { toast(err.message, "error"); }
     finally { btn.disabled = false; btn.textContent = orig; }
@@ -1606,16 +950,25 @@ async function saveRecord() {
   const data = {};
   $("formFields").querySelectorAll("[name]").forEach(el => {
     const n = el.name;
-    if (n.startsWith("custom.")) { data.custom ??= {}; data.custom[n.slice(7)] = el.value; }
-    else { data[n] = el.value; }
+    if (n.indexOf("custom.") === 0) {
+      if (!data.custom) data.custom = {};
+      data.custom[n.slice(7)] = el.value;
+    } else {
+      data[n] = el.value;
+    }
   });
   data.appId = currentEditing ? (currentEditing.appId || "mewat_connect") : activeApp;
-  data.module = currentEditing?.module || activeModule;
+  data.module = (currentEditing && currentEditing.module) || activeModule;
   data.updatedAt = serverTimestamp();
   if (!currentEditing) data.createdAt = serverTimestamp();
-  let savedId = currentEditing?.id;
-  if (currentEditing) await updateDoc(doc(db, "posts", currentEditing.id), data);
-  else { const ref = await addDoc(collection(db, "posts"), data); savedId = ref.id; }
+
+  let savedId = currentEditing ? currentEditing.id : null;
+  if (currentEditing) {
+    await updateDoc(doc(db, "posts", currentEditing.id), data);
+  } else {
+    const ref = await addDoc(collection(db, "posts"), data);
+    savedId = ref.id;
+  }
 
   if (!currentEditing && TELEGRAM_WEBHOOK_URL && activeApp === "sout_ul_qalb") {
     try {
@@ -1623,40 +976,64 @@ async function saveRecord() {
       const res = await fetch(TELEGRAM_WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": "Bearer " + idToken },
-        body: JSON.stringify({ app_id: activeApp, app_name: activeName(), submission_id: savedId, type: data.submissionType || "text", content: data.content || "", media_url: data.videoUrl || "" })
+        body: JSON.stringify({
+          app_id: activeApp, app_name: activeName(), submission_id: savedId,
+          type: data.submissionType || "text", content: data.content || "", media_url: data.videoUrl || ""
+        })
       });
       if (!res.ok) throw new Error("Webhook failed");
-    } catch (e) { console.error("Telegram error:", e); toast("Saved, but Telegram notification failed.", "error"); }
+    } catch (e) {
+      console.error("Telegram error:", e);
+      toast("Saved, but Telegram notification failed.", "error");
+    }
   }
+
   sessionUploadPaths.clear();
   closeModal();
   await loadRecords();
   toast(currentEditing ? "Post updated." : "Post published.");
 }
 
-/* ---------- Custom fields modal ---------- */
+/* ============================= CUSTOM FIELDS MODAL ============================= */
+function fieldListHtml() {
+  if (!fields.length) return '<p class="muted" style="margin:0">No custom fields yet for this app.</p>';
+  return fields.map((f, i) => {
+    const meta = f.type + (f.type === "select" ? " · " + (f.options || []).join(", ") : "");
+    return '<div class="field-item">' +
+      '<div><div class="field-name">' + esc(f.label) + '</div><div class="field-meta">' + esc(meta) + '</div></div>' +
+      '<button class="btn danger sm" data-rmfield="' + i + '">Remove</button>' +
+    '</div>';
+  }).join("");
+}
 function openFieldsModal() {
-  const listHtml = fields.length ? fields.map((f, i) => `
-    <div class="field-item"><div><div class="field-name">${esc(f.label)}</div><div class="field-meta">${esc(f.type)}${f.type === "select" ? " · " + esc((f.options || []).join(", ")) : ""}</div></div><button class="btn danger sm" data-rmfield="${i}">Remove</button></div>
-  `).join("") : `<p class="muted" style="margin:0">No custom fields yet for this app.</p>`;
-  const modal = openModal(`
-    <div class="modal-head"><h3>Custom fields · ${esc(activeName())}</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>
-    <div class="modal-body">
-      <p class="muted">Add extra fields just for this app. Dropdown options are comma separated.</p>
-      <div class="form-grid">
-        <div><label>Label</label><input id="fieldLabel" placeholder="e.g. Author name"></div>
-        <div><label>Type</label><select id="fieldType"><option value="text">Text</option><option value="textarea">Textarea</option><option value="url">URL</option><option value="number">Number</option><option value="select">Dropdown</option></select></div>
-        <div id="fieldOptionsWrap" class="hidden full"><label>Options (comma separated)</label><input id="fieldOptions" placeholder="Opt 1, Opt 2, Opt 3"></div>
-      </div>
-      <div style="margin-top:12px"><button class="btn ghost" id="addFieldBtn">Add field</button></div>
-      <div class="field-list" id="fieldList">${listHtml}</div>
-    </div>
-    <div class="modal-foot"><button class="btn ghost" data-cancel>Close</button></div>
-  `, { onClose: () => {} });
+  const bodyHtml =
+    '<div class="modal-head"><h3>Custom fields · ' + esc(activeName()) + '</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>' +
+    '<div class="modal-body">' +
+      '<p class="muted">Add extra fields just for this app. Dropdown options are comma separated.</p>' +
+      '<div class="form-grid">' +
+        '<div><label>Label</label><input id="fieldLabel" placeholder="e.g. Author name"></div>' +
+        '<div><label>Type</label><select id="fieldType">' +
+          '<option value="text">Text</option>' +
+          '<option value="textarea">Textarea</option>' +
+          '<option value="url">URL</option>' +
+          '<option value="number">Number</option>' +
+          '<option value="select">Dropdown</option>' +
+        '</select></div>' +
+        '<div id="fieldOptionsWrap" class="hidden full"><label>Options (comma separated)</label><input id="fieldOptions" placeholder="Opt 1, Opt 2, Opt 3"></div>' +
+      '</div>' +
+      '<div style="margin-top:12px"><button class="btn ghost" id="addFieldBtn">Add field</button></div>' +
+      '<div class="field-list" id="fieldList">' + fieldListHtml() + '</div>' +
+    '</div>' +
+    '<div class="modal-foot"><button class="btn ghost" data-cancel>Close</button></div>';
+
+  const modal = openModal(bodyHtml, { onClose: () => {} });
   modal.querySelectorAll("[data-cancel]").forEach(b => b.onclick = () => closeModal());
   const typeSel = modal.querySelector("#fieldType");
   const optionsWrap = modal.querySelector("#fieldOptionsWrap");
   typeSel.onchange = () => optionsWrap.classList.toggle("hidden", typeSel.value !== "select");
+
+  const refresh = () => { modal.querySelector("#fieldList").innerHTML = fieldListHtml(); };
+
   modal.querySelector("#addFieldBtn").onclick = async () => {
     const label = modal.querySelector("#fieldLabel").value.trim();
     const type = typeSel.value;
@@ -1665,30 +1042,25 @@ function openFieldsModal() {
     const key = slug(label);
     if (!key) return toast("Invalid label.", "error");
     if (fields.some(x => x.key === key)) return toast("A field with this key already exists.", "error");
-    fields.push({ key, label, type, options: type === "select" ? options : [] });
-    await setDoc(doc(db, "appFields", activeApp), { appId: activeApp, fields, updatedAt: serverTimestamp() }, { merge: true });
+    fields.push({ key: key, label: label, type: type, options: type === "select" ? options : [] });
+    await setDoc(doc(db, "appFields", activeApp), { appId: activeApp, fields: fields, updatedAt: serverTimestamp() }, { merge: true });
     modal.querySelector("#fieldLabel").value = "";
     modal.querySelector("#fieldOptions").value = "";
-    refreshFieldList(modal);
+    refresh();
     toast("Custom field added.");
   };
+
   modal.querySelector("#fieldList").onclick = async e => {
     const b = e.target.closest("[data-rmfield]");
     if (!b) return;
     fields.splice(Number(b.dataset.rmfield), 1);
-    await setDoc(doc(db, "appFields", activeApp), { appId: activeApp, fields, updatedAt: serverTimestamp() }, { merge: true });
-    refreshFieldList(modal);
+    await setDoc(doc(db, "appFields", activeApp), { appId: activeApp, fields: fields, updatedAt: serverTimestamp() }, { merge: true });
+    refresh();
     toast("Field removed.", "info");
   };
 }
-function refreshFieldList(modal) {
-  const list = modal.querySelector("#fieldList");
-  list.innerHTML = fields.length ? fields.map((f, i) => `
-    <div class="field-item"><div><div class="field-name">${esc(f.label)}</div><div class="field-meta">${esc(f.type)}${f.type === "select" ? " · " + esc((f.options || []).join(", ")) : ""}</div></div><button class="btn danger sm" data-rmfield="${i}">Remove</button></div>
-  `).join("") : `<p class="muted" style="margin:0">No custom fields yet for this app.</p>`;
-}
 
-/* ---------- Auth ---------- */
+/* ============================= AUTH ============================= */
 async function initAdmin(user) {
   if (user.uid !== ADMIN_UID) {
     await signOut(auth);
@@ -1711,10 +1083,16 @@ $("loginForm").onsubmit = async e => {
   e.preventDefault();
   const btn = $("loginBtn");
   if (btn.disabled) return;
-  btn.disabled = true; btn.textContent = "Signing in…";
-  try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value); }
-  catch (err) { toast(err.message.replace("Firebase: ", ""), "error"); }
-  finally { btn.disabled = false; btn.textContent = "Sign in"; }
+  btn.disabled = true;
+  btn.textContent = "Signing in…";
+  try {
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+  } catch (err) {
+    toast(err.message.replace("Firebase: ", ""), "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Sign in";
+  }
 };
 $("logout").onclick = () => signOut(auth);
 onAuthStateChanged(auth, user => {
@@ -1729,7 +1107,7 @@ onAuthStateChanged(auth, user => {
   }
 });
 
-/* ---------- Toolbar ---------- */
+/* ============================= TOOLBAR ============================= */
 $("appSwitch").onchange = async e => {
   activeApp = e.target.value;
   localStorage.setItem("multiAdminActiveApp", activeApp);
@@ -1745,15 +1123,15 @@ $("sectionTabs").onclick = e => {
   renderTabs();
   renderRecords();
 };
-$("newRecordBtn").onclick = () => openEditor();
+$("newRecordBtn").onclick = () => openEditor(null);
 $("newAppBtn").onclick = async () => {
   const name = await promptModal({ title: "New app", label: "Display name", placeholder: "e.g. My New App", confirmText: "Create" });
   if (!name) return;
   const appId = slug(name);
   if (!appId) return toast("Invalid name.", "error");
   if (apps.some(a => a.appId === appId)) return toast("An app with this ID already exists.", "error");
-  await setDoc(doc(db, "apps", appId), { name, appId, createdAt: serverTimestamp() });
-  apps.push({ appId, name });
+  await setDoc(doc(db, "apps", appId), { name: name, appId: appId, createdAt: serverTimestamp() });
+  apps.push({ appId: appId, name: name });
   activeApp = appId;
   localStorage.setItem("multiAdminActiveApp", appId);
   applyTheme(activeApp);
@@ -1765,16 +1143,19 @@ $("newAppBtn").onclick = async () => {
 $("renameBtn").onclick = async () => {
   const name = await promptModal({ title: "Rename app", label: "New display name", value: activeName(), confirmText: "Save" });
   if (!name || name === activeName()) return;
-  await setDoc(doc(db, "apps", activeApp), { appId: activeApp, name, updatedAt: serverTimestamp() }, { merge: true });
-  apps = apps.map(a => a.appId === activeApp ? { ...a, name } : a);
+  await setDoc(doc(db, "apps", activeApp), { appId: activeApp, name: name, updatedAt: serverTimestamp() }, { merge: true });
+  apps = apps.map(a => a.appId === activeApp ? Object.assign({}, a, { name: name }) : a);
   renderApps();
   toast("App renamed.");
 };
 $("manageFieldsBtn").onclick = () => openFieldsModal();
 
-/* ---------- Filters ---------- */
+/* ============================= FILTERS ============================= */
 let searchTimerId;
-$("search").oninput = () => { clearTimeout(searchTimerId); searchTimerId = setTimeout(renderRecords, 120); };
+$("search").oninput = () => {
+  clearTimeout(searchTimerId);
+  searchTimerId = setTimeout(renderRecords, 120);
+};
 $("sortBy").onchange = renderRecords;
 $("statusChips").onclick = e => {
   const b = e.target.closest("[data-status]");
@@ -1784,160 +1165,57 @@ $("statusChips").onclick = e => {
   renderRecords();
 };
 
-/* ---------- Card actions ---------- */
+/* ============================= CARD ACTIONS ============================= */
 $("records").onclick = async e => {
+  const newRec = e.target.closest("[data-new-record]");
   const edit = e.target.closest("[data-edit]");
   const del = e.target.closest("[data-delete]");
   const st = e.target.closest("[data-status]");
+
   try {
+    if (newRec) { openEditor(null); return; }
+
     if (edit) {
       const r = records.find(x => x.id === edit.dataset.edit);
       if (r) openEditor(r);
+      return;
     }
+
     if (del) {
       const r = records.find(x => x.id === del.dataset.delete);
-      const ok = await confirmModal({ title: "Delete post?", message: "The post and its uploaded image will be permanently removed.", confirmText: "Delete", danger: true });
+      const ok = await confirmModal({
+        title: "Delete post?",
+        message: "The post and its uploaded image will be permanently removed.",
+        confirmText: "Delete",
+        danger: true
+      });
       if (!ok) return;
       await deleteDoc(doc(db, "posts", del.dataset.delete));
-      if (r) { await deleteByUrl(r.imageUrl); await deleteByUrl(r.photoUrl); }
+      if (r) {
+        await deleteByUrl(r.imageUrl);
+        await deleteByUrl(r.photoUrl);
+      }
       await loadRecords();
       toast("Post deleted.");
+      return;
     }
+
     if (st) {
       const r = records.find(x => x.id === st.dataset.status);
       if (!r) return;
       const next = await statusPickerModal(statusOf(r));
       if (!next || next === statusOf(r)) return;
-      await updateDoc(doc(db, "posts", r.id), { [statusKey(r)]: next, updatedAt: serverTimestamp() });
+      const patch = {};
+      patch[statusKey(r)] = next;
+      patch.updatedAt = serverTimestamp();
+      await updateDoc(doc(db, "posts", r.id), patch);
       await loadRecords();
       toast("Status updated to “" + pretty(next) + "”.");
     }
-  } catch (err) { toast(err.message, "error"); }
+  } catch (err) {
+    toast(err.message, "error");
+  }
 };
 </script>
 </body>
-</html>￼Enterncel</button>
-      <button class="btn primary" id="saveBtn">${r ? "Save changes" : "Publish post"}</button>
-    </div>`, { lg: true, onClose: () => { editing = null; cleanupSessionUploads(); } });
-  wireImageFields(modal);
-  modal.querySelectorAll("[data-cancel]").forEach(b => b.onclick = () => closeModal());
-  const first = modal.querySelector("#formFields input:not([type=file]), #formFields textarea, #formFields select");
-  setTimeout(() => first?.focus(), 80);
-  modal.querySelector("#saveBtn").onclick = async e => {
-    const btn = e.currentTarget;
-    if (btn.disabled) return;
-    const orig = btn.textContent;
-    btn.disabled = true; btn.textContent = "Saving…";
-    try { await saveRecord(); }
-    catch (err) { toast(err.message, "error"); }
-    finally { btn.disabled = false; btn.textContent = orig; }
-  };
-}
-async function saveRecord() {
-t currentEditing = editing;
-  const data = {};
-  $("formFields").querySelectorAll("[name]").forEach(el => {
-    const n = el.name;
-    if (n.startsWith("custom.")) { data.custom ??= {}; data.custom[n.slice(7)] = el.value; }
-    else { data[n] = el.value; }
-  });
-  data.appId = currentEditing ? (currentEditing.appId || "mewat_connect") : activeApp;
-  data.module = currentEditing?.module || activeModule;
-  data.updatedAt = serverTimestamp();
-  if (!currentEditing) data.createdAt = serverTimestamp();
-  let savedId = currentEditing?.id;
-  if (currentEditing) await updateDoc(doc(db, "posts", currentEditing.id), data);
-  else { const ref = await addDoc(collection(db, "posts"), data); savedId = ref.id; }
-
-  if (!currentEditing && TELEGRAM_WEBHOOK_URL && activeApp === "sout_ul_qalb") {
-    try {
-      const idToken = await auth.currentUser.getIdToken();
-      const res = await fetch(TELEGRAM_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + idToken },
-        body: JSON.stringify({ app_id: activeApp, app_name: activeName(), submission_id: savedId, type: data.submissionType || "text", content: data.content || "", media_url: data.videoUrl || "" })
-      });
-      if (!res.ok) throw new Error("Webhook failed");
-    } catch (e) { console.error("Telegram error:", e); toast("Saved, but Telegram notification failed.", "error"); }
-  }
-  sessionUploadPaths.clear();
-  closeModal();
-  await loadRecords();
-  toast(currentEditing ? "Post updated." : "Post published.");
-}
-
-/* ---------- Custom fields modal ---------- */
-function openFieldsModal() {
-  const listHtml = fields.length ? fields.map((f, i) => `
-    <div class="field-item"><div><div class="field-name">${esc(f.label)}</div><div class="field-meta">${esc(f.type)}${f.type === "select" ? " · " + esc((f.options || []).join(", ")) : ""}</div></div><button class="btn danger sm" data-rmfield="${i}">Remove</button></div>
-  `).join("") : `<p class="muted" style="margin:0">No custom fields yet for this app.</p>`;
-  const modal = openModal(`
-    <div class="modal-head"><h3>Custom fields · ${esc(activeName())}</h3><button class="icon-btn" data-cancel aria-label="Close">✕</button></div>
-    <div class="modal-body">
-      <p class="muted">Add extra fields just for this app. Dropdown options are comma separated.</p>
-      <div class="form-grid">
-        <div><label>Label</label><input id="fieldLabel" placeholder="e.g. Author name"></div>
-        <div><label>Type</label><select id="fieldType"><option value="text">Text</option><option value="textarea">Textarea</option><option value="url">URL</option><option value="number">Number</option><option value="select">Dropdown</option></select></div>
-        <div id="fieldOptionsWrap" class="hidden full"><label>Options (comma separated)</label><input id="fieldOptions" placeholder="Opt 1, Opt 2, Opt 3"></div>
-      </div>
-      <div style="margin-top:12px"><button class="btn ghost" id="addFieldBtn">Add field</button></div>
-      <div class="field-list" id="fieldList">${listHtml}</div>
-    </div>
-    <div class="modal-foot"><button class="btn ghost" data-cancel>Close</button></div>
-  `, { onClose: () => {} });
-  modal.querySelectorAll("[data-cancel]").forEach(b => b.onclick = () => closeModal());
-  const typeSel = modal.querySelector("#fieldType");
-  const optionsWrap = modal.querySelector("#fieldOptionsWrap");
-  typeSel.onchange = () => optionsWrap.classList.toggle("hidden", typeSel.value !== "select");
-  modal.querySelector("#addFieldBtn").onclick = async () => {
-    const label = modal.querySelector("#fieldLabel").value.trim();
-    const type = typeSel.value;
-    const options = modal.querySelector("#fieldOptions").value.split(",").map(x => x.trim()).filter(Boolean);
-    if (!label) return toast("Enter a field label.", "error");
-    const key = slug(label);
-    if (!key) return toast("Invalid label.", "error");
-    if (fields.some(x => x.key === key)) return toast("A field with this key already exists.", "error");
-    fields.push({ key, label, type, options: type === "select" ? options : [] });
-    await setDoc(doc(db, "appFields", activeApp), { appId: activeApp, fields, updatedAt: serverTimestamp() }, { merge: true });
-    modal.querySelector("#fieldLabel").value = "";
-    modal.querySelector("#fieldOptions").value = "";
-    refreshFieldList(modal);
-    toast("Custom field added.");
-  };
-  modal.querySelector("#fieldList").onclick = async e => {
-    const b = e.target.closest("[data-rmfield]");
-    if (!b) return;
-    fields.splice(Number(b.dataset.rmfield), 1);
-    await setDoc(doc(db, "appFields", activeApp), { appId: activeApp, fields, updatedAt: serverTimestamp() }, { merge: true });
-    refreshFieldList(modal);
-    toast("Field removed.", "info");
-  };
-}
-function refreshFieldList(modal) {
-  const list = modal.querySelector("#fieldList");
-  list.innerHTML = fields.length ? fields.map((f, i) => `
-    <div class="field-item"><div><div class="field-name">${esc(f.label)}</div><div class="field-meta">${esc(f.type)}${f.type === "select" ? " · " + esc((f.options || []).join(", ")) : ""}</div></div><button class="btn danger sm" data-rmfield="${i}">Remove</button></div>
-  `).join("") : `<p class="muted" style="margin:0">No custom fields yet for this app.</p>`;
-}
-
-/* ---------- Auth ---------- */
-async function initAdmin(user) {
-  if (user.uid !== ADMIN_UID) {
-    await signOut(auth);
-    toast("Access denied: you are not the configured Super Admin.", "error");
-    return;
-  }
-  $("login").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  $("logout").classList.remove("hidden");
-  $("who").classList.remove("hidden");
-  $("who").textContent = user.email || "Admin";
-  try {
-    await loadApps();
-    await loadFields();
-    renderStatusChips();
-    await loadRecords();
-  } catch (e) { toast(e.message, "error"); }
-}
-$("loginForm").onsubmit = async e => {
-  e.preventDefault();
+  </html>
