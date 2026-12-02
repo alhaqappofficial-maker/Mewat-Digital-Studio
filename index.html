@@ -111,11 +111,24 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 <script type="module">
 // =====================================================================
-// CENTRAL FIREBASE CONFIG (registry kahan save ho) — abhi null = demo mode (sirf is browser mein).
-// Har app ka apna Firebase alag hota hai; wo neeche SEED_APPS / app form mein "Firebase Web Config" se jud-ta hai.
-// Ye public Web config hai. Admin SDK / service-account key yahan KABHI na daalein.
+// CENTRAL FIREBASE CONFIG: registry, admin login aur saare apps ki list yahan save hoti hai.
+// Ye Mewat Connect ka project hai. Ye public Web config hai (secret nahi).
+// Admin SDK / service-account key yahan KABHI na daalein.
+// Demo mode (sirf browser mein) chahiye to ise  null  kar dein.
 // =====================================================================
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyCD7oYAHtMY9PYA0Pd1iUXP4TZzcbcojSY',
+  authDomain: 'mewat-connect-community.firebaseapp.com',
+  projectId: 'mewat-connect-community',
+  storageBucket: 'mewat-connect-community.firebasestorage.app',
+  messagingSenderId: '46913709556',
+  appId: '1:46913709556:web:e0a57f568276b9104245a1',
+  measurementId: 'G-0XNNWZL0Z6',
+};
+// Is UID wala account (aapke rules mein pehle se owner hai) pehli baar login par khud superadmin ban jaata hai.
+const BOOTSTRAP_ADMIN_UID = 'khCUfdItxCgpAxQZiy2wu2ryMgG2';
+// Purane collections (posts, apps, appFields) se takraav na ho isliye sab naye collections ke naam "central_" se shuru hote hain.
+const COL = { apps: 'central_apps', admins: 'central_admins', appIds: 'central_appIds', packageNames: 'central_packageNames', audit: 'central_auditLogs' };
 
 // ======================= REGISTRY (modules, validation, roles) =======================
 const CATEGORIES = [
@@ -165,20 +178,48 @@ const enabledModules = (app) => MODULES.filter((m) => app.modules && app.modules
 // Sirf wahi diya gaya hai jo aapne bheja. Jo pata nahi (package name etc.) wo khaali hai — jhootha nahi bhara.
 // Naye apps ke liye is list mein kuch badalne ki zaroorat nahi: "+ ADD NEW APPLICATION" use karein.
 const SEED_APPS = [
+  // --- Apps 1–12: sab ek hi Firebase project 'nanhe-learning-hub' use karte hain ---
+  { appId: 'nanhe_hindi', name: 'Nanhe Hindi: Kids Padhai', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanhehindi', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  { appId: 'nanhe_english', name: 'Nanhe English: Kids Learn', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanheenglish', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  { appId: 'nanhe_maths', name: 'Nanhe Maths: Kids Counting', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanhemaths', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  { appId: 'nanhe_abc', name: 'Nanhe ABC: Kids Tracing Alphabet', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanheabc', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  { appId: 'nanhe_science', name: 'Nanhe Science: Kids Explore', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanhescience', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  { appId: 'nanhe_gk', name: 'Nanhe GK: Kids Quiz', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanhegk', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  { appId: 'nanhe_stories', name: 'Nanhe Stories: Kids Tales', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanhestories', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  { appId: 'nanhe_rhymes', name: 'Nanhe Rhymes: Kids Songs', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanherhymes', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  { appId: 'nanhe_colours', name: 'Nanhe Colours: Kids Draw', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanhecolours', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  { appId: 'nanhe_sanskar', name: 'Nanhe Sanskar: Kids Tales', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanhesanskar', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  { appId: 'nanhe_quiz', name: 'Nanhe Quiz: Kids Test', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanhequiz', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  { appId: 'nanhe_coders', name: 'Nanhe Coders: Kids Logic', category: 'educational', status: 'active', packageName: 'com.mewatdigital.nanhecoders', firebaseRef: 'nanhe-learning-hub',
+    developerNotes: 'Shared Firebase project: nanhe-learning-hub (number 556926384062). Is app ka apna Firebase Android App ID aur Web config abhi diya nahi gaya.' },
+  // --- Apps 13–15: har ek ka apna alag Firebase project ---
   {
-    appId: 'mewat_connect', name: 'Mewat Connect', category: 'community', status: 'active', packageName: '',
+    appId: 'mewat_connect', name: 'Mewat Connect: Community', category: 'community', status: 'active', packageName: 'com.mewatconnect.community',
     firebaseRef: 'mewat-connect-community',
-    developerNotes: 'Firebase project: mewat-connect-community. Android package name abhi diya nahi gaya — Edit App mein bharein.',
+    developerNotes: 'Apna alag Firebase project: mewat-connect-community (yahi central panel ka registry bhi hai).',
     webConfig: {
       apiKey: 'AIzaSyCD7oYAHtMY9PYA0Pd1iUXP4TZzcbcojSY', authDomain: 'mewat-connect-community.firebaseapp.com',
       projectId: 'mewat-connect-community', storageBucket: 'mewat-connect-community.firebasestorage.app',
       messagingSenderId: '46913709556', appId: '1:46913709556:web:e0a57f568276b9104245a1', measurementId: 'G-0XNNWZL0Z6',
     },
   },
+  { appId: 'falasteen_hub', name: 'Falasteen Hub', category: 'other', status: 'active', packageName: 'com.mewatdigital.falasteenhub', firebaseRef: '',
+    developerNotes: 'Apna alag Firebase project hoga — project ID / Web config abhi diya nahi gaya. Category sahi karein.' },
   {
-    appId: 'qalivo', name: 'QALIVO', category: 'other', status: 'active', packageName: '',
+    appId: 'qalivo', name: 'QALIVO: Islamic Audio', category: 'islamic', status: 'active', packageName: 'com.qalivo.audio',
     firebaseRef: 'qalivo-audio',
-    developerNotes: 'Firebase project: qalivo-audio (Realtime Database bhi use hota hai). Package name abhi diya nahi gaya. Category sahi karein.',
+    developerNotes: 'Apna alag Firebase project: qalivo-audio (Realtime Database bhi use hota hai).',
     webConfig: {
       apiKey: 'AIzaSyDnuSF7f4mYd3YAQ6D08pALsZFzEyGoO2o', authDomain: 'qalivo-audio.firebaseapp.com',
       databaseURL: 'https://qalivo-audio-default-rtdb.firebaseio.com', projectId: 'qalivo-audio',
@@ -186,15 +227,16 @@ const SEED_APPS = [
       appId: '1:56097966339:web:33e12240c44d7504fa4136', measurementId: 'G-MKP893XJ6R',
     },
   },
+  // --- Pehle diye gaye, par 15 ki list mein nahi: ---
   {
     appId: 'sout_al_haq', name: 'Sout Al Haq', category: 'islamic', status: 'active', packageName: '',
     firebaseRef: 'project number 284709254950',
-    developerNotes: 'Firebase Android App ID: 1:284709254950:android:ec28c7ea0e21979c5bb3e7. Package name, Firebase project ID aur Web config abhi nahi diye gaye. Category guess hai — sahi karein.',
+    developerNotes: 'Firebase Android App ID: 1:284709254950:android:ec28c7ea0e21979c5bb3e7. Package name abhi nahi diya. Agar ye app ab nahi hai to Disable karein.',
   },
   {
     appId: 'mewati_kids', name: 'Mewati Kids Learning', category: 'educational', status: 'active', packageName: 'com.mewati.quiz',
     firebaseRef: 'nanhe-learning-hub',
-    developerNotes: 'Firebase project: Nanhe Learning Hub. Project number: 556926384062. Firebase Android App ID: 1:556926384062:android:6a4e5d2c5e7f3a59102bef. Web config abhi nahi diya gaya.',
+    developerNotes: 'Firebase project: Nanhe Learning Hub (556926384062). Android App ID: 1:556926384062:android:6a4e5d2c5e7f3a59102bef. Ye 12 Nanhe apps ki list mein nahi hai — shayad inmein se kisi ka purana naam; check karein.',
   },
 ];
 
@@ -282,7 +324,7 @@ function deriveConnection(app, heartbeat, now = Date.now()) {
   return [
     { key: 'registered', label: 'Registered', state: 'verified', detail: 'appId stored in the registry.' },
     { key: 'firebase', label: 'Firebase Connected', state: hb ? 'verified' : 'unverified',
-      detail: hb ? `App wrote to Firestore ${fmtAgo(seen, now)}.` : 'No heartbeat received yet. Appears after the Android app writes runtime/heartbeat.' },
+      detail: hb ? `App wrote to Firestore ${fmtAgo(seen, now)}.` : 'No heartbeat received yet. Appears after the Android app writes runtime/heartbeat (ya Check Firebase project se mile).' },
     { key: 'android', label: 'Android App Connected', state: !hb ? 'unverified' : !pkgMatch ? 'warn' : fresh(seen, 30) ? 'verified' : 'warn',
       detail: !hb ? 'Waiting for first heartbeat from the app.'
         : !normalizePackage(app.packageName) ? 'Registry mein package name set nahi hai — Edit App mein bharein, tab match check hoga.'
@@ -316,13 +358,13 @@ function integrationInfo(app) {
   const cols = enabledModules(app).filter((m) => m.collection && m.publicRead).map((m) => m.collection);
   const pkgName = app.packageName || '<package name abhi set nahi>';
   return {
-    values: { appId: app.appId, packageName: pkgName, firestoreRoot: `apps/${app.appId}`,
-      heartbeatPath: `apps/${app.appId}/runtime/heartbeat`, readableCollections: cols },
+    values: { appId: app.appId, packageName: pkgName, firestoreRoot: `${COL.apps}/${app.appId}`,
+      heartbeatPath: `${COL.apps}/${app.appId}/runtime/heartbeat`, readableCollections: cols },
     steps: [
       `In the Firebase console add an Android app with package name ${pkgName} and put google-services.json in the app module.`,
       'Enable Authentication → Anonymous (or your sign-in method) so the app can satisfy the Firestore rules, and enable App Check (Play Integrity) before launch.',
-      `Hard-code ONLY the appId ("${app.appId}") in the app. Read everything else from apps/${app.appId}.`,
-      `On launch, write a heartbeat to apps/${app.appId}/runtime/heartbeat (snippet below). The panel shows "Android App Connected" only after this arrives.`,
+      `Hard-code ONLY the appId ("${app.appId}") in the app. Read everything else from ${COL.apps}/${app.appId}.`,
+      `On launch, write a heartbeat to ${COL.apps}/${app.appId}/runtime/heartbeat (snippet below). The panel shows "Android App Connected" only after this arrives.`,
       'After each successful content fetch, update lastSyncAt in the same document.',
       'Never ship the Firebase Admin SDK or a service-account key in the APK.',
     ],
@@ -330,7 +372,7 @@ function integrationInfo(app) {
 val appId = "${app.appId}"
 
 // Heartbeat (rules only accept these exact fields)
-db.document("apps/$appId/runtime/heartbeat").set(mapOf(
+db.document("${COL.apps}/$appId/runtime/heartbeat").set(mapOf(
   "packageName" to BuildConfig.APPLICATION_ID,
   "appVersion" to BuildConfig.VERSION_NAME,
   "lastSeen" to FieldValue.serverTimestamp(),
@@ -338,7 +380,7 @@ db.document("apps/$appId/runtime/heartbeat").set(mapOf(
 ), SetOptions.merge())
 
 // Read published content
-db.collection("apps/$appId/${cols[0] || 'posts'}")
+db.collection("${COL.apps}/$appId/${cols[0] || 'posts'}")
   .whereEqualTo("status", "published").get()`,
   };
 }
@@ -549,7 +591,12 @@ class FirestoreStore {
       onAuthStateChanged(this.auth, async (user) => {
         if (!user) { this.admin = null; return resolve(null); }
         try {
-          const s = await getDoc(doc(this.db, 'admins', user.uid));
+          const ref0 = doc(this.db, COL.admins, user.uid);
+          let s = await getDoc(ref0);
+          if (!s.exists() && user.uid === BOOTSTRAP_ADMIN_UID) {
+            await setDoc(ref0, { role: 'superadmin', active: true, email: user.email || '', apps: ['*'], createdAt: Date.now() });
+            s = await getDoc(ref0);
+          }
           this.admin = s.exists() && s.data().active !== false ? { uid: user.uid, email: user.email, apps: [], ...s.data() } : null;
         } catch { this.admin = null; }
         resolve(this.admin);
@@ -560,16 +607,16 @@ class FirestoreStore {
   async signOut() { await signOut(this.auth); this.admin = null; }
   _need(action, appId) { if (!can(this.admin, action, appId)) throw new Error(`Permission denied: your role (${this.admin?.role || 'none'}) cannot ${action}.`); }
   async _log(action, appId) {
-    try { await addDoc(collection(this.db, 'auditLogs'), { at: Date.now(), by: this.admin.email, uid: this.admin.uid, action, appId: appId || null }); } catch { /* non-fatal */ }
+    try { await addDoc(collection(this.db, COL.audit), { at: Date.now(), by: this.admin.email, uid: this.admin.uid, action, appId: appId || null }); } catch { /* non-fatal */ }
   }
   async _full(id) {
-    const [a, p] = await Promise.all([getDoc(doc(this.db, 'apps', id)), getDoc(doc(this.db, 'apps', id, 'configuration', 'private'))]);
+    const [a, p] = await Promise.all([getDoc(doc(this.db, COL.apps, id)), getDoc(doc(this.db, COL.apps, id, 'configuration', 'private'))]);
     if (!a.exists()) throw new Error('Unknown application.');
     return { ...a.data(), ...(p.exists() ? p.data() : {}) };
   }
   async listApps() {
     const all = this.admin.role === 'superadmin' || (this.admin.apps || []).includes('*');
-    const ids = all ? (await getDocs(collection(this.db, 'apps'))).docs.map((d) => d.id) : this.admin.apps;
+    const ids = all ? (await getDocs(collection(this.db, COL.apps))).docs.map((d) => d.id) : this.admin.apps;
     const apps = await Promise.all(ids.map((id) => this._full(id).catch(() => null)));
     return apps.filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
   }
@@ -579,16 +626,16 @@ class FirestoreStore {
     assertValid(input, await this.listApps());
     const app = buildNewApp(input, actor), { pub, priv } = splitPrivate(app), pk = packageKey(app.packageName);
     await runTransaction(this.db, async (tx) => {
-      const idRef = doc(this.db, 'appIds', app.appId), appRef = doc(this.db, 'apps', app.appId), pkRef = pk ? doc(this.db, 'packageNames', pk) : null;
+      const idRef = doc(this.db, COL.appIds, app.appId), appRef = doc(this.db, COL.apps, app.appId), pkRef = pk ? doc(this.db, COL.packageNames, pk) : null;
       const reads = [tx.get(idRef), tx.get(appRef)];
       if (pkRef) reads.push(tx.get(pkRef));
       const [a, c, b] = await Promise.all(reads);
-      if (a.exists() || c.exists()) throw new Error('This appId is already registered (or apps/' + app.appId + ' already exists). Nothing was overwritten.');
+      if (a.exists() || c.exists()) throw new Error('This appId is already registered (or ' + COL.apps + '/' + app.appId + ' already exists). Nothing was overwritten.');
       if (b && b.exists()) throw new Error('This package name is already registered to another app.');
       tx.set(idRef, { appId: app.appId, createdAt: Date.now() });
       if (pkRef) tx.set(pkRef, { appId: app.appId, packageName: app.packageName });
       tx.set(appRef, pub);
-      tx.set(doc(this.db, 'apps', app.appId, 'configuration', 'private'), priv);
+      tx.set(doc(this.db, COL.apps, app.appId, 'configuration', 'private'), priv);
     });
     await this._log('createApp', app.appId);
     return app;
@@ -605,18 +652,18 @@ class FirestoreStore {
     if (oldPk !== newPk) {
       next.playStoreVerified = null;
       await runTransaction(this.db, async (tx) => {
-        const nref = newPk ? doc(this.db, 'packageNames', newPk) : null;
+        const nref = newPk ? doc(this.db, COL.packageNames, newPk) : null;
         if (nref) {
           const s = await tx.get(nref);
           if (s.exists() && s.data().appId !== id) throw new Error('Package name already registered.');
           tx.set(nref, { appId: id, packageName: next.packageName });
         }
-        if (oldPk) tx.delete(doc(this.db, 'packageNames', oldPk));
+        if (oldPk) tx.delete(doc(this.db, COL.packageNames, oldPk));
       });
     }
     const { pub, priv } = splitPrivate(next);
-    await setDoc(doc(this.db, 'apps', id), pub);
-    await setDoc(doc(this.db, 'apps', id, 'configuration', 'private'), priv);
+    await setDoc(doc(this.db, COL.apps, id), pub);
+    await setDoc(doc(this.db, COL.apps, id, 'configuration', 'private'), priv);
     await this._log('updateApp', id);
     return next;
   }
@@ -626,13 +673,13 @@ class FirestoreStore {
     const cur = await this._full(id), { on } = diffModules(cur.modules, modules);
     for (const m of on) {
       if (!m.collection) continue;
-      const metaRef = doc(this.db, 'apps', id, m.collection, '_meta');
+      const metaRef = doc(this.db, COL.apps, id, m.collection, '_meta');
       if (!(await getDoc(metaRef)).exists()) await setDoc(metaRef, { createdAt: Date.now(), module: m.id });
     }
     const patch = { modules, updatedAt: Date.now() };
     if (!modules.promotion) patch.promotion = { ...(cur.promotion || {}), enabled: false };
     if (!modules.affiliate) patch.affiliateEnabled = false;
-    await updateDoc(doc(this.db, 'apps', id), patch);
+    await updateDoc(doc(this.db, COL.apps, id), patch);
     await this._log('setModules', id);
     return { ...cur, ...patch };
   }
@@ -640,40 +687,47 @@ class FirestoreStore {
     this._need('manageApp', id);
     const cur = await this._full(id);
     if (!cur.modules?.promotion) throw new Error('Enable the App Promotion module first.');
-    await updateDoc(doc(this.db, 'apps', id), { promotion: { enabled: !!p.enabled, canPromote: !!p.canPromote, canBePromoted: !!p.canBePromoted, targets: (p.targets || []).filter((t) => t !== id) } });
+    await updateDoc(doc(this.db, COL.apps, id), { promotion: { enabled: !!p.enabled, canPromote: !!p.canPromote, canBePromoted: !!p.canBePromoted, targets: (p.targets || []).filter((t) => t !== id) } });
     await this._log('setPromotion', id);
   }
   async setAffiliate(id, on) {
     this._need('manageApp', id);
     const cur = await this._full(id);
     if (on && !cur.modules?.affiliate) throw new Error('Enable the Affiliate Marketing module first.');
-    await updateDoc(doc(this.db, 'apps', id), { affiliateEnabled: !!on });
+    await updateDoc(doc(this.db, COL.apps, id), { affiliateEnabled: !!on });
     await this._log('setAffiliate', id);
   }
   async markPlayVerified(id, verified = true) {
     this._need('manageApp', id);
     const cur = await this._full(id);
     if (verified && !cur.playStoreUrl) throw new Error('Add the Play Store URL first.');
-    await updateDoc(doc(this.db, 'apps', id), { playStoreVerified: verified ? { at: Date.now(), by: this.admin.email } : null });
+    await updateDoc(doc(this.db, COL.apps, id), { playStoreVerified: verified ? { at: Date.now(), by: this.admin.email } : null });
     await this._log('playVerified', id);
   }
   async getHeartbeat(id) {
     this._need('view', id);
-    const s = await getDoc(doc(this.db, 'apps', id, 'runtime', 'heartbeat'));
+    let s = await getDoc(doc(this.db, COL.apps, id, 'runtime', 'heartbeat'));
+    if (!s.exists()) s = await getDoc(doc(this.db, COL.apps, id, 'runtime', 'remote')); // admin ne dusre project se padh kar save kiya
     if (!s.exists()) return null;
     const d = s.data();
     return { ...d, lastSeen: msOf(d.lastSeen), lastSyncAt: msOf(d.lastSyncAt) };
   }
-  async noteRemoteHeartbeat() { return false; } // central Firestore mein heartbeat sirf app khud likhta hai
+  // Dusre Firebase project se padha gaya asli heartbeat alag document (runtime/remote) mein save hota hai.
+  async noteRemoteHeartbeat(id, hb) {
+    this._need('manageApp', id);
+    await setDoc(doc(this.db, COL.apps, id, 'runtime', 'remote'), { ...hb, checkedAt: Date.now(), checkedBy: this.admin.email });
+    await this._log('remoteHeartbeat', id);
+    return true;
+  }
   async listContent(id, col) {
     this._need('view', id);
-    const q = await getDocs(collection(this.db, 'apps', id, col));
+    const q = await getDocs(collection(this.db, COL.apps, id, col));
     return q.docs.filter((d) => d.id !== '_meta').map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   }
   async countContent(id) {
     const app = await this._full(id), out = {};
     await Promise.all(MODULES.filter((m) => m.collection && app.modules?.[m.id]).map(async (m) => {
-      try { const c = await getCountFromServer(collection(this.db, 'apps', id, m.collection)); out[m.collection] = Math.max(0, c.data().count - 1); }
+      try { const c = await getCountFromServer(collection(this.db, COL.apps, id, m.collection)); out[m.collection] = Math.max(0, c.data().count - 1); }
       catch { out[m.collection] = null; }
     }));
     return out;
@@ -685,27 +739,27 @@ class FirestoreStore {
     const now = Date.now();
     const data = { title: item.title, body: item.body || '', mediaUrl: item.mediaUrl || '', status: item.status || 'draft', updatedAt: now, updatedBy: this.admin.email };
     let docId = item.id;
-    if (docId) await updateDoc(doc(this.db, 'apps', id, col, docId), data);
-    else docId = (await addDoc(collection(this.db, 'apps', id, col), { ...data, createdAt: now })).id;
-    await updateDoc(doc(this.db, 'apps', id), { lastContentUpdate: now });
+    if (docId) await updateDoc(doc(this.db, COL.apps, id, col, docId), data);
+    else docId = (await addDoc(collection(this.db, COL.apps, id, col), { ...data, createdAt: now })).id;
+    await updateDoc(doc(this.db, COL.apps, id), { lastContentUpdate: now });
     await this._log('saveContent', id);
     return docId;
   }
   async deleteContent(id, col, docId) {
     this._need('editContent', id);
-    await deleteDoc(doc(this.db, 'apps', id, col, docId));
-    await updateDoc(doc(this.db, 'apps', id), { lastContentUpdate: Date.now() });
+    await deleteDoc(doc(this.db, COL.apps, id, col, docId));
+    await updateDoc(doc(this.db, COL.apps, id), { lastContentUpdate: Date.now() });
     await this._log('deleteContent', id);
   }
   async getAdmob(id) {
     this._need('view', id);
-    const s = await getDoc(doc(this.db, 'apps', id, 'configuration', 'admob'));
+    const s = await getDoc(doc(this.db, COL.apps, id, 'configuration', 'admob'));
     return s.exists() ? s.data() : { appId: '', banner: '', interstitial: '', rewarded: '' };
   }
-  async setAdmob(id, v) { this._need('manageApp', id); await setDoc(doc(this.db, 'apps', id, 'configuration', 'admob'), v); await this._log('setAdmob', id); }
+  async setAdmob(id, v) { this._need('manageApp', id); await setDoc(doc(this.db, COL.apps, id, 'configuration', 'admob'), v); await this._log('setAdmob', id); }
   async uploadAsset(id, kind, file) {
     this._need('manageApp', id); assertAsset(kind, file);
-    const r = ref(this.storage, `apps/${id}/branding/${kind}-${Date.now()}`);
+    const r = ref(this.storage, `${COL.apps}/${id}/branding/${kind}-${Date.now()}`);
     await uploadBytes(r, file, { contentType: file.type });
     return getDownloadURL(r);
   }
@@ -719,7 +773,7 @@ class FirestoreStore {
   }
   async auditLog() {
     this._need('manageAdmins');
-    const q = await getDocs(query(collection(this.db, 'auditLogs'), orderBy('at', 'desc'), limit(100)));
+    const q = await getDocs(query(collection(this.db, COL.audit), orderBy('at', 'desc'), limit(100)));
     return q.docs.map((d) => d.data());
   }
 }
@@ -742,7 +796,7 @@ async function checkFirebase(app) {
   const db = getFirestore(fa);
   try {
     const s = await Promise.race([
-      getDoc(doc(db, 'apps', app.appId, 'runtime', 'heartbeat')),
+      getDoc(doc(db, COL.apps, app.appId, 'runtime', 'heartbeat')),
       new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('Timeout (15s) — project/Firestore tak pahunch nahi paya.'), { code: 'timeout' })), 15000)),
     ]);
     if (s.exists()) {
@@ -826,7 +880,7 @@ async function route() {
     apps = await store.listApps();
     renderNav(); renderWho();
     $('#banner').innerHTML = store.mode === 'demo'
-      ? '<div class="demo"><strong>Demo mode</strong> — data sirf is browser mein save hota hai. Firebase mein registry rakhne ke liye file ke upar <code>FIREBASE_CONFIG</code> bharein.</div>' : '';
+      ? '<div class="demo"><strong>Demo mode</strong> — data sirf is browser mein save hota hai. Registry Firebase mein rakhne ke liye file ke upar <code>FIREBASE_CONFIG</code> bharein.</div>' : '';
     if (!a || (a === 'apps' && !b)) return dashboard();
     if (a === 'apps' && b === 'new') return can(admin, 'createApp') ? appForm(null) : (view.innerHTML = notAllowed('register applications'));
     if (a === 'apps') {
@@ -1015,7 +1069,7 @@ function moduleConfig(app) {
   const row = (m) => {
     const hidden = !rel.has(m.id) && !(app.modules && app.modules[m.id]);
     return `<div class="mod" data-rel="${hidden ? 0 : 1}" ${hidden ? 'hidden' : ''}><label><input type="checkbox" name="${m.id}" ${app.modules && app.modules[m.id] ? 'checked' : ''}>
-      <span><strong>${esc(m.label)}</strong><br><small class="muted">${m.collection ? 'Firestore: apps/' + esc(app.appId) + '/' + m.collection : m.kind === 'config' ? 'Settings form' : 'Computed dashboard'}</small></span></label></div>`;
+      <span><strong>${esc(m.label)}</strong><br><small class="muted">${m.collection ? 'Firestore: ' + COL.apps + '/' + esc(app.appId) + '/' + m.collection : m.kind === 'config' ? 'Settings form' : 'Computed dashboard'}</small></span></label></div>`;
   };
   view.innerHTML = `
     ${crumbs('<a href="#/apps">Applications</a>', `<a href="#/apps/${encodeURIComponent(app.appId)}">${esc(app.name)}</a>`, 'Modules')}
@@ -1149,14 +1203,19 @@ async function seedExisting() {
 }
 
 async function runCheck(app) {
+  if (FIREBASE_CONFIG && webProjectId(app) === FIREBASE_CONFIG.projectId) {
+    dialog(`<h3>Firebase check: ${esc(app.name)}</h3><p>Ye app central project (<code>${esc(FIREBASE_CONFIG.projectId)}</code>) mein hi hai, isliye alag check ki zaroorat nahi.</p>
+      <p class="muted">Android app jab <code>${COL.apps}/${esc(app.appId)}/runtime/heartbeat</code> likhega, to upar ki Connection status apne aap verified ho jayegi.</p>`);
+    return route();
+  }
   const r = await checkFirebase(app);
   let body;
   if (r.state === 'heartbeat') {
     const saved = store.noteRemoteHeartbeat ? await store.noteRemoteHeartbeat(app.appId, r.hb).catch(() => false) : false;
-    body = `<p><strong>Heartbeat mila.</strong> App ne <code>apps/${esc(app.appId)}/runtime/heartbeat</code> likha hai (package: ${esc(r.hb.packageName || '—')}, version: ${esc(r.hb.appVersion || '—')}, last seen: ${esc(fmtAgo(r.hb.lastSeen))}).</p>
+    body = `<p><strong>Heartbeat mila.</strong> App ne <code>${COL.apps}/${esc(app.appId)}/runtime/heartbeat</code> likha hai (package: ${esc(r.hb.packageName || '—')}, version: ${esc(r.hb.appVersion || '—')}, last seen: ${esc(fmtAgo(r.hb.lastSeen))}).</p>
       <p class="muted">${saved ? 'Ye evidence is panel mein save ho gaya, connection status update ho gaya.' : 'Central Firestore mode mein status tab badalta hai jab app heartbeat central database mein likhe.'}</p>`;
   } else if (r.state === 'reachable') {
-    body = `<p><strong>Firebase project reachable hai</strong>, lekin <code>apps/${esc(app.appId)}/runtime/heartbeat</code> abhi nahi bana hai.</p>
+    body = `<p><strong>Firebase project reachable hai</strong>, lekin <code>${COL.apps}/${esc(app.appId)}/runtime/heartbeat</code> abhi nahi bana hai.</p>
       <p class="muted">Isliye "Android App Connected" verified nahi dikhaya gaya. Android app mein integration snippet (View App ke neeche) lagane par ye ban jayega.</p>`;
   } else if (r.state === 'denied') {
     body = `<p><strong>Project reachable hai, par Firestore rules read block kar rahe hain</strong> (permission-denied).</p>
