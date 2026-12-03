@@ -1070,6 +1070,603 @@ function showLogin(msg) {
     console.error(e);
   }
 })();
+async function createStore() {
+  if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
+    await loadFirebase();
+    return new FirestoreStore(FIREBASE_CONFIG);
+  }
+  return new LocalStore();
+}
+
+// ---- Read-only probe: app ke APNE Firebase project se SIRF padhta hai (kuch likhta nahi) ----
+function probeCols(app) {
+  let c = null; try { c = localStorage.getItem('mds-probe-' + app.appId); } catch {}
+  const list = c !== null && c !== undefined ? c.split(',') : (REMOTE_PROBES[app.appId] || []);
+  return list.map((x) => x.trim()).filter((x) => /^[A-Za-z0-9_]{1,40}$/.test(x)).slice(0, 8);
+}
+const tsOf = (v) => {
+  if (v && typeof v.toMillis === 'function') return v.toMillis();
+  if (typeof v === 'number') return v > 1e11 ? v : v * 1000;
+  if (typeof v === 'string') { const t = Date.parse(v); return isNaN(t) ? null : t; }
+  return null;
+};
+const withTimeout = (p, ms = 15000) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('Timeout (15s) — project/Firestore tak pahunch nahi paya.'), { code: 'timeout' })), ms))]);
+
+async function probeDb(app, db, cols, central) {
+  const out = { reachable: false, readable: false, hb: null, content: {} };
+  let ok = 0, denied = 0, lastErr = null;
+  for (const p of [['app_heartbeat', app.appId], [COL.apps, app.appId, 'runtime', 'heartbeat']]) {
+    try {
+      const s = await withTimeout(getDoc(doc(db, ...p))); ok++;
+      if (s.exists() && !out.hb) { const d = s.data(); out.hb = { packageName: d.packageName || '', appVersion: d.appVersion || '', lastSeen: msOf(d.lastSeen), lastSyncAt: msOf(d.lastSyncAt), path: p.join('/') }; }
+    } catch (e) { if (e.code === 'permission-denied') denied++; else lastErr = e; }
+  }
+  for (const col of cols) {
+    try {
+      const q = await withTimeout(getDocs(query(collection(db, col), limit(200)))); ok++;
+      let docs = q.docs.map((d) => d.data());
+      if (central) docs = docs.filter((d) => (d.appId || 'mewat_connect') === app.appId); // purane panel ka rule: appId na ho to mewat_connect
+      const st = docs.flatMap((d) => ['updatedAt', 'createdAt', 'uploadedAt', 'timestamp', 'date'].map((k) => tsOf(d[k]))).filter(Boolean);
+      out.content[col] = { count: docs.length, capped: q.size >= 200, newest: st.length ? Math.max(...st) : null };
+    } catch (e) { out.content[col] = { error: e.code || 'error' }; if (e.code === 'permission-denied') denied++; else lastErr = lastErr || e; }
+  }
+  out.reachable = ok > 0 || denied > 0; // permission-denied bhi server ka jawab hai
+  out.readable = ok > 0;
+  if (!out.reachable) out.error = lastErr;
+  return out;
+}
+// Realtime Database (REST, sirf read): app_heartbeat/{appId} aur collection ke keys.
+async function probeRtdb(cfg, app, cols) {
+  const base = String(cfg.databaseURL || '').replace(/\/$/, '');
+  if (!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(base)) return null;
+  const get = async (path) => {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 10000);
+    try { const r = await fetch(`${base}/${path}`, { signal: c.signal }); return { status: r.status, json: r.ok ? await r.json() : null }; }
+    catch { return { status: 0, json: null }; } finally { clearTimeout(t); }
+  };
+  const out = { reachable: false, readable: false, hb: null, content: {} };
+  const h = await get(`app_heartbeat/${encodeURIComponent(app.appId)}.json`);
+  if (h.status === 200) { out.reachable = out.readable = true; if (h.json) out.hb = { packageName: h.json.packageName || '', appVersion: h.json.appVersion || '', lastSeen: tsOf(h.json.lastSeen), lastSyncAt: tsOf(h.json.lastSyncAt), path: 'rtdb:app_heartbeat/' + app.appId }; }
+  else if (h.status === 401 || h.status === 403) out.reachable = true;
+  for (const col of cols) {
+    const r = await get(`${encodeURIComponent(col)}.json?shallow=true`);
+    if (r.status === 200) { out.reachable = out.readable = true; out.content['rtdb:' + col] = { count: r.json ? Object.keys(r.json).length : 0, capped: false, newest: null }; }
+    else if (r.status === 401 || r.status === 403) { out.reachable = true; out.content['rtdb:' + col] = { error: 'permission-denied' }; }
+  }
+  return out.reachable ? out : null;
+}
+async function checkFirebase(app) {
+  const cfg = app.webConfig ? JSON.parse(app.webConfig) : {};
+  const projectId = cfg.projectId || app.firebaseRef || '';
+  const central = !!FIREBASE_CONFIG && projectId === FIREBASE_CONFIG.projectId;
+  const cols = probeCols(app);
+  await loadFirebase();
+  try {
+    let db, fa = null;
+    if (central && store.db) db = store.db;
+    else {
+      const name = 'chk_' + app.appId;
+      try { fa = getApp(name); } catch { fa = initializeApp(cfg, name); }
+      db = getFirestore(fa);
+    }
+    let r = await probeDb(app, db, cols, central), anon = false;
+    if (!central && fa && r.reachable && !r.readable) {
+      try { await signInAnonymously(getAuth(fa)); r = await probeDb(app, db, cols, central); anon = true; } catch { /* Anonymous auth band ho sakta hai */ }
+    }
+    const rt = !central && cfg.databaseURL ? await probeRtdb(cfg, app, cols) : null;
+    if (rt) { r.rtdb = true; r.reachable = r.reachable || rt.reachable; r.readable = r.readable || rt.readable; r.hb = r.hb || rt.hb; Object.assign(r.content, rt.content); }
+    if (!r.reachable) return { state: 'error', code: r.error?.code || '', message: r.error?.message || 'Project tak pahunch nahi paya.', projectId, cols };
+    return { state: r.hb ? 'heartbeat' : r.readable ? 'reachable' : 'denied', hb: r.hb, reachable: true, readable: r.readable, content: r.content, projectId, cols, anon, rtdb: !!r.rtdb };
+  } catch (e) {
+    return { state: 'error', code: e.code || '', message: e.message, projectId, cols };
+  }
+}
+
+// ======================= UI =======================
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => (/^(https?:\/\/|data:image\/)/i.test(u || '') ? u : '');
+const fmtDate = (t) => (t ? new Date(t).toLocaleString() : '—');
+const catLabel = (id) => (CATEGORIES.find((c) => c.id === id) || {}).label || id;
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40);
+const view = $('#view');
+let store, admin, apps = [];
+
+function toast(msg, bad) {
+  const t = document.createElement('div');
+  t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg;
+  $('#toasts').append(t); setTimeout(() => t.remove(), bad ? 7000 : 3500);
+}
+function dialog(html) {
+  const d = $('#dlg');
+  d.innerHTML = html + '<div class="row" style="margin-top:14px;justify-content:flex-end"><button data-act="close-dlg">Close</button></div>';
+  d.showModal();
+}
+const avatar = (a) => {
+  const u = safeUrl(a.logoUrl || a.iconUrl);
+  if (u) return `<img class="avatar" src="${esc(u)}" alt="" loading="lazy">`;
+  const bg = HEX_RE.test(a.primaryColor || '') ? a.primaryColor : '#0f766e';
+  return `<div class="avatar" style="background:${bg}">${esc((a.name || '?')[0].toUpperCase())}</div>`;
+};
+const pill = (state, text) => `<span class="pill ${esc(state)}">${esc(text || state)}</span>`;
+const chips = (a, max = 6) => {
+  const m = enabledModules(a);
+  if (!m.length) return '<span class="chip none">No modules enabled</span>';
+  return m.slice(0, max).map((x) => `<span class="chip">${esc(x.label.replace(/ Management$/, ''))}</span>`).join('') + (m.length > max ? `<span class="chip none">+${m.length - max}</span>` : '');
+};
+const crumbs = (...parts) => `<div class="crumbs muted">${parts.join(' › ')}</div>`;
+const notAllowed = (what) => `<div class="empty">Your role (${esc(admin.role)}) cannot ${esc(what)}.</div>`;
+const missingSeeds = () => SEED_APPS.filter((s) => !apps.some((a) => a.appId === s.appId));
+
+function renderNav() {
+  const n = (id) => apps.filter((a) => isEligible(a, id)).length;
+  const items = [['#/apps', 'Applications', apps.length], ['#/promotion', 'App Promotion', n('promotion')], ['#/affiliates', 'Affiliate Marketing', n('affiliate')],
+    ['#/analytics', 'Analytics', n('analytics')], ['#/notifications', 'Notifications', n('notifications')]];
+  if (can(admin, 'manageAdmins')) items.push(['#/audit', 'Audit log', '']);
+  const cur = location.hash || '#/apps';
+  $('#nav').innerHTML = items.map(([h, l, c]) => `<a href="${h}" class="${cur.startsWith(h) || (h === '#/apps' && cur === '#/') ? 'on' : ''}"><span>${l}</span><span class="count">${c}</span></a>`).join('');
+}
+function renderWho() {
+  let html = `<div><strong>${esc(admin.email || 'admin')}</strong><br><small>Role: ${esc(admin.role)}</small></div>`;
+  if (store.mode === 'demo') {
+    html += `<select id="demoRole" aria-label="Demo role"><option value="superadmin">Demo role: Super admin</option><option value="appAdmin">App admin (all apps)</option>
+      <option value="appAdminOne">App admin (first app only)</option><option value="editor">Editor</option><option value="viewer">Viewer</option></select>
+      <button data-act="reset-demo" style="margin-top:8px;width:100%">Reset demo data</button>`;
+  } else html += '<button data-act="signout" style="margin-top:8px;width:100%">Sign out</button>';
+  $('#who').innerHTML = html;
+  if (store.mode === 'demo') {
+    const sel = $('#demoRole');
+    sel.value = admin._demoKey || 'superadmin';
+    sel.onchange = () => {
+      const k = sel.value, first = apps[0]?.appId, scope = k === 'appAdminOne' ? [first || 'none'] : ['*'];
+      admin = { uid: 'demo-' + k, email: 'demo@local', role: k === 'appAdminOne' ? 'appAdmin' : k, apps: scope, active: true, _demoKey: k };
+      store.setDemoAdmin(admin); route();
+    };
+  }
+}
+
+async function route() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  const [a, b, c, d] = parts;
+  view.innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    apps = await store.listApps();
+    renderNav(); renderWho();
+    $('#banner').innerHTML = store.mode === 'demo'
+      ? '<div class="demo"><strong>Demo mode</strong> — data sirf is browser mein save hota hai. Registry Firebase mein rakhne ke liye file ke upar <code>FIREBASE_CONFIG</code> bharein.</div>' : '';
+    if (!a || (a === 'apps' && !b)) return dashboard();
+    if (a === 'apps' && b === 'new') return can(admin, 'createApp') ? appForm(null) : (view.innerHTML = notAllowed('register applications'));
+    if (a === 'apps') {
+      const app = apps.find((x) => x.appId === b);
+      if (!app) { view.innerHTML = '<div class="empty">Application not found, or you do not have access.</div>'; return; }
+      if (!c) return appView(app);
+      if (c === 'edit') return can(admin, 'manageApp', b) ? appForm(app) : (view.innerHTML = notAllowed('edit this app'));
+      if (c === 'modules') return moduleConfig(app);
+      if (c === 'content') return d ? moduleScreen(app, d) : contentHub(app);
+    }
+    if (a === 'promotion') return promotionManager();
+    if (a === 'affiliates') return affiliateManager();
+    if (a === 'analytics') return analyticsDashboard();
+    if (a === 'notifications') return notificationsHub();
+    if (a === 'audit') return auditView();
+    view.innerHTML = '<div class="empty">Page not found.</div>';
+  } catch (e) {
+    console.error(e);
+    view.innerHTML = `<div class="panel"><h2>Something went wrong</h2><p class="err">${esc(e.message)}</p></div>`;
+  }
+}
+
+function dashboard() {
+  const cats = [...new Set(apps.map((a) => a.category))];
+  const miss = can(admin, 'createApp') ? missingSeeds() : [];
+  view.innerHTML = `
+    <div class="head"><div><h1>Applications</h1><small class="muted">${apps.length} registered · no fixed limit</small></div>
+      <div class="row">${can(admin, 'createApp') ? '<a class="btn primary big" href="#/apps/new">+ ADD NEW APPLICATION</a>' : ''}</div></div>
+    ${miss.length ? `<div class="panel"><strong>${miss.length} maujooda app${miss.length > 1 ? 's' : ''} abhi register nahi hue:</strong> ${miss.map((m) => esc(m.name)).join(', ')}.
+      <div class="row" style="margin-top:10px"><button class="primary" data-act="seed">Register existing apps</button></div>
+      <p class="muted" style="margin:8px 0 0">Sirf registry mein entry banti hai; unke Firebase ka koi data nahi badalta. Jo details nahi di gayi (jaise package name) khaali rahengi.</p></div>` : ''}
+    <div class="row" style="margin-bottom:16px">
+      <input class="search" id="q" type="search" placeholder="Search name, package, appId…" aria-label="Search apps">
+      <select id="fc" style="width:auto"><option value="">All categories</option>${cats.map((c) => `<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join('')}</select>
+      <select id="fs" style="width:auto"><option value="">All statuses</option>${STATUSES.map((s) => `<option>${s}</option>`).join('')}</select>
+      ${can(admin, 'createApp') ? '<label class="btn">Import apps (JSON)<input id="imp" type="file" accept=".json,application/json" hidden></label>' : ''}
+    </div><div id="list" class="grid"></div>`;
+  const draw = () => {
+    const q = $('#q').value.trim().toLowerCase(), fc = $('#fc').value, fs = $('#fs').value;
+    const list = apps.filter((a) => (!q || [a.name, a.appId, a.packageName, a.description].some((x) => String(x || '').toLowerCase().includes(q))) && (!fc || a.category === fc) && (!fs || a.status === fs));
+    $('#list').innerHTML = list.length ? list.map(appCard).join('')
+      : `<div class="empty" style="grid-column:1/-1">${apps.length ? 'No applications match your filters.' : 'No applications registered yet. Click “+ ADD NEW APPLICATION”, or “Register existing apps”.'}</div>`;
+  };
+  view.oninput = view.onchange = (e) => { if (['q', 'fc', 'fs'].includes(e.target.id)) draw(); };
+  draw();
+  const imp = $('#imp');
+  if (imp) imp.onchange = async () => {
+    try {
+      const list = JSON.parse(await imp.files[0].text());
+      const res = await store.importApps(Array.isArray(list) ? list : list.apps);
+      dialog(`<h3>Import finished</h3><p>${res.created.length} registered.</p>${res.failed.length ? `<p class="err">${res.failed.length} skipped (nothing was overwritten):</p><ul>${res.failed.map((f) => `<li><code>${esc(f.appId)}</code>: ${esc(f.error)}</li>`).join('')}</ul>` : ''}`);
+      route();
+    } catch (e) { toast('Import failed: ' + e.message, true); }
+  };
+}
+
+function appCard(a) {
+  const id = encodeURIComponent(a.appId), on = (m) => a.modules && a.modules[m];
+  const hasContent = enabledModules(a).some((m) => m.kind === 'collection' || m.kind === 'config');
+  const link = (href, label, ok, why) => ok ? `<a class="btn" href="${href}">${label}</a>` : `<span class="btn dis" title="${esc(why)}">${label}</span>`;
+  const canManage = can(admin, 'manageApp', a.appId);
+  return `<article class="card ${a.status === 'disabled' ? 'off' : ''}">
+    <div class="card-top">${avatar(a)}<div style="min-width:0"><h3>${esc(a.name)}</h3><div class="row">${pill(a.status)}<span class="muted" style="font-size:12px">${esc(catLabel(a.category))}</span></div></div></div>
+    <dl class="meta">
+      <dt>Package</dt><dd class="mono">${a.packageName ? esc(a.packageName) : '<span class="muted">Not set — Edit App</span>'}</dd>
+      <dt>appId</dt><dd class="mono">${esc(a.appId)}</dd>
+      <dt>Modules</dt><dd><div class="chips">${chips(a)}</div></dd>
+      <dt>Last update</dt><dd>${a.lastContentUpdate ? esc(fmtDate(a.lastContentUpdate)) + ' <small class="muted">(' + fmtAgo(a.lastContentUpdate) + ')</small>' : 'No content yet'}</dd>
+      <dt>Play Store</dt><dd>${safeUrl(a.playStoreUrl) ? `<a href="${esc(a.playStoreUrl)}" target="_blank" rel="noopener noreferrer">Open listing</a>` : '<span class="muted">Not set</span>'}</dd>
+    </dl>
+    <div class="actions">
+      <a class="btn primary" href="#/apps/${id}">View App</a>
+      ${canManage ? `<a class="btn" href="#/apps/${id}/edit">Edit App</a><a class="btn" href="#/apps/${id}/modules">Configure Modules</a>` : ''}
+      ${link(`#/apps/${id}/content`, 'Manage Content', hasContent, 'Enable a content module first')}
+      ${link('#/promotion', 'Manage Promotions', on('promotion'), 'Enable the App Promotion module first')}
+      ${link('#/affiliates', 'Manage Affiliates', on('affiliate'), 'Enable the Affiliate Marketing module first')}
+      ${link('#/analytics', 'View Analytics', on('analytics'), 'Enable the Analytics module first')}
+      ${canManage ? `<button data-act="toggle-status" data-id="${esc(a.appId)}" class="${a.status === 'disabled' ? '' : 'danger'}">${a.status === 'disabled' ? 'Enable App' : 'Disable App'}</button>` : ''}
+    </div></article>`;
+}
+
+function appForm(app) {
+  const editing = !!app;
+  const v = app || { status: 'draft', category: 'android', theme: 'system', primaryColor: '#0f766e', secondaryColor: '#f59e0b', features: [] };
+  let webText = '';
+  try { webText = v.webConfig ? JSON.stringify(JSON.parse(v.webConfig), null, 2) : ''; } catch { webText = ''; }
+  const f = (name, label, val, o = {}) => `<label class="f ${o.full ? 'full' : ''}">${label}
+    <input name="${name}" type="${o.type || 'text'}" value="${esc(val)}" ${o.ro ? 'readonly' : ''} ${o.ph ? `placeholder="${esc(o.ph)}"` : ''} autocomplete="off">
+    ${o.hint ? `<span class="hint">${o.hint}</span>` : ''}<span class="err" data-err="${name}"></span></label>`;
+  const img = (kind, label) => `<label class="f">${label}
+    <div class="imgprev">${safeUrl(v[kind + 'Url']) ? `<img src="${esc(v[kind + 'Url'])}" alt="">` : ''}<input type="file" name="${kind}File" accept="image/*"></div>
+    <input name="${kind}Url" type="url" value="${esc(v[kind + 'Url'] || '')}" placeholder="…or paste an image URL">
+    <span class="hint">Max 2 MB.</span><span class="err" data-err="${kind}Url"></span></label>`;
+  view.innerHTML = `
+    ${crumbs('<a href="#/apps">Applications</a>', editing ? esc(app.name) : 'New')}
+    <div class="head"><h1>${editing ? 'Edit application' : 'Register new application'}</h1></div>
+    <form id="appform" class="panel form" novalidate>
+      ${f('name', 'Application Name', v.name, { ph: 'e.g. Mewat Connect' })}
+      ${f('appId', 'Application ID (unique appId)', v.appId, { ro: editing, ph: 'mewat_connect', hint: editing ? 'Cannot be changed after registration.' : 'Lowercase letters, digits, - and _. Permanent.' })}
+      ${f('packageName', 'Android Package Name', v.packageName, { ph: 'com.mewat.connect', hint: 'Pata na ho to khaali chhod sakte hain; baad mein zaroor bharein. Badalne par Play Store verification reset hota hai.' })}
+      <label class="f">Application Category<select name="category">${CATEGORIES.map((c) => `<option value="${c.id}" ${c.id === v.category ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}</select><span class="err" data-err="category"></span></label>
+      <label class="f full">Application Description<textarea name="description">${esc(v.description || '')}</textarea></label>
+      ${img('logo', 'Application Logo')}${img('banner', 'Application Banner')}${img('icon', 'Application Icon')}
+      ${f('playStoreUrl', 'Google Play Store URL', v.playStoreUrl, { type: 'url', full: true, ph: 'https://play.google.com/store/apps/details?id=com.mewat.connect' })}
+      ${f('firebaseRef', 'Firebase Project Configuration Reference', v.firebaseRef, { full: true, ph: 'Project ID or label, e.g. mewat-prod', hint: 'Reference only. Never paste service-account JSON or Admin SDK credentials.' })}
+      <label class="f full">Firebase Web Config (optional, public)
+        <textarea class="mono" name="webConfig" placeholder="const firebaseConfig = { apiKey: &quot;...&quot;, projectId: &quot;...&quot;, ... };">${esc(webText)}</textarea>
+        <span class="hint">Firebase console → Project settings → Your apps → Web ke config ko paste karein. Isse "Check Firebase project" button kaam karta hai. Admin SDK / service-account key kabhi nahi.</span>
+        <span class="err" data-err="webConfig"></span></label>
+      <label class="f">Application Theme<select name="theme">${['system', 'light', 'dark', 'custom'].map((t) => `<option ${t === v.theme ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label class="f">Application Status<select name="status">${STATUSES.map((s) => `<option ${s === v.status ? 'selected' : ''}>${s}</option>`).join('')}</select><span class="err" data-err="status"></span></label>
+      ${f('primaryColor', 'Primary Colour', v.primaryColor, { type: 'color' })}
+      ${f('secondaryColor', 'Secondary Colour', v.secondaryColor, { type: 'color' })}
+      ${f('features', 'Enabled Features', (v.features || []).join(', '), { ph: 'offline mode, dark mode, push notifications', hint: 'Comma-separated tags the app reads from its config.', full: true })}
+      ${f('appVersion', 'App Version', v.appVersion, { ph: '1.0.0' })}
+      <label class="f full">Developer Notes (admin only)<textarea name="developerNotes">${esc(v.developerNotes || '')}</textarea></label>
+      <div class="full row"><button class="primary big" type="submit">${editing ? 'Save changes' : 'Register application'}</button><a class="btn" href="#/apps">Cancel</a></div>
+    </form>`;
+  const form = $('#appform');
+  if (!editing) {
+    let touched = false;
+    form.elements.appId.addEventListener('input', () => { touched = true; });
+    form.elements.name.addEventListener('input', () => { if (!touched) form.elements.appId.value = slug(form.elements.name.value); });
+  }
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const input = {};
+    for (const [k, val] of new FormData(form).entries()) if (typeof val === 'string') input[k] = val.trim();
+    if (editing) input.appId = app.appId;
+    const errs = validateApp(input, apps, { editingId: editing ? app.appId : null });
+    for (const k of ASSET_KINDS) if (input[k + 'Url'] && !safeUrl(input[k + 'Url'])) errs[k + 'Url'] = 'Must be an http(s) image URL.';
+    form.querySelectorAll('[data-err]').forEach((el) => { el.textContent = errs[el.dataset.err] || ''; });
+    form.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
+    Object.keys(errs).forEach((k) => form.elements[k] && form.elements[k].classList.add('invalid'));
+    if (Object.keys(errs).length) { toast('Please fix the highlighted fields.', true); form.querySelector('.invalid')?.focus(); return; }
+    const btn = form.querySelector('[type=submit]'); btn.disabled = true;
+    try {
+      for (const k of ASSET_KINDS) {
+        const file = form.elements[k + 'File'].files[0];
+        if (file) input[k + 'Url'] = await store.uploadAsset(input.appId, k, file);
+      }
+      if (editing) { await store.updateApp(app.appId, input); toast('Application updated.'); location.hash = `#/apps/${encodeURIComponent(app.appId)}`; }
+      else { await store.createApp(input); toast('Application registered. Now choose its modules.'); location.hash = `#/apps/${encodeURIComponent(input.appId)}/modules`; }
+    } catch (e) {
+      if (e.validation) Object.entries(e.validation).forEach(([k, m]) => { const el = form.querySelector(`[data-err="${k}"]`); if (el) el.textContent = m; });
+      toast(e.message, true); btn.disabled = false;
+    }
+  });
+}
+async function appView(app) {
+  const hb = await store.getHeartbeat(app.appId);
+  const conn = deriveConnection(app, hb), info = integrationInfo(app), proj = webProjectId(app) || app.firebaseRef || '';
+  const id = encodeURIComponent(app.appId), manage = can(admin, 'manageApp', app.appId);
+  view.innerHTML = `
+    ${crumbs('<a href="#/apps">Applications</a>', esc(app.name))}
+    <div class="head"><div class="card-top">${avatar(app)}<div><h1>${esc(app.name)}</h1><div class="row">${pill(app.status)}<span class="muted">${esc(catLabel(app.category))}</span></div></div></div>
+      <div class="row">${manage ? `<a class="btn" href="#/apps/${id}/edit">Edit</a><a class="btn" href="#/apps/${id}/modules">Configure Modules</a>` : ''}<a class="btn" href="#/apps/${id}/content">Manage Content</a></div></div>
+    ${safeUrl(app.bannerUrl) ? `<img src="${esc(app.bannerUrl)}" alt="" style="width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-bottom:16px">` : ''}
+    <div class="panel"><h2>Connection status</h2>
+      <p class="muted" style="margin-top:-6px">Items are marked verified only when there is evidence (heartbeat from the app, or the setting is enabled here). Nothing is assumed.</p>
+      <ul class="conn">${conn.map((c) => `<li><strong>${esc(c.label)}</strong>${pill(c.state, c.state === 'verified' ? 'Verified' : c.state === 'unverified' ? 'Not verified' : c.state === 'warn' ? 'Check' : 'Off')}<span class="muted">${esc(c.detail)}</span></li>`).join('')}</ul>
+      <div class="row" style="margin-top:12px">
+        ${canProbe(app) ? `<button data-act="check-fb" data-id="${esc(app.appId)}">Check Firebase project (${esc(proj)})</button>` : '<button disabled title="Edit App mein Firebase Web Config bharein">Check Firebase project (Web config nahi hai)</button>'}
+        ${manage ? (app.playStoreVerified ? `<button data-act="play-off" data-id="${esc(app.appId)}">Remove Play Store attestation</button>`
+          : `<button data-act="play-on" data-id="${esc(app.appId)}" ${safeUrl(app.playStoreUrl) ? '' : 'disabled title="Add the Play Store URL first"'}>I checked the live listing — mark as published</button>`) : ''}
+        ${safeUrl(app.playStoreUrl) ? `<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(app.playStoreUrl)}">Open Play Store listing</a>` : ''}
+        ${store.mode === 'demo' && manage ? `<button data-act="demo-hb" data-id="${esc(app.appId)}">Simulate Android heartbeat (demo only)</button>` : ''}
+      </div></div>
+    <div class="panel"><h2>Telegram channel</h2>
+      <p class="muted" style="margin-top:-6px">Bot token is panel me kabhi nahi hota — woh Cloudflare Worker ke secret me rehta hai. Neeche ke buttons Worker se baat karte hain.</p>
+      <div class="row"><button data-act="tg-check" data-id="${esc(app.appId)}" ${TELEGRAM_WORKER_URL ? '' : 'disabled title="TELEGRAM_WORKER_URL set nahi hai"'}>Check Telegram connection</button>
+        <button data-act="tg-test" data-id="${esc(app.appId)}" ${TELEGRAM_WORKER_URL ? '' : 'disabled title="TELEGRAM_WORKER_URL set nahi hai"'}>Send test message</button></div>
+      ${TELEGRAM_WORKER_URL ? '' : '<p class="muted">Setup: telegram-worker.js deploy karke URL <code>TELEGRAM_WORKER_URL</code> me daalein (SETUP.md dekhein).</p>'}</div>
+    <div class="panel"><h2>Details</h2><dl class="meta">
+      <dt>appId</dt><dd class="mono">${esc(app.appId)}</dd><dt>Package</dt><dd class="mono">${app.packageName ? esc(app.packageName) : '<span class="muted">Not set</span>'}</dd>
+      <dt>Version</dt><dd>${esc(app.appVersion || '—')}</dd><dt>Theme</dt><dd>${esc(app.theme)} <span style="color:${HEX_RE.test(app.primaryColor) ? app.primaryColor : 'inherit'}">■</span> <span style="color:${HEX_RE.test(app.secondaryColor) ? app.secondaryColor : 'inherit'}">■</span></dd>
+      <dt>Firebase ref</dt><dd>${esc(app.firebaseRef || '—')}</dd><dt>Web config</dt><dd>${proj ? 'Saved (project: ' + esc(proj) + ')' : '<span class="muted">Not added</span>'}</dd>
+      <dt>Features</dt><dd>${(app.features || []).map((x) => `<span class="chip">${esc(x)}</span>`).join(' ') || '—'}</dd>
+      <dt>Modules</dt><dd><div class="chips">${chips(app, 30)}</div></dd><dt>Description</dt><dd>${esc(app.description || '—')}</dd>
+      <dt>Developer notes</dt><dd>${esc(app.developerNotes || '—')}</dd><dt>Created</dt><dd>${esc(fmtDate(app.createdAt))}</dd></dl></div>
+    <div class="panel"><h2>Integration instructions</h2>
+      <table><tbody>${Object.entries(info.values).map(([k, val]) => `<tr><th style="width:170px">${esc(k)}</th><td class="mono">${esc(Array.isArray(val) ? val.join(', ') || '—' : val)}</td></tr>`).join('')}</tbody></table>
+      <ol>${info.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      <pre id="kt">${esc(info.kotlin)}</pre><button data-act="copy" data-target="kt">Copy snippet</button>
+      <p class="muted">Registering an app here does not create its APK. The Android app must integrate Firebase and use this appId.</p></div>`;
+}
+
+function moduleConfig(app) {
+  const rel = new Set(relevantModules(app.category).map((m) => m.id));
+  const row = (m) => {
+    const hidden = !rel.has(m.id) && !(app.modules && app.modules[m.id]);
+    return `<div class="mod" data-rel="${hidden ? 0 : 1}" ${hidden ? 'hidden' : ''}><label><input type="checkbox" name="${m.id}" ${app.modules && app.modules[m.id] ? 'checked' : ''}>
+      <span><strong>${esc(m.label)}</strong><br><small class="muted">${m.collection ? 'Firestore: ' + COL.apps + '/' + esc(app.appId) + '/' + m.collection : m.kind === 'config' ? 'Settings form' : 'Computed dashboard'}</small></span></label></div>`;
+  };
+  view.innerHTML = `
+    ${crumbs('<a href="#/apps">Applications</a>', `<a href="#/apps/${encodeURIComponent(app.appId)}">${esc(app.name)}</a>`, 'Modules')}
+    <div class="head"><h1>Configure modules</h1></div>
+    <form id="modform" class="panel">
+      <p class="muted">Showing modules relevant to a <strong>${esc(catLabel(app.category))}</strong> app. Only enabled modules get a Firestore collection and appear in the dashboard. Disabling a module hides it but <strong>never deletes its data</strong>.</p>
+      <label class="row" style="margin-bottom:8px"><input type="checkbox" id="showall"> Show all modules</label>
+      ${MODULES.map(row).join('')}
+      <div class="row" style="margin-top:14px"><button class="primary" type="submit">Save modules</button><a class="btn" href="#/apps">Back</a></div>
+    </form>`;
+  $('#showall').onchange = (e) => view.querySelectorAll('.mod').forEach((r) => { r.hidden = !e.target.checked && r.dataset.rel === '0'; });
+  $('#modform').onsubmit = async (e) => {
+    e.preventDefault();
+    const modules = {};
+    for (const m of MODULES) modules[m.id] = !!$('#modform').elements[m.id].checked;
+    try { await store.setModules(app.appId, modules); toast('Modules saved.'); location.hash = `#/apps/${encodeURIComponent(app.appId)}`; }
+    catch (err) { toast(err.message, true); }
+  };
+}
+
+async function contentHub(app) {
+  const counts = await store.countContent(app.appId), mods = enabledModules(app);
+  view.innerHTML = `${crumbs('<a href="#/apps">Applications</a>', `<a href="#/apps/${encodeURIComponent(app.appId)}">${esc(app.name)}</a>`, 'Content')}
+    <div class="head"><h1>Manage content</h1></div>
+    ${mods.length ? `<div class="grid">${mods.map((m) => `<a class="card" style="text-decoration:none;color:inherit" href="${m.id === 'analytics' ? '#/analytics' : `#/apps/${encodeURIComponent(app.appId)}/content/${m.id}`}">
+      <h3>${esc(m.label)}</h3><small class="muted">${m.collection ? (counts[m.collection] ?? '?') + ' items' : m.kind === 'config' ? 'Settings' : 'Dashboard'}</small></a>`).join('')}</div>`
+      : `<div class="empty">No modules enabled yet. <a href="#/apps/${encodeURIComponent(app.appId)}/modules">Configure modules</a>.</div>`}`;
+}
+
+async function moduleScreen(app, moduleId) {
+  const m = moduleById(moduleId);
+  if (!m || !(app.modules && app.modules[m.id])) { view.innerHTML = '<div class="empty">That module is not enabled for this app.</div>'; return; }
+  const head = `${crumbs('<a href="#/apps">Applications</a>', `<a href="#/apps/${encodeURIComponent(app.appId)}">${esc(app.name)}</a>`, `<a href="#/apps/${encodeURIComponent(app.appId)}/content">Content</a>`, esc(m.label))}<div class="head"><h1>${esc(m.label)}</h1></div>`;
+  if (m.kind === 'view') { location.hash = '#/analytics'; return; }
+  const editable = can(admin, m.kind === 'config' ? 'manageApp' : 'editContent', app.appId);
+  if (m.kind === 'config') {
+    const v = await store.getAdmob(app.appId);
+    view.innerHTML = head + `<form id="cfg" class="panel form">${[['appId', 'AdMob App ID', 'ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY'], ['banner', 'Banner ad unit ID', ''], ['interstitial', 'Interstitial ad unit ID', ''], ['rewarded', 'Rewarded ad unit ID', '']]
+      .map(([k, l, ph]) => `<label class="f ${k === 'appId' ? 'full' : ''}">${l}<input name="${k}" value="${esc(v[k])}" placeholder="${esc(ph)}" ${editable ? '' : 'disabled'}></label>`).join('')}
+      ${editable ? '<div class="full"><button class="primary">Save</button></div>' : ''}</form>`;
+    const cfg = $('#cfg');
+    if (cfg) cfg.onsubmit = async (e) => { e.preventDefault(); try { await store.setAdmob(app.appId, Object.fromEntries(new FormData(cfg))); toast('Saved.'); } catch (err) { toast(err.message, true); } };
+    return;
+  }
+  const items = await store.listContent(app.appId, m.collection);
+  view.innerHTML = head + `
+    ${editable ? `<form id="newitem" class="panel form"><h2 class="full">Add item</h2>
+      <label class="f">Title<input name="title" required></label>
+      <label class="f">Status<select name="status"><option>draft</option><option>published</option></select></label>
+      <label class="f full">Body<textarea name="body"></textarea></label>
+      <label class="f full">Media URL<input name="mediaUrl" type="url" placeholder="https://…"></label>
+      <div class="full"><button class="primary">Save item</button></div></form>` : ''}
+    <div class="panel"><h2>${items.length} item${items.length === 1 ? '' : 's'}</h2>
+      ${items.length ? `<table><thead><tr><th>Title</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>${items.map((i) => `<tr><td>${esc(i.title)}</td><td>${pill(i.status === 'published' ? 'active' : 'draft', i.status)}</td><td>${esc(fmtDate(i.updatedAt))}</td>
+        <td>${editable ? `<button data-act="toggle-pub" data-id="${esc(app.appId)}" data-col="${m.collection}" data-doc="${esc(i.id)}" data-status="${esc(i.status)}">${i.status === 'published' ? 'Unpublish' : 'Publish'}</button>
+        <button class="danger" data-act="del-item" data-id="${esc(app.appId)}" data-col="${m.collection}" data-doc="${esc(i.id)}">Delete</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nothing here yet.</div>'}</div>`;
+  const nf = $('#newitem');
+  if (nf) nf.onsubmit = async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(nf));
+    if (d.mediaUrl && !safeUrl(d.mediaUrl)) return toast('Media URL must be http(s).', true);
+    try { await store.saveContent(app.appId, m.collection, d); toast('Saved.'); route(); } catch (err) { toast(err.message, true); }
+  };
+}
+
+function promotionManager() {
+  const elig = apps.filter((a) => isEligible(a, 'promotion')), others = apps.filter((a) => !isEligible(a, 'promotion'));
+  view.innerHTML = `<div class="head"><div><h1>App Promotion Manager</h1><small class="muted">Every app with the App Promotion module appears here automatically. Choose which apps may promote which.</small></div></div>
+    ${elig.length ? elig.map((a) => {
+      const p = a.promotion || {}, manage = can(admin, 'manageApp', a.appId), targets = elig.filter((t) => t.appId !== a.appId);
+      return `<form class="panel promo" data-id="${esc(a.appId)}"><div class="card-top">${avatar(a)}<div><h3>${esc(a.name)}</h3><small class="muted mono">${esc(a.appId)}</small></div></div>
+        <div class="row" style="margin:12px 0">
+          <label class="row"><input type="checkbox" name="enabled" ${p.enabled ? 'checked' : ''} ${manage ? '' : 'disabled'}> Promotion enabled</label>
+          <label class="row"><input type="checkbox" name="canPromote" ${p.canPromote ? 'checked' : ''} ${manage ? '' : 'disabled'}> Can promote other apps</label>
+          <label class="row"><input type="checkbox" name="canBePromoted" ${p.canBePromoted ? 'checked' : ''} ${manage ? '' : 'disabled'}> Can be promoted</label></div>
+        <strong>Target applications</strong>
+        <div class="chips" style="margin:8px 0">${targets.length ? targets.map((t) => `<label class="chip"><input type="checkbox" name="t_${esc(t.appId)}" ${(p.targets || []).includes(t.appId) ? 'checked' : ''} ${manage ? '' : 'disabled'}> ${esc(t.name)}${(t.promotion || {}).canBePromoted ? '' : ' (not open to promotion)'}</label>`).join('') : '<span class="muted">No other eligible apps yet.</span>'}</div>
+        <div class="row">${manage ? '<button class="primary" type="submit">Save</button>' : ''}<a class="btn" href="#/apps/${encodeURIComponent(a.appId)}/content/promotion">Manage promotions content</a></div></form>`;
+    }).join('') : '<div class="empty">No app has the App Promotion module enabled yet.</div>'}
+    ${others.length ? `<p class="muted">Not eligible (module off or app disabled): ${others.map((a) => esc(a.name)).join(', ')}</p>` : ''}`;
+  view.querySelectorAll('form.promo').forEach((f) => f.onsubmit = async (e) => {
+    e.preventDefault();
+    const id = f.dataset.id, el = f.elements;
+    const targets = elig.filter((t) => t.appId !== id && el['t_' + t.appId] && el['t_' + t.appId].checked).map((t) => t.appId);
+    try { await store.setPromotion(id, { enabled: el.enabled.checked, canPromote: el.canPromote.checked, canBePromoted: el.canBePromoted.checked, targets }); toast('Saved.'); route(); }
+    catch (err) { toast(err.message, true); }
+  });
+}
+
+function affiliateManager() {
+  const elig = apps.filter((a) => isEligible(a, 'affiliate'));
+  view.innerHTML = `<div class="head"><div><h1>Affiliate Marketing Manager</h1><small class="muted">Apps with the Affiliate Marketing module appear here automatically.</small></div></div>
+    <div class="panel">${elig.length ? `<table><thead><tr><th>App</th><th>Status</th><th>Affiliate enabled</th><th></th></tr></thead><tbody>${elig.map((a) => `<tr><td>${esc(a.name)}</td><td>${pill(a.status)}</td>
+      <td><input type="checkbox" data-act="aff" data-id="${esc(a.appId)}" ${a.affiliateEnabled ? 'checked' : ''} ${can(admin, 'manageApp', a.appId) ? '' : 'disabled'}></td>
+      <td><a class="btn" href="#/apps/${encodeURIComponent(a.appId)}/content/affiliate">Manage links</a></td></tr>`).join('')}</tbody></table>` : '<div class="empty">No app has the Affiliate Marketing module enabled.</div>'}</div>`;
+}
+
+function notificationsHub() {
+  const elig = apps.filter((a) => isEligible(a, 'notifications'));
+  view.innerHTML = `<div class="head"><div><h1>Notification Manager</h1><small class="muted">Apps with the Notifications module appear here automatically.</small></div></div>
+    <div class="panel">${elig.length ? `<table><tbody>${elig.map((a) => `<tr><td>${esc(a.name)}</td><td>${pill(a.status)}</td><td><a class="btn" href="#/apps/${encodeURIComponent(a.appId)}/content/notifications">Open notifications</a></td></tr>`).join('')}</tbody></table>` : '<div class="empty">No app has the Notifications module enabled.</div>'}
+    <p class="muted">Ye panel notification records store karta hai. Push bhejne ke liye alag FCM sender (Cloud Function) chahiye.</p></div>`;
+}
+
+async function analyticsDashboard() {
+  const elig = apps.filter((a) => isEligible(a, 'analytics'));
+  const rows = await Promise.all(elig.map(async (a) => {
+    const [hb, counts] = await Promise.all([store.getHeartbeat(a.appId), store.countContent(a.appId)]);
+    return { a, hb, total: Object.values(counts).reduce((s, n) => s + (n || 0), 0), verified: deriveConnection(a, hb).filter((c) => c.state === 'verified').length };
+  }));
+  view.innerHTML = `<div class="head"><div><h1>Analytics</h1><small class="muted">Apps with the Analytics module appear automatically.</small></div></div>
+    <div class="panel">${rows.length ? `<table><thead><tr><th>App</th><th>Status</th><th>Content items</th><th>Last content update</th><th>App version</th><th>Last seen</th><th>Checks verified</th></tr></thead><tbody>${rows.map((r) => `<tr>
+      <td><a href="#/apps/${encodeURIComponent(r.a.appId)}">${esc(r.a.name)}</a></td><td>${pill(r.a.status)}</td><td>${r.total}</td><td>${esc(fmtAgo(r.a.lastContentUpdate))}</td>
+      <td>${esc(r.hb ? r.hb.appVersion || '—' : '—')}</td><td>${r.hb ? esc(fmtAgo(r.hb.lastSeen)) : '<span class="muted">never</span>'}</td><td>${r.verified} / 7</td></tr>`).join('')}</tbody></table>`
+      : '<div class="empty">No app has the Analytics module enabled.</div>'}
+    <p class="muted">Installs/sessions jaisi usage analytics Firebase Analytics / GA4 mein milti hai; yahan wahi dikhta hai jo registry khud verify kar sakti hai.</p></div>`;
+}
+
+async function auditView() {
+  if (!can(admin, 'manageAdmins')) { view.innerHTML = notAllowed('view the audit log'); return; }
+  const log = await store.auditLog();
+  view.innerHTML = `<div class="head"><h1>Audit log</h1></div><div class="panel">${log.length ? `<table><thead><tr><th>When</th><th>Admin</th><th>Action</th><th>App</th></tr></thead><tbody>${log.slice(0, 100).map((l) => `<tr><td>${esc(fmtDate(l.at))}</td><td>${esc(l.by)}</td><td>${esc(l.action)}</td><td class="mono">${esc(l.appId || '')}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">No entries yet.</div>'}</div>`;
+}
+
+async function seedExisting() {
+  const res = await store.importApps(missingSeeds());
+  dialog(`<h3>Register existing apps</h3><p>${res.created.length} app register hue${res.created.length ? ': ' + res.created.map(esc).join(', ') : ''}.</p>
+    ${res.failed.length ? `<p class="err">Skip hue (kuch overwrite nahi hua):</p><ul>${res.failed.map((f) => `<li><code>${esc(f.appId)}</code>: ${esc(f.error)}</li>`).join('')}</ul>` : ''}
+    <p class="muted">Ab har app mein <strong>Configure Modules</strong> se uske modules chunein, aur jahan "Package: Not set" hai wahan <strong>Edit App</strong> mein package name bharein.</p>`);
+  route();
+}
+
+async function runCheck(app) {
+  const r = await checkFirebase(app);
+  const rows = Object.entries(r.content || {}).map(([k, v]) => v.error ? `<li><code>${esc(k)}</code>: <span class="err">${esc(v.error)}</span></li>`
+    : `<li><code>${esc(k)}</code>: ${v.count}${v.capped ? '+' : ''} docs${v.newest ? ', newest ' + esc(fmtAgo(v.newest)) : ''}</li>`).join('');
+  let body;
+  if (r.state === 'error') {
+    body = `<p class="err"><strong>Connect nahi ho paya.</strong> ${esc(r.message || '')} ${r.code ? '(' + esc(r.code) + ')' : ''}</p>
+      <p class="muted">Web config sahi hai? us project me Firestore enabled hai? Is check se kuch save nahi hua.</p>`;
+  } else {
+    const saved = await (store.noteRemoteHeartbeat ? store.noteRemoteHeartbeat(app.appId, { reachable: true, readable: r.readable, projectId: r.projectId,
+      packageName: r.hb?.packageName || null, appVersion: r.hb?.appVersion || null, lastSeen: r.hb?.lastSeen || null, lastSyncAt: r.hb?.lastSyncAt || null, content: r.content || {} }).catch(() => false) : false);
+    body = `<p><strong>${r.state === 'denied' ? 'Project reachable hai, par rules read block kar rahe hain.' : 'Project reachable hai.'}</strong> ${r.anon ? '(Anonymous sign-in se padha.)' : ''}</p>
+      ${r.hb ? `<p>Heartbeat mila (<code>${esc(r.hb.path)}</code>): package ${esc(r.hb.packageName || '—')}, version ${esc(r.hb.appVersion || '—')}, last seen ${esc(fmtAgo(r.hb.lastSeen))}, last sync ${esc(fmtAgo(r.hb.lastSyncAt))}.</p>`
+        : '<p>Heartbeat <strong>nahi mila</strong> — isliye "Android App Connected" verify nahi hoga. App ko apne Firebase me <code>app_heartbeat/' + esc(app.appId) + '</code> likhna hoga (View App ke snippet me hai).</p>'}
+      <p>Content probe${r.cols.length ? '' : ' (koi collection set nahi)'}:</p><ul>${rows || '<li class="muted">—</li>'}</ul>
+      <p class="muted">${saved ? 'Evidence panel me save ho gaya; status update ho gaya.' : 'Evidence save nahi ho paya (central rules me runtime/remote ki write permission chahiye) — sirf abhi dikha rahe hain.'}</p>`;
+  }
+  dialog(`<h3>Firebase check: ${esc(app.name)} <small class="muted">(${esc(r.projectId || '')})</small></h3>${body}
+    <div class="row"><button data-act="set-probe" data-id="${esc(app.appId)}">Content collection naam badlo</button></div>
+    <p class="muted">Ye check sirf padhta hai, aapke Firebase me kuch badalta nahi.</p>`);
+  route();
+}
+
+async function tg(path, body) {
+  if (!TELEGRAM_WORKER_URL) throw new Error('TELEGRAM_WORKER_URL set nahi hai.');
+  const res = await fetch(TELEGRAM_WORKER_URL.replace(/\/$/, '') + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await store.idToken() }, body: JSON.stringify(body) });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok || !j.ok) throw new Error(j.error || 'Worker error HTTP ' + res.status);
+  return j;
+}
+
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-act]');
+  if (!t || t.tagName === 'INPUT') return;
+  const act = t.dataset.act, id = t.dataset.id;
+  try {
+    if (act === 'close-dlg') $('#dlg').close();
+    else if (act === 'copy') { await navigator.clipboard.writeText($('#' + t.dataset.target).textContent); toast('Copied.'); }
+    else if (act === 'toggle-status') {
+      const a = apps.find((x) => x.appId === id), disabling = a.status !== 'disabled';
+      if (disabling && !confirm(`Disable ${a.name}? Its data is kept; the app stops being served as active.`)) return;
+      await store.setStatus(id, disabling ? 'disabled' : 'active'); toast(disabling ? 'App disabled.' : 'App enabled.'); route();
+    }
+    else if (act === 'play-on') { if (confirm('Only confirm if you have opened the live Play Store listing and it is published.')) { await store.markPlayVerified(id, true); route(); } }
+    else if (act === 'play-off') { await store.markPlayVerified(id, false); route(); }
+    else if (act === 'demo-hb') { await store.demoSimulateHeartbeat(id); route(); }
+    else if (act === 'check-fb') {
+      const a = apps.find((x) => x.appId === id);
+      t.disabled = true; t.textContent = 'Checking…';
+      await runCheck(a);
+    }
+    else if (act === 'set-probe') {
+      const a = apps.find((x) => x.appId === id), v = prompt('App ke apne Firebase me content collection naam (comma se, e.g. audios):', probeCols(a).join(','));
+      if (v !== null) { localStorage.setItem('mds-probe-' + id, v); $('#dlg').close(); toast('Saved. Ab dobara Check karein.'); }
+    }
+    else if (act === 'tg-check') {
+      const j = await tg('/health', { appId: id });
+      dialog(`<h3>Telegram check</h3><p><strong>Bot:</strong> @${esc(j.bot)}</p><p><strong>Channel/chat:</strong> ${esc(j.chat)} (${esc(j.chatType)})</p>
+        <p><strong>Bot ki sthiti:</strong> ${esc(j.botStatus)} ${j.canPost ? '— post kar sakta hai ✓' : '— <span class="err">post permission nahi</span>'}</p><p class="muted">Ye check abhi ka hai; panel ise save nahi karta.</p>`);
+    }
+    else if (act === 'tg-test') {
+      await tg('/send', { appId: id, text: `✅ Test message — Mewat Digital Studio Admin Panel (${new Date().toLocaleString()})` });
+      toast('Test message Telegram par bhej diya.');
+    }
+    else if (act === 'toggle-pub') {
+      const items = await store.listContent(id, t.dataset.col), it = items.find((x) => x.id === t.dataset.doc);
+      await store.saveContent(id, t.dataset.col, { ...it, status: t.dataset.status === 'published' ? 'draft' : 'published' }); route();
+    }
+    else if (act === 'del-item') { if (confirm('Delete this item permanently?')) { await store.deleteContent(id, t.dataset.col, t.dataset.doc); route(); } }
+    else if (act === 'seed') await seedExisting();
+    else if (act === 'reset-demo') { if (confirm('Erase all demo data in this browser?')) { await store.demoReset(); route(); } }
+    else if (act === 'signout') { await store.signOut(); location.reload(); }
+  } catch (err) { toast(err.message, true); }
+});
+document.addEventListener('change', async (e) => {
+  if (e.target.dataset && e.target.dataset.act === 'aff') {
+    try { await store.setAffiliate(e.target.dataset.id, e.target.checked); toast('Saved.'); route(); }
+    catch (err) { toast(err.message, true); e.target.checked = !e.target.checked; }
+  }
+});
+
+function showLogin(msg) {
+  $('#boot').hidden = true; $('#shell').hidden = true; $('#login').hidden = false;
+  $('#login').innerHTML = `<form class="panel" id="lf"><h1 style="margin-bottom:12px">Admin sign in</h1>${msg ? `<p class="err">${esc(msg)}</p>` : ''}
+    <label class="f">Email<input name="email" type="email" required autocomplete="username"></label>
+    <label class="f" style="margin-top:10px">Password<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="primary big" style="margin-top:14px;width:100%">Sign in</button></form>`;
+  $('#lf').onsubmit = async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    try { const a = await store.signIn(fd.get('email'), fd.get('password')); a ? location.reload() : showLogin('This account is not an authorised administrator.'); }
+    catch { showLogin('Sign-in failed. Check your email and password.'); }
+  };
+}
+
+(async function boot() {
+  try {
+    store = await createStore();
+    admin = await store.init();
+    if (!admin) return showLogin();
+    $('#boot').hidden = true; $('#login').hidden = true; $('#shell').hidden = false;
+    window.addEventListener('hashchange', route);
+    route();
+  } catch (e) {
+    $('#boot').textContent = 'Start nahi ho paya: ' + e.message;
+    console.error(e);
+  }
+})();
 </script>
 </body>
 </html>
