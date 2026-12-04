@@ -1,54 +1,52 @@
 {
-"audio_001": {
-  "title": "Kash Main Bhi Aqsa Ka",
-  "artist": "",
-  "category": "Hamd",
-  "status": "approved",
-  "driveFileId": "",
-  "driveLink": "",
-  "audioUrl": "https://raw.githubusercontent.com/alhaqappofficial-maker/Mewat-Digital-Studio/main/aqsa.mp3",
-  "githubRawUrl": "https://raw.githubusercontent.com/alhaqappofficial-maker/Mewat-Digital-Studio/main/aqsa.mp3"
-    },
-    "audio_002": {
-      "title": "Sample Hamd Track",
-      "artist": "Reciter Name",
-      "category": "Bayan",
-      "status": "approved",
-      "driveFileId": "",
-      "driveLink": "",
-      "audioUrl": "",
-      "githubRawUrl": ""
-    },
-    "audio_003": {
-      "title": "Sample Naat Track",
-      "artist": "Reciter Name",
-      "category": "Naat",
-      "status": "approved",
-      "driveFileId": "",
-      "driveLink": "",
-      "audioUrl": "",
-      "githubRawUrl": ""
-    },
-    "audio_004": {
-      "title": "Sample Quran Recitation",
-      "artist": "Qari Name",
-      "category": "Qur'an",
-      "status": "approved",
-      "driveFileId": "",
-      "driveLink": "",
-      "audioUrl": "",
-      "githubRawUrl": ""
-    },
-  "audios": {
-    "XLX8UHsDvOVFx2JgzwsJ": {
-      "title": "BIBI AMINA KE PHOOL.mp3",
-      "artist": "",
-      "category": "hamd",
-      "status": "approved",
-      "audioUrl": "https://drive.google.com/uc?export=download&id=1U1Nmb9AVuR0m2TTIXb2qjUkjqvHfxTke",
-      "githubRawUrl": "https://raw.githubusercontent.com/alhaqappofficial-maker/Quraan-PDF-/refs/heads/main/BIBI%20AMINA%20KE%20PHOOL.mp3",
-      "driveLink": "https://drive.google.com/file/d/1U1Nmb9AVuR0m2TTIXb2qjUkjqvHfxTke/view?usp=drivesdk",
-      "driveFileId": "1U1Nmb9AVuR0m2TTIXb2qjUkjqvHfxTke"
-    }
-
-￼Enter
+  "audio_001": {
+    "title": "Kash Main Bhi Aqsa Ka",
+    "artist": "",
+    "category": "Hamd",
+    "status": "approved",
+    "driveFileId": "",
+    "driveLink": "",
+    "audioUrl": "https://raw.githubusercontent.com/alhaqappofficial-maker/Mewat-Digital-Studio/main/aqsa.mp3",
+    "githubRawUrl": "https://raw.githubusercontent.com/alhaqappofficial-maker/Mewat-Digital-Studio/main/aqsa.mp3"
+  },
+  "audio_002": {
+    "title": "Sample Hamd Track",
+    "artist": "Reciter Name",
+    "category": "Bayan",
+    "status": "approved",
+    "driveFileId": "",
+    "driveLink": "",
+    "audioUrl": "",
+    "githubRawUrl": ""
+  },
+  "audio_003": {
+    "title": "Sample Naat Track",
+    "artist": "Reciter Name",
+    "category": "Naat",
+    "status": "approved",
+    "driveFileId": "",
+    "driveLink": "",
+    "audioUrl": "",
+    "githubRawUrl": ""
+  },
+  "audio_004": {
+    "title": "Sample Quran Recitation",
+    "artist": "Qari Name",
+    "category": "Qur'an",
+    "status": "approved",
+    "driveFileId": "",
+    "driveLink": "",
+    "audioUrl": "",
+    "githubRawUrl": ""
+  },
+  "audio_005": {
+    "title": "BIBI AMINA KE PHOOL.mp3",
+    "artist": "",
+    "category": "Hamd",
+    "status": "approved",
+    "driveFileId": "1U1Nmb9AVuR0m2TTIXb2qjUkjqvHfxTke",
+    "driveLink": "https://drive.google.com/file/d/1U1Nmb9AVuR0m2TTIXb2qjUkjqvHfxTke/view?usp=drivesdk",
+    "audioUrl": "https://drive.google.com/uc?export=download&id=1U1Nmb9AVuR0m2TTIXb2qjUkjqvHfxTke",
+    "githubRawUrl": "https://raw.githubusercontent.com/alhaqappofficial-maker/Quraan-PDF-/refs/heads/main/BIBI%20AMINA%20KE%20PHOOL.mp3"
+  }
+}
