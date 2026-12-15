@@ -2,272 +2,58 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0e13">
-<title>KaamCash</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1015">
+<title>Super Admin — KaamCash | Sout Al Haq | Mewat | QALIVO</title>
 <style>
-:root{--bg:#0a0e13;--bg2:#0f151c;--card:#141b24;--card2:#1a232f;--line:#243040;--tx:#e8eef5;--mut:#8b9bb0;--g:#22c55e;--g2:#16a34a;--a:#f5a524;--a2:#d98a0b;--r:#ef4444;--b:#38bdf8;--rad:16px;--nav:64px}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-html,body{margin:0;background:#06090c;color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
-body.noscroll{overflow:hidden}button,input,select,textarea{font:inherit;color:inherit}
-.shell{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);position:relative;box-shadow:0 0 0 1px #0d131a}
-h1,h2,h3,p{margin:0}small,.mut{color:var(--mut)}small{font-size:12px}
-.screen{min-height:100vh;min-height:100dvh;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
-.center{display:flex;flex-direction:column;justify-content:center}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:.3px}
-.logo .coin{width:38px;height:38px;font-size:20px}
-.tagline{color:var(--mut);margin:6px 0 22px}
-.coin{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffd978,var(--a) 55%,var(--a2));color:#4a2e00;font-weight:800;font-size:12px;box-shadow:0 0 0 2px rgba(245,165,36,.25);flex:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin-bottom:14px}
-.card h3{font-size:16px;margin-bottom:10px}
-.hero{background:linear-gradient(135deg,#12301f 0%,#16241c 45%,#2b2210 100%);border-color:#2a4a36;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(245,165,36,.28),transparent 65%)}
-.hello{color:#b9d9c5;font-size:14px}.bal{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.bal b{font-size:38px;line-height:1;letter-spacing:-.5px}.bal .coin{width:34px;height:34px;font-size:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 10px;font-size:12.5px}
-label.f{display:block;margin:0 0 12px}label.f>span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:5px}
-.input,select.input,textarea.input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;outline:none;min-height:46px;appearance:none;-webkit-appearance:none}
-select.input{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
-.input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(34,197,94,.15)}textarea.input{min-height:72px;resize:vertical}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:12px 16px;border:0;border-radius:14px;font-weight:700;cursor:pointer;color:#04140a;background:linear-gradient(180deg,#34d46f,var(--g2));text-decoration:none;position:relative}
-.btn.amber{background:linear-gradient(180deg,#ffc04d,var(--a2));color:#2b1a00}
-.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
-.btn.danger{background:transparent;color:#ff8f8f;border:1px solid #5a2630}
-.btn.sm{min-height:38px;width:auto;padding:8px 14px;font-size:13.5px;border-radius:11px}
-.btn:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.3)}
-.btn.loading{color:transparent!important;pointer-events:none}
-.btn.loading::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.stack>*+*{margin-top:10px}.row{display:flex;align-items:center;gap:10px}.row.sb{justify-content:space-between}
-.tabs2{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:16px}
-.tabs2 button{background:none;border:0;padding:10px;border-radius:10px;font-weight:700;color:var(--mut);cursor:pointer}.tabs2 button.on{background:var(--card2);color:var(--tx)}
-.link{background:none;border:0;color:var(--b);padding:8px 0;cursor:pointer;font-size:13.5px}
-.note{border-radius:12px;padding:11px 13px;font-size:14px;margin:10px 0;border:1px solid}
-.note.warn{background:rgba(245,165,36,.1);border-color:rgba(245,165,36,.35);color:#ffd48a}
-.note.ok{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.35);color:#9ff0bd}
-.note.bad{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.35);color:#ffabab}
-.note.info{background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.3);color:#a6e0fb}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(10,14,19,.92);backdrop-filter:blur(8px);border-bottom:1px solid #141c26}
-.topbar .logo{font-size:19px}.topbar .logo .coin{width:26px;height:26px;font-size:14px}
-.pill{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-weight:700}.pill .coin{width:22px;height:22px}
-.content{padding:14px 16px calc(var(--nav) + 26px + env(safe-area-inset-bottom))}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(15,21,28,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px)}
-.bottom button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;color:var(--mut);font-size:11.5px;cursor:pointer;min-height:var(--nav)}
-.bottom svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.bottom button.on{color:var(--g)}.bottom button.on svg{stroke:var(--g)}
-.pagetitle{font-size:20px;font-weight:800;margin:4px 0 12px}
-.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:4px 0 14px}
-.day{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 0 6px;text-align:center;font-size:11px;color:var(--mut)}
-.day b{display:block;font-size:14px;color:var(--tx)}.day.done{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.4)}.day.done b{color:var(--g)}.day.next{border-color:var(--a);box-shadow:0 0 0 2px rgba(245,165,36,.18)}
-.refcode{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg2);border:1px dashed #3a4a5e;border-radius:12px;padding:10px 12px;margin:8px 0 10px}
-.refcode code{font-size:20px;font-weight:800;letter-spacing:2px;color:var(--a)}
-.task{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px;margin-bottom:12px;cursor:pointer}
-.task:active{background:var(--card2)}.task h4{margin:8px 0 4px;font-size:16px}.task p{color:var(--mut);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.reward{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--a)}.reward .coin{width:20px;height:20px;font-size:11px}
-.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.3)}
-.badge.amber{background:rgba(245,165,36,.14);color:#ffcb70;border-color:rgba(245,165,36,.35)}
-.badge.g{background:rgba(34,197,94,.13);color:#7be8a2;border-color:rgba(34,197,94,.3)}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.skel{height:104px;border-radius:var(--rad);margin-bottom:12px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sh 1.3s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.empty{text-align:center;color:var(--mut);padding:34px 10px}
-.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.li:last-child{border-bottom:0}
-.li small{display:block}.li .right{text-align:right}
-.st{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin:3px 0}
-.st.pending{background:rgba(245,165,36,.15);color:#ffcb70}.st.processing{background:rgba(56,189,248,.15);color:#7dd3fc}.st.success{background:rgba(34,197,94,.15);color:#7be8a2}.st.rejected{background:rgba(239,68,68,.15);color:#ff9b9b}
-.amt.plus{color:var(--g);font-weight:800}.amt.minus{color:#ff8f8f;font-weight:800}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:12px}.stat b{display:block;font-size:20px;margin-top:2px}
-.overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center}
-.sheet{width:100%;max-width:480px;max-height:90vh;max-height:90dvh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;border:1px solid var(--line);padding:16px 16px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease-out}
-@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
-.grab{width:42px;height:4px;border-radius:4px;background:#2c3a4c;margin:0 auto 12px}.sheet h3{font-size:18px}
-.xbtn{background:var(--card2);border:0;width:34px;height:34px;border-radius:50%;cursor:pointer;color:var(--mut);font-size:16px;flex:none}
-.instr{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;font-size:14px;margin:10px 0}
-.preview{width:100%;max-height:260px;object-fit:contain;border-radius:12px;border:1px solid var(--line);margin:8px 0;background:#000}
-.filebtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px dashed #3a4a5e;border-radius:13px;cursor:pointer;color:var(--b);font-weight:700;background:var(--bg2)}.filebtn input{display:none}
-.dlg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px}
-.dlg .box{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.dlg .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-#toasts{position:fixed;left:0;right:0;top:calc(10px + env(safe-area-inset-top));z-index:100;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 14px}
-.toast{max-width:440px;width:100%;background:#1c2634;border:1px solid var(--line);border-left:4px solid var(--b);border-radius:12px;padding:12px 14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transform:translateY(-10px);transition:.25s}
-.toast.show{opacity:1;transform:none}.toast.success{border-left-color:var(--g)}.toast.error{border-left-color:var(--r)}
-#cold{position:fixed;inset:0;z-index:90;background:rgba(6,9,12,.88);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:30px}
-.bigspin{width:54px;height:54px;border-radius:50%;border:5px solid #1f2b3a;border-top-color:var(--g);animation:spin .9s linear infinite}
-.ad-slot{margin:10px 0;border:1px dashed #3a4a5e;border-radius:10px;padding:10px;text-align:center;font-size:12px;color:#7d8fa3;background:#0b1220}
-#sa-root{--sbg:#0b1015;--spanel:#131a22;--spanel2:#18212b;--sink:#e8edf2;--smut:#8d9bab;--sline:#243040;--saccent:#2dd4bf;--saccent-ink:#04201c;--sok:#47cd89;--swarn:#fbbf24;--sbad:#f97066;--srad:12px;--smono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--sbg);color:var(--sink);min-height:100vh;margin:0;position:fixed;inset:0;overflow:auto;z-index:200;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#sa-root h1{font-size:20px;margin:0}#sa-root h2{font-size:17px;margin:0 0 10px}#sa-root h3{font-size:15px;margin:0}
-#sa-root .muted{color:var(--smut)}#sa-root .mono{font-family:var(--smono);font-size:12.5px}
-#sa-root .boot{padding:48px 20px;text-align:center;color:var(--smut)}
-#sa-root header{position:sticky;top:0;z-index:20;background:rgba(11,16,21,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--sline)}
-#sa-root .top{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
-#sa-root .brand{display:flex;align-items:center;gap:9px;font-weight:700}
-#sa-root .logo{width:30px;height:30px;border-radius:8px;background:var(--saccent);color:var(--saccent-ink);display:grid;place-items:center;font-weight:800;font-size:15px}
-#sa-root .sp{flex:1}#sa-root .who{font-size:12.5px;color:var(--smut);max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#sa-root .tabs{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto}
-#sa-root .tab,#sa-root .sub{white-space:nowrap;text-decoration:none;padding:8px 14px;border-radius:99px;border:1px solid var(--sline);color:var(--sink);font-size:14px;background:var(--spanel);cursor:pointer}
-#sa-root .tab.on{background:var(--saccent);color:var(--saccent-ink);border-color:var(--saccent);font-weight:700}
-#sa-root .subs{display:flex;gap:6px;padding:12px 16px 0;overflow-x:auto;flex-wrap:wrap}
-#sa-root .sub{padding:6px 12px;font-size:12.5px}#sa-root .sub.on{border-color:var(--saccent);color:var(--saccent);font-weight:600}
-#sa-root main{max-width:1000px;margin:0 auto;padding:16px}
-#sa-root .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-#sa-root .card{background:var(--spanel);border:1px solid var(--sline);border-radius:var(--srad);padding:14px;margin-bottom:10px}
-#sa-root .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#sa-root .between{justify-content:space-between}
-#sa-root .pill{border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;background:var(--spanel2);color:var(--smut);white-space:nowrap}
-#sa-root .pill.approved,#sa-root .pill.on{background:#0e2e1f;color:var(--sok)}
-#sa-root .pill.pending{background:#3a2d0a;color:var(--swarn)}
-#sa-root .pill.rejected,#sa-root .pill.off{background:#3b1512;color:var(--sbad)}
-#sa-root button,#sa-root .btn{font:inherit;font-size:13.5px;border:1px solid var(--sline);background:var(--spanel2);color:var(--sink);padding:8px 13px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-block;width:auto;margin:0}
-#sa-root button:hover{border-color:var(--saccent)}#sa-root button:disabled{opacity:.5;pointer-events:none}
-#sa-root .primary{background:var(--saccent);color:var(--saccent-ink);border-color:var(--saccent);font-weight:700}
-#sa-root .danger{color:var(--sbad)}
-#sa-root input,#sa-root select,#sa-root textarea{font:inherit;font-size:14.5px;width:100%;padding:9px 11px;border:1px solid var(--sline);border-radius:9px;background:#0e141b;color:var(--sink)}
-#sa-root input[type=checkbox]{width:auto}#sa-root textarea{min-height:80px;resize:vertical}
-#sa-root .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--smut);margin-right:5px}#sa-root .dot.ok{background:var(--sok)}
-#sa-root textarea.code{font-family:var(--smono);font-size:12.5px;min-height:200px}
-#sa-root label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin:0}
-#sa-root label.f .hint{font-weight:400;color:var(--smut);font-size:12px}
-#sa-root .form{display:grid;grid-template-columns:1fr 1fr;gap:12px}#sa-root .form .full{grid-column:1/-1}
-#sa-root .thumb{width:52px;height:52px;border-radius:9px;object-fit:cover;background:var(--spanel2);flex:none}
-#sa-root .empty{text-align:center;color:var(--smut);padding:30px 12px}#sa-root .err{color:var(--sbad)}
-#sa-root pre{background:#0e141b;border:1px solid var(--sline);border-radius:9px;padding:10px;overflow:auto;font-size:12px;margin:8px 0;white-space:pre-wrap;word-break:break-all}
-#sa-root dialog{border:1px solid var(--sline);border-radius:14px;background:var(--spanel);color:var(--sink);width:min(680px,94vw);max-height:92vh;padding:16px}
-#sa-root dialog::backdrop{background:rgba(0,0,0,.6)}
+html{color-scheme:dark}
+body{margin:0;background:#0b1015;color:#e8edf2;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:0}
+.muted{color:#8d9bab}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.boot{padding:48px 20px;text-align:center;color:#8d9bab}
+header{position:sticky;top:0;z-index:20;background:rgba(11,16,21,.94);backdrop-filter:blur(8px);border-bottom:1px solid #243040}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700}
+.logo{width:30px;height:30px;border-radius:8px;background:#2dd4bf;color:#04201c;display:grid;place-items:center;font-weight:800;font-size:15px}
+.sp{flex:1}.who{font-size:12.5px;color:#8d9bab;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto}
+.tab,.sub{white-space:nowrap;text-decoration:none;padding:8px 14px;border-radius:99px;border:1px solid #243040;color:#e8edf2;font-size:14px;background:#131a22;cursor:pointer}
+.tab.on{background:#2dd4bf;color:#04201c;border-color:#2dd4bf;font-weight:700}
+.subs{display:flex;gap:6px;padding:12px 16px 0;overflow-x:auto;flex-wrap:wrap}
+.sub{padding:6px 12px;font-size:12.5px}.sub.on{border-color:#2dd4bf;color:#2dd4bf;font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.card{background:#131a22;border:1px solid #243040;border-radius:12px;padding:14px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.pill{border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;background:#18212b;color:#8d9bab;white-space:nowrap}
+.pill.approved,.pill.on{background:#0e2e1f;color:#47cd89}
+.pill.pending{background:#3a2d0a;color:#fbbf24}
+.pill.rejected,.pill.off{background:#3b1512;color:#f97066}
+button,.btn{font:inherit;font-size:13.5px;border:1px solid #243040;background:#18212b;color:#e8edf2;padding:8px 13px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-block;width:auto;margin:0}
+button:hover{border-color:#2dd4bf}button:disabled{opacity:.5;pointer-events:none}
+.primary{background:#2dd4bf;color:#04201c;border-color:#2dd4bf;font-weight:700}
+.danger{color:#f97066}
+input,select,textarea{font:inherit;font-size:14.5px;width:100%;padding:9px 11px;border:1px solid #243040;border-radius:9px;background:#0e141b;color:#e8edf2;box-sizing:border-box}
+input[type=checkbox]{width:auto}textarea{min-height:80px;resize:vertical}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8d9bab;margin-right:5px}.dot.ok{background:#47cd89}
+textarea.code{font-family:ui-monospace,monospace;font-size:12.5px;min-height:200px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin:0}
+label.f .hint{font-weight:400;color:#8d9bab;font-size:12px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form .full{grid-column:1/-1}
+.thumb{width:52px;height:52px;border-radius:9px;object-fit:cover;background:#18212b;flex:none}
+.empty{text-align:center;color:#8d9bab;padding:30px 12px}.err{color:#f97066}
+pre{background:#0e141b;border:1px solid #243040;border-radius:9px;padding:10px;overflow:auto;font-size:12px;margin:8px 0;white-space:pre-wrap;word-break:break-all}
+dialog{border:1px solid #243040;border-radius:14px;background:#131a22;color:#e8edf2;width:min(680px,94vw);max-height:92vh;padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
 #sa-toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:260;width:min(440px,92vw)}
-.sa-toast{background:#e8edf2;color:#0b1015;padding:10px 14px;border-radius:10px;font-size:14px;word-break:break-word}.sa-toast.bad{background:var(--sbad);color:#fff}
-#sa-root .center{max-width:430px;margin:6vh auto;padding:0 16px}
-@media (max-width:640px){#sa-root .form{grid-template-columns:1fr}#sa-root main{padding:12px}#sa-root .who{max-width:100%;order:3;flex-basis:100%;white-space:normal}}
+.sa-toast{background:#e8edf2;color:#0b1015;padding:10px 14px;border-radius:10px;font-size:14px;word-break:break-word}.sa-toast.bad{background:#f97066;color:#fff}
+.center{max-width:430px;margin:6vh auto;padding:0 16px}
+@media (max-width:640px){.form{grid-template-columns:1fr}main{padding:12px}.who{max-width:100%;order:3;flex-basis:100%;white-space:normal}}
 </style>
 </head>
 <body>
-
-<!-- ================= KAAMCASH USER APP ================= -->
-<div id="kc-root" class="shell" hidden>
-  <section id="screen-splash" class="screen center" style="align-items:center">
-    <div class="logo"><span class="coin">₹</span>KaamCash</div>
-    <div class="bigspin" style="margin-top:26px"></div>
-  </section>
-
-  <section id="screen-auth" class="screen center" hidden>
-    <div class="logo"><span class="coin">₹</span>KaamCash</div>
-    <p class="tagline">काम करो, कॉइन्स कमाओ, रिचार्ज पाओ 📱</p>
-    <div class="tabs2" id="authTabs">
-      <button type="button" data-mode="login" class="on">Login</button>
-      <button type="button" data-mode="signup">Sign up</button>
-    </div>
-    <form id="authForm" class="stack" novalidate>
-      <label class="f"><span>Email</span><input id="email" class="input" type="email" placeholder="aap@example.com" required></label>
-      <label class="f"><span>Password (6+)</span><input id="password" class="input" type="password" placeholder="••••••" required></label>
-      <button id="authSubmit" class="btn" type="submit">Login करें</button>
-      <button id="forgotBtn" class="link" type="button">पासवर्ड भूल गए?</button>
-    </form>
-    <p style="text-align:center;margin-top:14px"><a href="#admin" style="color:#8b9bb0;font-size:12px">🛡️ Admin Panel</a></p>
-  </section>
-
-  <section id="screen-init" class="screen center" hidden>
-    <div id="initForm">
-      <h2>प्रोफ़ाइल बनाएं 👤</h2>
-      <form id="initFormEl" class="stack" novalidate>
-        <label class="f"><span>आपका नाम</span><input id="initName" class="input" maxlength="40" placeholder="नाम"></label>
-        <label class="f"><span>Referral Code (optional)</span><input id="initRef" class="input" maxlength="20" placeholder="दोस्त का कोड"></label>
-        <button id="initBtn" class="btn" type="submit">प्रोफ़ाइल बनाएं</button>
-        <button id="initLogout" class="link" type="button">Logout</button>
-      </form>
-    </div>
-    <div id="initDone" hidden>
-      <h2>🎉 तैयार है!</h2>
-      <div class="refcode"><code id="initCode">—</code><button id="initCopy" class="btn sm" type="button">Copy</button></div>
-      <button id="initGo" class="btn amber" type="button">आगे बढ़ें →</button>
-    </div>
-  </section>
-
-  <section id="screen-app" hidden>
-    <header class="topbar">
-      <div class="logo"><span class="coin">₹</span>KaamCash</div>
-      <div class="pill"><span class="coin">K</span><span id="topCoins">0</span></div>
-    </header>
-    <div class="content">
-      <div id="banners"></div>
-      <div id="adTop" class="ad-slot" style="display:none"></div>
-
-      <div id="tab-home" class="tab">
-        <div class="card hero">
-          <div class="hello">नमस्ते, <b id="hName">—</b> 👋</div>
-          <div class="bal"><span class="coin">K</span><b id="hCoins">0</b><small style="align-self:flex-end;margin-bottom:5px">कॉइन्स</small></div>
-          <div class="chips"><span class="chip">🔥 स्ट्रीक: <b id="hStreak">0</b></span><span class="chip">💰 कुल: <b id="hEarned">0</b></span></div>
-        </div>
-        <div class="card">
-          <div class="row sb"><h3>रोज़ का Check-in</h3><small id="ciInfo"></small></div>
-          <div class="strip" id="ciStrip"></div>
-          <button id="checkinBtn" class="btn amber" type="button">आज का Check-in करें</button>
-        </div>
-        <div class="card">
-          <h3>🎁 दोस्तों को बुलाएं</h3>
-          <small id="refInfo"></small>
-          <div class="refcode"><code id="hRef">—</code><button id="refCopy" class="btn sm" type="button">Copy</button></div>
-          <button id="refShare" class="btn ghost" type="button" hidden>Share करें</button>
-        </div>
-      </div>
-
-      <div id="tab-tasks" class="tab" hidden><div class="pagetitle">टास्क्स</div><div id="taskList"></div></div>
-
-      <div id="tab-recharge" class="tab" hidden>
-        <div class="pagetitle">मोबाइल रिचार्ज</div>
-        <div class="card row sb">
-          <div><small>कॉइन्स</small><div class="reward" style="font-size:26px"><span class="coin">K</span><span id="rBal">0</span></div></div>
-          <div style="text-align:right"><small>रेट</small><div id="rRate">—</div></div>
-        </div>
-        <form id="rechargeForm" class="card" novalidate>
-          <div id="rOff" class="note bad" hidden>रिचार्ज बंद है</div>
-          <label class="f"><span>Mobile</span><input id="rMobile" class="input" maxlength="10" placeholder="10 अंक"></label>
-          <label class="f"><span>Operator</span><select id="rOperator" class="input"><option value="">चुनें…</option><option>Jio</option><option>Airtel</option><option>Vi</option><option>BSNL</option></select></label>
-          <label class="f"><span>Circle</span><select id="rCircle" class="input"><option value="">चुनें…</option></select></label>
-          <label class="f"><span>Amount ₹ <small id="rRange"></small></span><input id="rAmount" class="input" type="number"></label>
-          <div id="rCalc" class="note info">कॉइन्स: <b>0</b></div>
-          <button id="rechargeBtn" class="btn" type="submit">रिक्वेस्ट भेजें</button>
-        </form>
-        <div class="card"><h3>Requests</h3><div id="rechargeList"></div></div>
-      </div>
-
-      <div id="tab-profile" class="tab" hidden>
-        <div class="pagetitle">प्रोफ़ाइल</div>
-        <div class="card">
-          <div style="font-size:18px;font-weight:800" id="pName">—</div>
-          <small id="pEmail"></small>
-          <div class="refcode"><code id="pRef">—</code><button id="pCopy" class="btn sm" type="button">Copy</button></div>
-          <div class="stats">
-            <div class="stat"><small>कमाई</small><b id="pEarned">0</b></div>
-            <div class="stat"><small>खर्च</small><b id="pSpent">0</b></div>
-            <div class="stat"><small>टास्क</small><b id="pTasks">0</b></div>
-            <div class="stat"><small>स्ट्रीक</small><b id="pStreak">0</b></div>
-          </div>
-        </div>
-        <div class="card stack">
-          <small>Device: <span id="pDev">—</span></small>
-          <button id="devResetBtn" class="btn ghost" type="button">Device Reset</button>
-          <button id="delBtn" class="btn danger" type="button">Account Delete Request</button>
-          <button id="logoutBtn" class="btn ghost" type="button">Logout</button>
-          <a href="#admin" class="btn ghost" style="text-decoration:none;text-align:center">🛡️ Admin Panel</a>
-        </div>
-        <div class="card"><h3>हिस्ट्री</h3><div id="ledgerList"></div></div>
-      </div>
-
-      <div id="adBottom" class="ad-slot" style="display:none"></div>
-    </div>
-    <nav class="bottom" id="nav">
-      <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
-      <button data-tab="tasks"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/></svg>Tasks</button>
-      <button data-tab="recharge"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M13 7l-3 5h4l-3 5"/></svg>Recharge</button>
-      <button data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</button>
-    </nav>
-  </section>
-</div>
-<div id="sheet" class="overlay" hidden><div class="sheet"><div class="grab"></div><div id="sheetBody"></div></div></div>
-<div id="dlg" class="dlg" hidden><div class="box"><h3 id="dlgTitle"></h3><p id="dlgMsg" class="mut"></p>
-  <div class="acts"><button id="dlgNo" class="btn ghost">रद्द करें</button><button id="dlgYes" class="btn">हाँ</button></div></div></div>
-<div id="cold" hidden><div class="bigspin"></div><div style="font-size:19px;font-weight:800">Server start ho raha hai...</div>
-  <div class="mut">फ्री सर्वर है, 30–50 सेकंड लग सकते हैं. (<span id="coldSec">0</span>s)</div></div>
-<div id="toasts"></div>
-
-<!-- ================= SUPER ADMIN PANEL ================= -->
-<div id="sa-root" hidden>
+<div id="sa-root">
   <div id="boot" class="boot">Loading…</div>
   <div id="sa-app" hidden>
     <header>
@@ -283,16 +69,14 @@ select.input{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 5
   <dialog id="sa-dlg"></dialog>
   <div id="sa-toasts"></div>
 </div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail }
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, collection, query, where, orderBy, limit, onSnapshot, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp }
+import { getFirestore, doc, collection, query, where, onSnapshot, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
-/* ===== KAAMCASH REAL FIREBASE CONFIG ===== */
 const KCFG = {
   apiKey: "AIzaSyCgo0HDmonUs-jIOCzd2YH9qYwJVQ_gkEE",
   authDomain: "kaamcash-15073.firebaseapp.com",
@@ -303,452 +87,298 @@ const KCFG = {
   appId: "1:217641256131:web:d3f5b1566a4d7f986d0e76",
   measurementId: "G-3XYD29SC9D"
 };
-
-const IS_ADMIN = /^#(admin|sout|kaamcash|mewat|qalivo)/.test(location.hash);
 const API_BASE = "https://kaamcash-api.onrender.com";
 
-if (IS_ADMIN) {
-  document.getElementById('kc-root').hidden = true;
-  document.getElementById('sa-root').hidden = false;
-
-  const $ = (s, r = document) => r.querySelector(s);
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
-  const msOf = (v) => v?.toMillis ? v.toMillis() : (typeof v === 'number' ? v : null);
-  const fmt = n => Number(n || 0).toLocaleString('en-IN');
-  const errText = e => (e && e.code ? e.code + ': ' : '') + ((e && e.message) || String(e));
-  const httpUrl = u => /^https?:\/\/\S+$/i.test(u || '');
-  function toast(msg, bad) {
-    const t = document.createElement('div'); t.className = 'sa-toast' + (bad ? ' bad' : ''); t.textContent = msg;
-    $('#sa-toasts').append(t); setTimeout(() => t.remove(), bad ? 8000 : 3200);
-  }
-  const fail = (e, w) => { console.error(e); toast((w ? w + ': ' : '') + errText(e), true); };
-  async function copyText(t) {
-    try { await navigator.clipboard.writeText(t); }
-    catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
-    toast('Copied');
-  }
-  function openDlg(html, ready) { const d = $('#sa-dlg'); d.innerHTML = html; if (!d.open) d.showModal(); if (ready) ready(d); }
-  const closeDlg = () => { const d = $('#sa-dlg'); if (d.open) d.close(); };
-  const fld = (name, label, val, o = {}) => {
-    const base = `name="${name}" ${o.req ? 'required' : ''} ${o.ro ? 'readonly' : ''} ${o.ph ? `placeholder="${esc(o.ph)}"` : ''}`;
-    let inner;
-    if (o.opts) inner = `<select ${base}>${o.opts.map(([v,l]) => `<option value="${esc(v)}" ${v === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
-    else if (o.area) inner = `<textarea ${base} rows="${o.rows || 4}">${esc(val)}</textarea>`;
-    else inner = `<input ${base} type="${o.type || 'text'}" value="${esc(val)}" autocomplete="off">`;
-    return `<label class="f ${o.full ? 'full' : ''}">${esc(label)}${inner}${o.hint ? `<span class="hint">${esc(o.hint)}</span>` : ''}</label>`;
-  };
-  const formData = (form) => Object.fromEntries([...new FormData(form).entries()].map(([k,v]) => [k, typeof v === 'string' ? v.trim() : v]));
-  const dlgForm = (title, fields, saveLabel = 'Save') => `<form id="df"><h2>${esc(title)}</h2><div class="form">${fields}</div>
-    <div class="row" style="margin-top:14px"><button class="primary" type="submit">${esc(saveLabel)}</button><button type="button" data-close>Cancel</button></div></form>`;
-  function toJ(v){ if(v&&typeof v.toMillis==='function')return{__timestamp:new Date(v.toMillis()).toISOString()}; if(Array.isArray(v))return v.map(toJ); if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,toJ(x)])); return v; }
-  function fromJ(v){ if(Array.isArray(v))return v.map(fromJ); if(v&&typeof v==='object'){ if(typeof v.__timestamp==='string'&&Object.keys(v).length===1)return Timestamp.fromDate(new Date(v.__timestamp)); return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fromJ(x)])); } return v; }
-
-  const P = {
-    kaamcash: { name:'kaamcash', label:'KaamCash', ownerUid:'T9Zn5PudwUZlDoVzVmoIlMTJ6zC2', cfg:{ ...KCFG } },
-    sout: {
-      name:'sout', label:'Sout Al Haq USA', ownerUid:'DX6ND8Z13bPQ0hh9FUU9DWCIcuP2',
-      cfg: { apiKey:"AIzaSyBdWXB1m5x1eEX4o1lqG_x35NDwzjbhr9E", authDomain:"sout-al-haq.firebaseapp.com", databaseURL:"https://sout-al-haq-default-rtdb.firebaseio.com", projectId:"sout-al-haq", storageBucket:"sout-al-haq.firebasestorage.app", messagingSenderId:"284709254950", appId:"1:284709254950:web:e1704ed1f5e714ba5bb3e7" }
-    },
-    mewat: {
-      name:'mewat', label:'Mewat Connect', ownerUid:'khCUfdItxCgpAxQZiy2wu2ryMgG2',
-      cfg: { apiKey:'AIzaSyB6qjtZkTSZNnx2an59FXLq13sCHrYPH8w', authDomain:'mewat-connect-community.firebaseapp.com', projectId:'mewat-connect-community', storageBucket:'mewat-connect-community.firebasestorage.app', messagingSenderId:'46913709556', appId:'1:46913709556:web:e0a57f568276b9104245a1', measurementId:'G-0XNNWZL0Z6' }
-    },
-    qalivo: {
-      name:'qalivo', label:'QALIVO', ownerUid:'',
-      cfg: { apiKey:'AIzaSyDnuSF7f4mYd3YAQ6D08pALsZFzEyGoO2o', authDomain:'qalivo-audio.firebaseapp.com', databaseURL:'https://qalivo-audio-default-rtdb.firebaseio.com', projectId:'qalivo-audio', storageBucket:'qalivo-audio.firebasestorage.app', messagingSenderId:'56097966339', appId:'1:56097966339:web:33e12240c44d7504fa4136', measurementId:'G-MKP893XJ6R' }
-    }
-  };
-
-  const SOUT_APP_ID = 'sout_al_haq_usa', MEWAT_APP_ID = 'mewat_connect';
-  const DEFAULT_QCATS = [['hamd','Hamd',1],['naat','Naat',2],['quran',"Qur'an",3]];
-  const SUBS = {
-    kaamcash: [['proofs','Proofs'],['recharges','Recharges'],['tasks','Tasks'],['users','Users'],['config','Config'],['ads','Ads Control']],
-    sout: [['banners','Banners'],['duas','Duas'],['azkar','Azkar'],['rabbana','Rabbana'],['durood','Durood'],['hadith','Hadith'],['khutba','Khutba'],['bayaan','Bayaan'],['articles','Articles'],['quran_pdf','Quran PDF'],['ramadan','Ramadan'],['videos','Short Videos'],['affiliates','Shop'],['courses','Courses'],['lessons','Lessons'],['course_access','Course Access'],['nikah','Nikah Queue'],['moderation','Interests/Reports'],['settings','App Settings'],['sout_users','Users']],
-    mewat: [['posts','Posts'],['apps','Apps'],['appFields','App Fields']],
-    qalivo: [['tracks','Tracks'],['categories','Categories'],['config','Config']]
-  };
-
-  for (const p of Object.values(P)) {
-    try {
-      p.app = initializeApp(p.cfg, p.name);
-      p.auth = getAuth(p.app); p.db = getFirestore(p.app);
-      try { p.storage = getStorage(p.app); } catch { p.storage = null; }
-      p.user = null; p.admin = null; p.state = 'loading'; p.fail = null;
-      onAuthStateChanged(p.auth, u => {
-        p.user = u || null; p.admin = null; p.fail = null; p.state = u ? 'checking' : 'signedout';
-        if (u) checkAdmin(p); else renderIfCurrent(p);
-      });
-    } catch (e) { p.state='failed'; p.fail=['Init fail', errText(e)]; }
-  }
-  const Dp = (p, ...seg) => doc(p.db, ...seg);
-  const Cp = (p, ...seg) => collection(p.db, ...seg);
-
-  const route = () => {
-    const h = location.hash.replace('#admin', '#/kaamcash');
-    const [, app, sub] = h.split('/');
-    const a = ['kaamcash','sout','mewat','qalivo'].includes(app) ? app : 'kaamcash';
-    const list = SUBS[a];
-    return [a, (list.find(s => s[0] === sub) || list[0])[0]];
-  };
-  const curProject = () => P[route()[0]];
-  const renderIfCurrent = p => { if (!$('#sa-root').hidden && curProject() === p) saRender(); else renderHeader(); };
-
-  async function checkAdmin(p) {
-    const u = p.user;
-    try {
-      const ref = Dp(p, 'central_admins', u.uid);
-      let s = await withTimeout(getDoc(ref), 15000, `${p.cfg.projectId}: timeout`);
-      if (!s.exists() && p.ownerUid && u.uid === p.ownerUid) {
-        try { await setDoc(ref, { role:'superadmin', active:true, email:u.email||'', createdAt:Date.now() }); s = await getDoc(ref); } catch {}
-      }
-      if (p.user !== u) return;
-      if (!s.exists()) { p.state='failed'; p.fail=['Admin doc missing', `[${p.cfg.projectId}] central_admins/${u.uid}`]; }
-      else if (s.data().active === false) { p.state='failed'; p.fail=['Admin inactive', `${p.cfg.projectId} active=false`]; }
-      else { p.admin = s.data(); p.state='ready'; }
-    } catch (e) { p.state='failed'; p.fail=['Admin check fail', errText(e)]; }
-    renderIfCurrent(p);
-  }
-  function renderHeader() {
-    const cp = curProject();
-    $('#who').innerHTML = Object.values(P).map(p => `<span><span class="dot ${p.state==='ready'?'ok':''}"></span>${esc(p.label)}: ${esc(p.user ? p.user.email || p.user.uid : 'sign in')}</span>`).join(' &nbsp; ');
-    const so = $('#signout'); so.hidden = !cp.user; so.textContent = 'Sign out · ' + cp.label; so.onclick = () => signOut(cp.auth);
-  }
-  function sessionView(p) {
-    const v = $('#sa-view');
-    if (p.state === 'loading' || p.state === 'checking') return void (v.innerHTML = `<div class="empty">${esc(p.label)} check…</div>`);
-    if (p.state === 'signedout') {
-      v.innerHTML = `<div class="card center"><h1>${esc(p.label)} — Sign in</h1>
-        <div class="muted" style="font-size:12px">Project: ${esc(p.cfg.projectId)}</div>
-        <p class="err" id="lerr"></p>
-        <label class="f">Email<input name="email" id="lgEmail" type="email" value="alhaqapp.official@gmail.com"></label>
-        <label class="f" style="margin-top:8px">Password<input name="password" id="lgPass" type="password"></label>
-        <button class="primary" id="lgBtn" style="margin-top:10px;width:100%">Sign in</button>
-        <p style="text-align:center;margin-top:10px"><a href="#" style="color:#8d9bab;font-size:12px">← User App</a></p></div>`;
-      const doL = async () => {
-        const btn=$('#lgBtn'); btn.disabled=true; $('#lerr').textContent='';
-        try { await signInWithEmailAndPassword(p.auth, $('#lgEmail').value.trim(), $('#lgPass').value); }
-        catch (e) { $('#lerr').textContent = errText(e); btn.disabled=false; }
-      };
-      $('#lgBtn').onclick = doL;
-      $('#lgPass').onkeydown = e => { if (e.key==='Enter') doL(); };
-      return;
-    }
-    const [t,d]=p.fail||['Error',''], uid=p.user?p.user.uid:'-';
-    v.innerHTML = `<div class="card center"><h1 class="err">${esc(t)}</h1><pre>${esc(d)}</pre>
-      <p><b>UID (${esc(p.cfg.projectId)}):</b></p><pre>${esc(uid)}</pre>
-      <div class="row"><button class="primary" id="cp">Copy UID</button><button id="rt">Retry</button><button id="so">Sign out</button></div></div>`;
-    $('#cp').onclick = () => copyText(uid);
-    $('#rt').onclick = () => { p.state='checking'; checkAdmin(p); };
-    $('#so').onclick = () => signOut(p.auth);
-  }
-
-  async function saRender() {
-    const [app, sub] = route(), p = curProject();
-    renderHeader();
-    const mainTabs = [['kaamcash','KaamCash'],['sout','Sout Al Haq USA'],['mewat','Mewat Connect'],['qalivo','QALIVO']];
-    $('#tabs').innerHTML = mainTabs.map(([k,l]) => `<button class="tab ${k===app?'on':''}" data-go="#/${k}/${SUBS[k][0][0]}">${l}</button>`).join('');
-    $('#tabs').onclick = e => { const b=e.target.closest('[data-go]'); if(b) location.hash=b.dataset.go; };
-    $('#subs').innerHTML = SUBS[app].map(([k,l]) => `<button class="sub ${k===sub?'on':''}" data-go="#/${app}/${k}">${l}</button>`).join('');
-    $('#subs').onclick = e => { const b=e.target.closest('[data-go]'); if(b) location.hash=b.dataset.go; };
-    if (p.state !== 'ready') return sessionView(p);
-    $('#sa-view').innerHTML = '<div class="empty">Loading…</div>';
-    try {
-      if (app === 'kaamcash') {
-        if (sub === 'proofs') return saKCProofs();
-        if (sub === 'recharges') return saKCRecharges();
-        if (sub === 'tasks') return saKCTasks();
-        if (sub === 'users') return saKCUsers();
-        if (sub === 'config') return saKCConfig();
-        if (sub === 'ads') return saKCAds();
-      }
-      if (app === 'sout') return saSout(sub);
-      if (app === 'mewat') return saGeneric(P.mewat, sub === 'apps' ? 'apps' : 'appFields');
-      if (app === 'qalivo') return saGeneric(P.qalivo, sub === 'tracks' ? 'qalivo_tracks' : sub === 'categories' ? 'qalivo_categories' : 'qalivo_config');
-    } catch (e) { $('#sa-view').innerHTML = `<div class="card"><h2 class="err">Load fail</h2><pre>${esc(errText(e))}</pre><button id="rl">Retry</button></div>`; $('#rl').onclick = saRender; }
-  }
-  document.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeDlg(); });
-
-  async function kcApi(name, body={}) {
-    const token = await P.kaamcash.user.getIdToken(true);
-    const res = await fetch(`${API_BASE}/api/${name}`, { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}, body:JSON.stringify(body) });
-    const data = await res.json().catch(()=>({})); if(!res.ok) throw new Error(data.error||'HTTP_'+res.status); return data;
-  }
-  async function saKCProofs() {
-    const snap = await getDocs(Cp(P.kaamcash,'taskProofs'));
-    const list = snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>(p.status||'pending')==='pending');
-    $('#sa-view').innerHTML = list.length ? list.map(p=>`<article class="card"><div class="row between"><h3>${esc(p.taskId)}</h3><div class="row"><button class="primary" data-pv="${esc(p.id)}">Verify</button><button class="danger" data-pr="${esc(p.id)}">Reject</button></div></div><div class="muted">${esc(p.userId)} | ${esc(p.day)} | ${esc(p.proofText||'')}</div></article>`).join('') : '<div class="empty">कोई pending proof नहीं</div>';
-    $('#sa-view').onclick = async e => { const b=e.target.closest('button'); if(!b)return; const id=b.dataset.pv||b.dataset.pr, p=list.find(x=>x.id===id); await kcApi('adminVerifyTaskProof',{uid:p.userId,taskId:p.taskId,day:p.day,action:b.dataset.pv?'verified':'rejected'}); toast('Done'); saKCProofs(); };
-  }
-  async function saKCRecharges() {
-    const snap = await getDocs(Cp(P.kaamcash,'rechargeRequests'));
-    const list = snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>['pending','processing'].includes(String(r.status||'pending').toLowerCase()));
-    $('#sa-view').innerHTML = list.length ? list.map(r=>`<article class="card"><div class="row between"><h3>₹${esc(r.amount)} → ${esc(r.mobileNumber)}</h3><div class="row"><button class="primary" data-rs="${esc(r.id)}">Success</button><button class="danger" data-rr="${esc(r.id)}">Reject</button></div></div><div class="muted">${esc(r.operator)} · ${esc(r.circle)}</div></article>`).join('') : '<div class="empty">कोई pending recharge नहीं</div>';
-    $('#sa-view').onclick = async e => { const b=e.target.closest('button'); if(!b)return; const id=b.dataset.rs||b.dataset.rr; if(b.dataset.rr && !confirm('Refund होगा, पक्का?'))return; await kcApi('adminSetRechargeStatus',{requestId:id,status:b.dataset.rs?'success':'rejected'}); toast('Done'); saKCRecharges(); };
-  }
-  async function saKCTasks() {
-    const snap = await getDocs(Cp(P.kaamcash,'tasks'));
-    const list = snap.docs.map(d=>({id:d.id,...d.data()}));
-    $('#sa-view').innerHTML = `<div class="card"><h3>नया Task</h3><input id="ktTitle" placeholder="Title"><input id="ktReward" type="number" value="50" placeholder="Coins"><button id="ktAdd" class="primary" style="margin-top:6px">+ Add Task</button></div>` + list.map(t=>`<article class="card"><h3>${esc(t.title)} <span class="pill ${t.status==='active'?'on':'off'}">${esc(t.status)}</span></h3><div class="muted">Reward: ${fmt(t.rewardCoins)}</div></article>`).join('');
-    $('#ktAdd').onclick = async () => { await addDoc(Cp(P.kaamcash,'tasks'),{title:$('#ktTitle').value.trim(),description:'',instructions:'',taskType:'simple',appName:'',playStoreUrl:'',rewardCoins:Number($('#ktReward').value)||50,dailyLimit:1,requiresProof:false,status:'active',createdAt:serverTimestamp()}); toast('Added'); saKCTasks(); };
-  }
-  async function saKCUsers() {
-    const snap = await getDocs(Cp(P.kaamcash,'users'));
-    const list = snap.docs.map(d=>({uid:d.id,...d.data()}));
-    $('#sa-view').innerHTML = list.map(u=>`<article class="card"><div class="row between"><h3>${esc(u.name||'User')}</h3><span class="muted">${esc(u.email||'')}</span></div><div class="muted">Coins: ${fmt(u.coins)} | ${esc(u.status||'—')}</div><div class="row" style="margin-top:6px"><button class="danger" data-ru="${esc(u.uid)}">Reset Device</button></div></article>`).join('');
-    $('#sa-view').onclick = async e => { const b=e.target.closest('[data-ru]'); if(!b)return; if(!confirm('Reset?'))return; await kcApi('adminResetDevice',{uid:b.dataset.ru}); toast('Done'); };
-  }
-  async function saKCConfig() {
-    const s = await getDoc(Dp(P.kaamcash,'adminConfig','general')), c = s.exists()?s.data():{};
-    $('#sa-view').innerHTML = `<div class="card"><h3>KaamCash Config</h3><label class="f"><input type="checkbox" id="kMaint" ${c.maintenanceMode?'checked':''}> Maintenance</label><label class="f">Coins per Rupee<input id="kRate" type="number" value="${c.coinsPerRupee??2}"></label><label class="f">Referral Bonus<input id="kRef" type="number" value="${c.referralBonus??50}"></label><button id="kSave" class="primary" style="margin-top:8px">Save</button></div><pre>${esc(JSON.stringify(toJ(c),null,2))}</pre>`;
-    $('#kSave').onclick = async () => { const m=$('#kMaint').checked; await setDoc(Dp(P.kaamcash,'adminConfig','general'),{maintenanceMode:m,appStatus:m?'maintenance':'active',coinsPerRupee:Number($('#kRate').value)||2,referralBonus:Number($('#kRef').value)||50,updatedAt:serverTimestamp()},{merge:true}); toast('Saved'); saKCConfig(); };
-  }
-
-  const ADS_DEFAULT = { enabled:false, testMode:true, banner:{enabled:false,adUnitId:'',position:'bottom',refreshSeconds:60,screens:{home:true,tasks:true,recharge:false,profile:false}}, interstitial:{enabled:false,adUnitId:'',showAfterActions:3,cooldownSeconds:120}, rewarded:{enabled:false,adUnitId:'',rewardCoins:10}, screenRules:{home:{banner:true,native:false,interstitial:false},tasks:{banner:true,native:false,interstitial:true},recharge:{banner:false,native:false,interstitial:false},profile:{banner:false,native:false,interstitial:false}} };
-  const SCREEN_LABELS = { home:'🏠 Home', tasks:'🎯 Tasks', recharge:'📱 Recharge', profile:'👤 Profile' };
-  async function saKCAds() {
-    const s = await getDoc(Dp(P.kaamcash,'adminConfig','ads_config'));
-    const c = { ...ADS_DEFAULT, ...(s.exists()?s.data():{}) };
-    $('#sa-view').innerHTML = `<div class="card"><div class="row between"><h3>📢 AdMob Control</h3><span class="pill ${c.enabled?'on':'off'}">${c.enabled?'GLOBAL ON':'GLOBAL OFF'}</span></div>
-      <label class="f"><input type="checkbox" id="adGlobal" ${c.enabled?'checked':''}> <b>Master Switch</b></label>
-      <label class="f"><input type="checkbox" id="adTest" ${c.testMode?'checked':''}> Test Mode</label></div>
-      <div class="card"><h3>🟦 Banner</h3><label class="f"><input type="checkbox" id="adBannerEn" ${c.banner?.enabled?'checked':''}> Banner Enabled</label><label class="f">Ad Unit ID<input id="adBannerId" value="${esc(c.banner?.adUnitId||'')}"></label>
-      ${Object.entries(SCREEN_LABELS).map(([k,l])=>`<label class="f"><input type="checkbox" data-bs="${k}" ${c.banner?.screens?.[k]?'checked':''}> ${l}</label>`).join('')}</div>
-      <div class="card"><h3>🟨 Interstitial</h3><label class="f"><input type="checkbox" id="adInterEn" ${c.interstitial?.enabled?'checked':''}> Enabled</label><label class="f">Ad Unit ID<input id="adInterId" value="${esc(c.interstitial?.adUnitId||'')}"></label></div>
-      <div class="card"><h3>🎯 Per-Screen Rules</h3><table style="width:100%;font-size:13px"><thead><tr><th>Screen</th><th>Banner</th><th>Interstitial</th></tr></thead><tbody>${Object.entries(SCREEN_LABELS).map(([k,l])=>`<tr><td>${l}</td>
-      <td style="text-align:center"><input type="checkbox" data-sr="${k}" data-t="banner" ${c.screenRules?.[k]?.banner?'checked':''}></td>
-      <td style="text-align:center"><input type="checkbox" data-sr="${k}" data-t="interstitial" ${c.screenRules?.[k]?.interstitial?'checked':''}></td></tr>`).join('')}</tbody></table></div>
-      <button id="adSave" class="primary">💾 Save Ads Config</button>`;
-    $('#adSave').onclick = async () => {
-      const rules = {}; document.querySelectorAll('[data-sr]').forEach(el=>{ rules[el.dataset.sr]=rules[el.dataset.sr]||{}; rules[el.dataset.sr][el.dataset.t]=el.checked; });
-      const screens = {}; document.querySelectorAll('[data-bs]').forEach(el=>screens[el.dataset.bs]=el.checked);
-      await setDoc(Dp(P.kaamcash,'adminConfig','ads_config'), {
-        enabled:$('#adGlobal').checked, testMode:$('#adTest').checked,
-        banner:{...(c.banner||{}), enabled:$('#adBannerEn').checked, adUnitId:$('#adBannerId').value.trim(), screens},
-        interstitial:{...(c.interstitial||{}), enabled:$('#adInterEn').checked, adUnitId:$('#adInterId').value.trim()},
-        screenRules:rules, updatedAt:serverTimestamp()
-      }, { merge:true });
-      toast('✅ Ads saved'); saKCAds();
-    };
-  }
-
-  const SOUT_SCHEMA = {
-    banners:{col:'sout_banners',label:'Banners',fields:[{k:'title',t:'text'},{k:'imageUrl',t:'url'},{k:'linkUrl',t:'url'},{k:'placement',t:'text',def:'home'}]},
-    duas:{col:'sout_duas',label:'Duas',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'},{k:'translations.ur',t:'textarea'},{k:'translations.hi',t:'textarea'},{k:'audioUrl',t:'url'},{k:'category',t:'text'}]},
-    azkar:{col:'sout_azkar',label:'Azkar',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'},{k:'audioUrl',t:'url'}]},
-    rabbana:{col:'sout_rabbana',label:'Rabbana',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'}]},
-    durood:{col:'sout_durood',label:'Durood',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'}]},
-    hadith:{col:'sout_hadith',label:'Hadith',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'}]},
-    khutba:{col:'sout_khutba',label:'Khutba',fields:[{k:'title',t:'text'},{k:'description',t:'textarea'},{k:'audioUrl',t:'url'},{k:'pdfUrl',t:'url'}]},
-    bayaan:{col:'sout_bayaan',label:'Bayaan',fields:[{k:'title',t:'text'},{k:'description',t:'textarea'},{k:'audioUrl',t:'url'}]},
-    articles:{col:'sout_articles',label:'Articles',fields:[{k:'title',t:'text'},{k:'content',t:'textarea'},{k:'imageUrl',t:'url'}]},
-    quran_pdf:{col:'sout_quran_pdf',label:'Quran PDF',fields:[{k:'title',t:'text'},{k:'pdfUrl',t:'url'},{k:'lines',t:'number',def:15}]},
-    ramadan:{col:'sout_ramadan',label:'Ramadan',fields:[{k:'title',t:'text'},{k:'content',t:'textarea'}]},
-    videos:{col:'sout_videos',label:'Short Videos',fields:[{k:'title',t:'text'},{k:'youtubeId',t:'text'},{k:'thumbnailUrl',t:'url'},{k:'isShort',t:'bool',def:true}]},
-    affiliates:{col:'sout_affiliates',label:'Shop',fields:[{k:'title',t:'text'},{k:'price',t:'number'},{k:'imageUrl',t:'url'},{k:'linkUrl',t:'url'}]},
-    courses:{col:'sout_courses',label:'Courses',fields:[{k:'title',t:'text'},{k:'price',t:'number'},{k:'isFree',t:'bool'}]},
-    lessons:{col:'sout_lessons',label:'Lessons',fields:[{k:'courseId',t:'text'},{k:'title',t:'text'},{k:'youtubeId',t:'text'}]},
-    course_access:{col:'sout_course_access',label:'Course Access',special:'course'},
-    nikah:{col:'sout_nikah_profiles',label:'Nikah Queue',special:'nikah'},
-    moderation:{col:'sout_reports',label:'Moderation',special:'moderation'},
-    settings:{col:'sout_app_settings',label:'App Settings',fields:[{k:'defaultReciter',t:'text'}],fixedDoc:'main'},
-    sout_users:{col:'sout_users',label:'Users',readonly:true,fields:[{k:'name',t:'text'},{k:'email',t:'text'}]}
-  };
-  function soutFieldHtml(f, d) {
-    const val = f.k.split('.').reduce((o,k)=>o?.[k], d) ?? f.def ?? '';
-    if (f.t === 'bool') return `<label class="f"><input type="checkbox" name="${esc(f.k)}" ${val ? 'checked' : ''}> ${esc(f.k)}</label>`;
-    if (f.t === 'textarea') return fld(f.k, f.k, val, { area:true, rows:3, full:true });
-    if (f.t === 'number') return fld(f.k, f.k, val, { type:'number' });
-    if (f.t === 'url') return `<label class="f">${esc(f.k)}<input name="${esc(f.k)}" type="url" value="${esc(val)}"></label>`;
-    return fld(f.k, f.k, val, {});
-  }
-  async function saSout(sub) {
-    const schema = SOUT_SCHEMA[sub];
-    if (schema.special === 'nikah') {
-      const snap = await getDocs(Cp(P.sout,'sout_nikah_profiles'));
-      const pending = snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.isActive===false || p.status==='pending');
-      $('#sa-view').innerHTML = pending.length ? pending.map(p=>`<article class="card"><h3>${esc(p.name||p.id)}</h3><div class="muted">${esc(p.gender||'')} ${esc(p.age||'')} ${esc(p.location||'')}</div><div class="row" style="margin-top:8px"><button class="primary" data-na="${esc(p.id)}">Approve</button><button class="danger" data-nr="${esc(p.id)}">Reject</button></div></article>`).join('') : '<div class="empty">कोई pending नहीं</div>';
-      $('#sa-view').onclick = async e=>{ const b=e.target.closest('button'); if(!b)return; const id=b.dataset.na||b.dataset.nr; await updateDoc(Dp(P.sout,'sout_nikah_profiles',id),{isActive:!!b.dataset.na,status:b.dataset.na?'approved':'rejected',appId:SOUT_APP_ID}); toast('Done'); saSout('nikah'); };
-      return;
-    }
-    if (schema.special === 'course') {
-      $('#sa-view').innerHTML = `<div class="card"><h3>🔓 Course Unlock</h3><input id="cuEmail" placeholder="User Email"><input id="cuCourseId" placeholder="Course ID" style="margin-top:6px"><button id="cuBtn" class="primary" style="margin-top:8px">Unlock</button></div>`;
-      $('#cuBtn').onclick = async ()=>{ const snap=await getDocs(query(Cp(P.sout,'sout_users'),where('email','==',$('#cuEmail').value.trim().toLowerCase()))); if(snap.empty)return toast('User नहीं मिला',true); const uid=snap.docs[0].id, cid=$('#cuCourseId').value.trim(); await setDoc(Dp(P.sout,'sout_course_access',`${uid}_${cid}`),{uid,courseId:cid,appId:SOUT_APP_ID,isActive:true,updatedAt:serverTimestamp()},{merge:true}); toast('✅ Unlocked'); };
-      return;
-    }
-    const snap = await getDocs(Cp(P.sout, schema.col));
-    const docs = snap.docs.map(d=>({id:d.id,...d.data()}));
-    $('#sa-view').innerHTML = `<div class="bar"><button class="primary" id="saAdd">+ Add ${esc(schema.label)}</button><span class="muted">${docs.length} docs</span></div>` + (docs.length ? docs.map(d=>`<article class="card"><div class="row between"><h3>${esc(d.title||d.name||d.email||d.id)} <span class="pill ${d.isActive!==false?'on':'off'}">${d.isActive!==false?'Active':'Inactive'}</span></h3><div class="row">${schema.readonly?'':`<button data-se="${esc(d.id)}">Edit</button>`}<button data-st="${esc(d.id)}">${d.isActive!==false?'Off':'On'}</button><button class="danger" data-sd="${esc(d.id)}">Delete</button></div></div><div class="muted mono">${esc(d.appId||'')}</div></article>`).join('') : '<div class="empty">कोई document नहीं</div>');
-    $('#saAdd').onclick = () => {
-      openDlg(dlgForm('New ' + schema.label, schema.fields.map(f=>soutFieldHtml(f,{})).join('')), (dlg)=>{
-        $('#df',dlg).onsubmit = async e => {
-          e.preventDefault(); const data = { appId:SOUT_APP_ID, isActive:true, updatedAt:serverTimestamp() };
-          for (const f of schema.fields) { const el=e.target.elements[f.k]; if(!el)continue; let v=f.t==='bool'?el.checked:(f.t==='number'?Number(el.value)||0:el.value.trim()); if(f.k.includes('.')){const[a,b]=f.k.split('.');data[a]={...(data[a]||{}),[b]:v};}else data[f.k]=v; }
-          if (schema.fixedDoc) await setDoc(Dp(P.sout,schema.col,schema.fixedDoc),{...data,createdAt:serverTimestamp()},{merge:true});
-          else await addDoc(Cp(P.sout,schema.col),{...data,createdAt:serverTimestamp()});
-          closeDlg(); toast('Saved'); saSout(sub);
-        };
-      });
-    };
-    $('#sa-view').onclick = async e=>{
-      const b=e.target.closest('button'); if(!b)return;
-      const id=b.dataset.se||b.dataset.st||b.dataset.sd; const d=docs.find(x=>x.id===id); if(!d)return;
-      if(b.dataset.se){ openDlg(dlgForm('Edit ' + d.id, schema.fields.map(f=>soutFieldHtml(f,d)).join('')), (dlg)=>{ $('#df',dlg).onsubmit = async ev=>{ ev.preventDefault(); const data={appId:SOUT_APP_ID,updatedAt:serverTimestamp()}; for(const f of schema.fields){const el=ev.target.elements[f.k];if(!el)continue;let v=f.t==='bool'?el.checked:(f.t==='number'?Number(el.value)||0:el.value.trim());if(f.k.includes('.')){const[a,b2]=f.k.split('.');data[a]={...(data[a]||{}),[b2]:v};}else data[f.k]=v;} await updateDoc(Dp(P.sout,schema.col,d.id),data); closeDlg(); toast('Updated'); saSout(sub); }; }); }
-      if(b.dataset.st){ await updateDoc(Dp(P.sout,schema.col,id),{isActive:!(d.isActive!==false),appId:SOUT_APP_ID,updatedAt:serverTimestamp()}); saSout(sub); }
-      if(b.dataset.sd && confirm('Delete?')){ await deleteDoc(Dp(P.sout,schema.col,id)); toast('Deleted'); saSout(sub); }
-    };
-  }
-  async function saGeneric(p, colName) {
-    const snap = await getDocs(Cp(p, colName));
-    const docs = snap.docs.map(d=>({id:d.id,...d.data()}));
-    $('#sa-view').innerHTML = `<div class="bar"><button class="primary" id="gAdd">+ Add</button><span class="muted">${docs.length} docs</span></div>` + docs.map(d=>`<article class="card"><div class="row between"><h3 class="mono">${esc(d.title||d.id)}</h3><button class="danger" data-gd="${esc(d.id)}">Delete</button></div><pre>${esc(JSON.stringify(toJ(d),null,1).slice(0,200))}</pre></article>`).join('');
-    $('#gAdd').onclick = ()=>{ openDlg(dlgForm('New Document', `<label class="f full">JSON<textarea class="code" name="json">{\n  \n}</textarea></label>`), (dlg)=>{ $('#df',dlg).onsubmit=async e=>{ e.preventDefault(); const data=fromJ(JSON.parse(e.target.json.value||'{}')); await addDoc(Cp(p,colName),data); closeDlg(); toast('Added'); saRender(); }; }); };
-    $('#sa-view').onclick = async e=>{ const b=e.target.closest('[data-gd]'); if(!b)return; if(confirm('Delete?')){ await deleteDoc(Dp(p,colName,b.dataset.gd)); saRender(); } };
-  }
-
-  window.addEventListener('hashchange', () => {
-    if (!/^#(admin|sout|kaamcash|mewat|qalivo)/.test(location.hash)) return location.reload();
-    saRender();
-  });
-  $('#boot').hidden = true;
-  $('#sa-app').hidden = false;
-  if (!location.hash.startsWith('#/') && !location.hash.startsWith('#admin')) location.hash = '#/kaamcash/ads';
-  saRender();
-
-} else {
-    document.getElementById('sa-root').hidden = true;
-  document.getElementById('kc-root').hidden = false;
-
-  const CIRCLES = ["Andhra Pradesh","Assam","Bihar & Jharkhand","Chennai","Delhi NCR","Gujarat","Haryana","Himachal Pradesh","Jammu & Kashmir","Karnataka","Kerala","Kolkata","Madhya Pradesh & Chhattisgarh","Maharashtra","Mumbai","North East","Odisha","Punjab","Rajasthan","Tamil Nadu","UP East","UP West","West Bengal"];
-  const ERR = { LOGIN_REQUIRED:"कृपया लॉगिन करें", NO_PROFILE:"पहले प्रोफ़ाइल बनाएं", INACTIVE:"अकाउंट निष्क्रिय है", MAINTENANCE:"ऐप मेंटेनेंस में है", NOT_ACTIVATED:"सर्विस चालू नहीं है", DEVICE_BOUND:"डिवाइस दूसरे अकाउंट से जुड़ा है", DEVICE_MISMATCH:"डिवाइस मैच नहीं हुआ", ALREADY_CHECKED_IN:"आज चेक-इन हो चुका है", TASK_NOT_FOUND:"टास्क नहीं मिला", TASK_NOT_VERIFIED:"प्रूफ वेरिफाई होने का इंतज़ार करें", DAILY_LIMIT:"आज की लिमिट पूरी", PROOF_REQUIRED:"स्क्रीनशॉट/प्रूफ ज़रूरी है", PROOF_ALREADY_SUBMITTED:"प्रूफ पहले ही जमा है", RECHARGE_OFF:"रिचार्ज बंद है", PENDING_EXISTS:"एक रिक्वेस्ट पेंडिंग है", NOT_ENOUGH_COINS:"पर्याप्त कॉइन्स नहीं", AMOUNT_RANGE:"अमाउंट सीमा से बाहर", NOT_ALLOWED:"अनुमति नहीं है" };
-  const AUTH_ERR = { "auth/invalid-credential":"ईमेल या पासवर्ड गलत है", "auth/wrong-password":"पासवर्ड गलत है", "auth/user-not-found":"अकाउंट नहीं मिला", "auth/invalid-email":"ईमेल सही नहीं", "auth/email-already-in-use":"ईमेल पहले से रजिस्टर्ड — Login करें", "auth/weak-password":"पासवर्ड 6+ अक्षर का रखें", "auth/too-many-requests":"थोड़ी देर बाद कोशिश करें", "auth/network-request-failed":"इंटरनेट समस्या" };
-
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const fmtNum = n => Number(n || 0).toLocaleString("en-IN");
-  const istDay = (o=0) => new Date(Date.now()+5.5*3600000+o*86400000).toISOString().slice(0,10);
-  function toDate(v){ if(!v)return null; if(typeof v.toDate==="function")return v.toDate(); if(typeof v.seconds==="number")return new Date(v.seconds*1000); const d=new Date(v); return isNaN(d)?null:d; }
-  function dayOf(v){ if(!v)return ""; if(typeof v==="string"&&/^\d{4}-\d{2}-\d{2}/.test(v))return v.slice(0,10); const d=toDate(v); return d?new Date(d.getTime()+5.5*3600000).toISOString().slice(0,10):""; }
-  function fmtDate(v){ const d=toDate(v); if(!d)return ""; return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}); }
-  const ts = v => { const d=toDate(v); return d?d.getTime():0; };
-  const safeUrl = u => /^https?:\/\//i.test(u||"") ? u : "";
-  function getDeviceId(){ const ok=id=>typeof id==="string"&&id.length>=8&&id.length<=120&&!/[\s\/]/.test(id); try{ let id=localStorage.getItem("kc_deviceId"); if(ok(id))return id; id="kc_"+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,"0")).join(""); localStorage.setItem("kc_deviceId",id); return id; }catch{ return window.__kcDev||(window.__kcDev="kc_"+Math.random().toString(16).slice(2,18).padEnd(16,"0")); } }
-  const DEVICE_ID = getDeviceId();
-  function toast(msg, type="info", ms=3800){ const box=$("#toasts"); while(box.children.length>=3)box.firstChild.remove(); const el=document.createElement("div"); el.className="toast "+type; el.textContent=msg; box.appendChild(el); requestAnimationFrame(()=>el.classList.add("show")); setTimeout(()=>{el.classList.remove("show");setTimeout(()=>el.remove(),300);},ms); }
-  async function copyText(t){ try{ await navigator.clipboard.writeText(t); return true; }catch{ const ta=document.createElement("textarea"); ta.value=t; ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand("copy");}catch{} ta.remove(); return ok; } }
-  async function copyWithToast(t){ if(!t||t==="—")return; toast((await copyText(t))?"कोड कॉपी हो गया ✅":"कॉपी नहीं हुआ","success",2000); }
-  function confirmDialog(title,msg,okText="हाँ",danger=false){ return new Promise(res=>{ $("#dlgTitle").textContent=title; $("#dlgMsg").textContent=msg; const yes=$("#dlgYes"),no=$("#dlgNo"); yes.textContent=okText; yes.className="btn"+(danger?" danger":""); $("#dlg").hidden=false; const done=v=>{ $("#dlg").hidden=true; yes.onclick=no.onclick=null; res(v); }; yes.onclick=()=>done(true); no.onclick=()=>done(false); }); }
-  async function busy(btn,fn){ if(!btn||btn.classList.contains("loading"))return; btn.classList.add("loading"); btn.disabled=true; try{ return await fn(); }finally{ btn.classList.remove("loading"); btn.disabled=false; refreshButtons(); } }
-
-  const app = initializeApp(KCFG);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  let rtdb = null; try{ rtdb = getDatabase(app); }catch{}
-
-  const Ads = {
-    cfg:null, currentScreen:'home', actionCount:0, lastInter:0,
-    start(){ try{ onSnapshot(doc(db,'adminConfig','ads_config'), snap=>{ this.cfg=snap.exists()?snap.data():null; this.refresh(); }); }catch{} },
-    setScreen(n){ this.currentScreen=n; this.refresh(); },
-    refresh(){
-      const c=this.cfg, bottom=$('#adBottom'), top=$('#adTop'); if(!bottom||!top)return;
-      bottom.style.display='none'; top.style.display='none';
-      if(!c||c.enabled!==true){ if(window.AndroidAds?.hideBanner) window.AndroidAds.hideBanner(); return; }
-      const rule=(c.screenRules&&c.screenRules[this.currentScreen])||{};
-      const banOk=c.banner?.enabled&&rule.banner&&c.banner?.screens?.[this.currentScreen];
-      if(banOk){ const t=(c.banner.position==='top')?top:bottom; t.style.display='block'; t.innerHTML=`<div>📢 Ad Space (Banner · ${esc(c.banner.position||'bottom')})</div>`; if(window.AndroidAds?.showBanner) window.AndroidAds.showBanner(c.banner.position||'bottom',c.banner.adUnitId||'',c.testMode!==false?1:0); }
-      else if(window.AndroidAds?.hideBanner) window.AndroidAds.hideBanner();
-    },
-    maybeInterstitial(){ const c=this.cfg; if(!c||c.enabled!==true||!c.interstitial?.enabled)return; const rule=(c.screenRules&&c.screenRules[this.currentScreen])||{}; if(!rule.interstitial)return; this.actionCount++; if(this.actionCount<(c.interstitial.showAfterActions||3))return; if(Date.now()-this.lastInter<(c.interstitial.cooldownSeconds||120)*1000)return; this.actionCount=0; this.lastInter=Date.now(); if(window.AndroidAds?.showInterstitial) window.AndroidAds.showInterstitial(c.interstitial.adUnitId||'',c.testMode!==false?1:0); }
-  };
-  Ads.start();
-
-  class ApiError extends Error{ constructor(code,msg){super(msg);this.code=code;} }
-  const cold = { n:0,t0:0,timer:null,tick:null, begin(){ if(++this.n!==1)return; this.t0=Date.now(); this.timer=setTimeout(()=>{ $('#cold').hidden=false; this.tick=setInterval(()=>{ $('#coldSec').textContent=Math.floor((Date.now()-this.t0)/1000); },500); },2500); }, end(){ this.n=Math.max(0,this.n-1); if(this.n)return; clearTimeout(this.timer);clearInterval(this.tick); $('#cold').hidden=true; } };
-  async function api(name, body={}){ if(!auth.currentUser)throw new ApiError("LOGIN_REQUIRED",ERR.LOGIN_REQUIRED); cold.begin(); try{ for(let attempt=0;attempt<2;attempt++){ const token=await auth.currentUser.getIdToken(attempt>0); const ctrl=new AbortController(); const to=setTimeout(()=>ctrl.abort(),90000); let res; try{ res=await fetch(`${API_BASE}/api/${name}`,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify(body),signal:ctrl.signal}); }catch(e){ throw new ApiError("NETWORK",e.name==="AbortError"?"सर्वर जवाब नहीं दे रहा":"नेटवर्क समस्या"); }finally{clearTimeout(to);} let data=null;try{data=await res.json();}catch{} if(res.ok)return data??{}; if(res.status===401&&attempt===0)continue; const code=data&&data.error; if([502,503,504].includes(res.status)&&!ERR[code])throw new ApiError("SERVER_WAKING","सर्वर चालू हो रहा है, 20 सेकंड बाद फिर कोशिश करें"); throw new ApiError(code||"HTTP_"+res.status,ERR[code]||data?.message||`कुछ गलत (${code||res.status})`); } }finally{cold.end();} }
-
-  const S = { authReady:false,user:null,profile:null,profileLoaded:false,justCreated:null,cfg:{},rtdbMaint:false,tasks:[],tasksLoaded:false,recharges:[],rechargesLoaded:false,ledger:[],ledgerLoaded:false,unsubs:[],proofUnsub:null,tab:"home",optCheckin:"",regTried:false };
-  function stopSession(){ S.unsubs.forEach(u=>{try{u();}catch{}}); S.unsubs=[]; closeSheetNow(); Object.assign(S,{profile:null,profileLoaded:false,justCreated:null,cfg:{},rtdbMaint:false,tasks:[],tasksLoaded:false,recharges:[],rechargesLoaded:false,ledger:[],ledgerLoaded:false,optCheckin:"",regTried:false}); }
-  function listenOwn(colName,key,loadedKey,max,render,uid){ let unsub=()=>{},stopped=false; const sub=ordered=>{ const q=ordered?query(collection(db,colName),where("userId","==",uid),orderBy("createdAt","desc"),limit(max)):query(collection(db,colName),where("userId","==",uid)); unsub=onSnapshot(q,snap=>{ let arr=snap.docs.map(d=>({id:d.id,...d.data()})); if(!ordered)arr=arr.sort((a,b)=>ts(b.createdAt)-ts(a.createdAt)).slice(0,max); S[key]=arr;S[loadedKey]=true;render(); },err=>{ if(ordered&&!stopped)sub(false); else{S[loadedKey]=true;render();} }); }; sub(true); return ()=>{stopped=true;unsub();}; }
-  function startSession(user){ const uid=user.uid; S.unsubs.push(onSnapshot(doc(db,"users",uid),snap=>{ S.profile=snap.exists()?snap.data():null; S.profileLoaded=true; if(S.profile&&!S.profile.deviceId&&!S.regTried){ S.regTried=true; api("registerDevice",{deviceId:DEVICE_ID}).catch(()=>{}); } route(); renderAll(); },()=>{S.profileLoaded=true;route();})); S.unsubs.push(onSnapshot(doc(db,"adminConfig","general"),snap=>{S.cfg=snap.exists()?snap.data():{};renderAll();})); S.unsubs.push(onSnapshot(query(collection(db,"tasks"),where("status","==","active")),snap=>{S.tasks=snap.docs.map(d=>({id:d.id,...d.data()}));S.tasksLoaded=true;renderTasks();},()=>{S.tasksLoaded=true;renderTasks();})); if(rtdb){ try{ S.unsubs.push(onValue(ref(rtdb,"appConfig/maintenance"),snap=>{ const v=snap.val(); S.rtdbMaint=v===true||v==="true"||(v&&typeof v==="object"&&v.enabled===true); renderBanners(); })); }catch{} } S.unsubs.push(listenOwn("rechargeRequests","recharges","rechargesLoaded",30,renderRechargeList,uid)); S.unsubs.push(listenOwn("coinLedger","ledger","ledgerLoaded",30,renderLedger,uid)); }
-
-  function show(id){ ["splash","auth","init","app"].forEach(n=>{ $("#screen-"+n).hidden=n!==id; }); }
-  function route(){ if(!S.authReady)return show("splash"); if(!S.user)return show("auth"); if(!S.profileLoaded)return show("splash"); if(S.justCreated){ $("#initForm").hidden=true;$("#initDone").hidden=false;$("#initCode").textContent=S.justCreated; return show("init"); } if(!S.profile){ $("#initForm").hidden=false;$("#initDone").hidden=true; return show("init"); } show("app"); }
-  function setTab(name){ S.tab=name; $$(".tab").forEach(t=>{ t.hidden=t.id!=="tab-"+name; }); $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name)); Ads.setScreen(name); window.scrollTo(0,0); }
-  $("#nav").addEventListener("click",e=>{ const b=e.target.closest("button[data-tab]"); if(b)setTab(b.dataset.tab); });
-
-  const rewardVal = r => typeof r==="object"&&r ? (r.coins??r.reward??r.amount??0) : Number(r)||0;
-  const checkedToday = () => dayOf(S.profile?.lastCheckin)===istDay() || S.optCheckin===istDay();
-  function effStreak(){ const p=S.profile||{}, last=dayOf(p.lastCheckin); if(S.optCheckin===istDay()&&last!==istDay())return (Number(p.checkinStreak)||0)+1; return (last===istDay()||last===istDay(-1))?Number(p.checkinStreak)||0:0; }
-  function renderAll(){ if(!S.profile)return; renderTop();renderHome();renderBanners();renderRecharge();renderProfile();renderTasks();refreshButtons(); }
-  function renderTop(){ $("#topCoins").textContent=fmtNum(S.profile.coins); }
-  function renderHome(){ const p=S.profile, rewards=Array.isArray(S.cfg.checkinRewards)?S.cfg.checkinRewards.map(rewardVal):[]; $("#hName").textContent=p.name||"दोस्त"; $("#hCoins").textContent=fmtNum(p.coins); $("#hStreak").textContent=effStreak(); $("#hEarned").textContent=fmtNum(p.totalEarned); $("#hRef").textContent=p.referralCode||"—"; const bonus=S.cfg.referralBonus; $("#refInfo").textContent=bonus?`रेफरल बोनस: ${fmtNum(bonus)} कॉइन्स`:"अपना कोड शेयर करें"; $("#refShare").hidden=!navigator.share; const strip=$("#ciStrip"),today=checkedToday(),len=rewards.length,st=effStreak(); if(len){ const done=today?((st-1)%len)+1:(st%len); strip.hidden=false; strip.innerHTML=rewards.map((r,i)=>`<div class="day ${i<done?"done":""} ${(!today&&i===done)?"next":""}">Day ${i+1}<b>${i<done?"✓":"+"+esc(r)}</b></div>`).join(""); strip.style.gridTemplateColumns=`repeat(${Math.min(len,7)},1fr)`; const nextR=rewards[today?done%len:done]; $("#checkinBtn").textContent=today?"✅ आज चेक-इन हो गया":`Check-in करें (+${nextR})`; $("#ciInfo").textContent=today?"कल फिर आएं":""; } else { strip.hidden=true; $("#checkinBtn").textContent=today?"✅ चेक-इन हो गया":"Check-in करें"; } }
-  function renderBanners(){ const c=S.cfg,p=S.profile||{},out=[]; if(S.rtdbMaint||c.maintenanceMode===true||c.appStatus==="maintenance")out.push(`<div class="note warn">🛠️ ऐप मेंटेनेंस में है</div>`); if(["inactive","blocked","banned","suspended","disabled"].includes(String(p.status||"").toLowerCase()))out.push(`<div class="note bad">⛔ ${esc(ERR.INACTIVE)}</div>`); if(p.deviceId&&p.deviceId!==DEVICE_ID)out.push(`<div class="note warn">📵 ${esc(ERR.DEVICE_MISMATCH)}</div>`); $("#banners").innerHTML=out.join(""); }
-  const taskBadge = t => !t.taskType?"" : t.taskType==="app_testing"?`<span class="badge">App Testing</span>`:`<span class="badge g">${esc(String(t.taskType).replace(/_/g," "))}</span>`;
-  function renderTasks(){ const box=$("#taskList"); if(!S.tasksLoaded){box.innerHTML=`<div class="skel"></div>`;return;} if(!S.tasks.length){box.innerHTML=`<div class="empty">कोई टास्क नहीं</div>`;return;} box.innerHTML=S.tasks.map(t=>`<button class="task" data-id="${esc(t.id)}"><div class="row sb">${taskBadge(t)||"<span></span>"}<span class="reward"><span class="coin">K</span>+${fmtNum(t.rewardCoins)}</span></div><h4>${esc(t.title)}</h4>${t.description?`<p>${esc(t.description)}</p>`:""}<div class="meta">${t.dailyLimit?`<span class="badge amber">लिमिट: ${esc(t.dailyLimit)}</span>`:""}${t.requiresProof?`<span class="badge">📸 प्रूफ</span>`:""}</div></button>`).join(""); }
-  $("#taskList").addEventListener("click",e=>{const b=e.target.closest(".task");if(b)openTask(b.dataset.id);});
-
-  $("#rCircle").insertAdjacentHTML("beforeend",CIRCLES.map(c=>`<option>${esc(c)}</option>`).join(""));
-  const rechargeNum = ()=>({c:Number(S.cfg.coinsPerRupee)||0,min:Number(S.cfg.minimumRecharge)||0,max:Number(S.cfg.maximumRecharge)||0});
-  function renderRecharge(){ const {c,min,max}=rechargeNum(); $("#rBal").textContent=fmtNum(S.profile?.coins); $("#rRate").textContent=c?`₹1 = ${c} कॉइन`:"—"; $("#rRange").textContent=(min||max)?`(₹${min||1}–₹${max||"∞"})`:""; $("#rOff").hidden=S.cfg.rechargeEnabled!==false; updateRechargeCalc(); }
-  function updateRechargeCalc(){ const {c}=rechargeNum(),amt=Number($("#rAmount").value)||0,need=+(amt*c).toFixed(2),bal=Number(S.profile?.coins)||0; const el=$("#rCalc"); el.className="note "+(amt&&need>bal?"bad":"info"); el.innerHTML=`कॉइन्स चाहिए: <b>${fmtNum(need)}</b>`+(amt&&need>bal?` — कम हैं ${fmtNum(need-bal)}`:""); }
-  $("#rAmount").addEventListener("input",updateRechargeCalc);
-  $("#rMobile").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,10);});
-  $("#rechargeForm").addEventListener("submit",async e=>{ e.preventDefault(); const mobile=$("#rMobile").value.trim(),operator=$("#rOperator").value,circle=$("#rCircle").value,amount=Number($("#rAmount").value),{c,min,max}=rechargeNum(); if(!/^[6-9]\d{9}$/.test(mobile))return toast("सही नंबर डालें","error"); if(!operator)return toast("Operator चुनें","error"); if(!circle)return toast("Circle चुनें","error"); if(!Number.isInteger(amount)||amount<=0||(min&&amount<min)||(max&&amount>max))return toast(ERR.AMOUNT_RANGE,"error"); const need=+(amount*c).toFixed(2); if(need>(Number(S.profile.coins)||0))return toast(ERR.NOT_ENOUGH_COINS,"error"); if(!(await confirmDialog("रिचार्ज भेजें?",`${mobile} — ₹${amount}`,"भेजें")))return; await busy($("#rechargeBtn"),async()=>{ try{ const r=await api("requestRecharge",{mobileNumber:mobile,operator,circle,amount}); toast(`✅ भेज दी — ${fmtNum(r.coinsUsed??need)} कॉइन्स`,"success"); $("#rAmount").value="";updateRechargeCalc();Ads.maybeInterstitial(); }catch(err){toast(err.message,"error");} }); });
-  const ST={pending:"पेंडिंग",processing:"प्रोसेसिंग",success:"सफल",rejected:"रिजेक्ट"};
-  function renderRechargeList(){ const el=$("#rechargeList"); if(!S.rechargesLoaded)return void(el.innerHTML=`<div class="skel" style="height:60px"></div>`); if(!S.recharges.length)return void(el.innerHTML=`<div class="empty">कोई रिक्वेस्ट नहीं</div>`); el.innerHTML=S.recharges.map(r=>{ const s=String(r.status||"pending").toLowerCase(); return `<div class="li"><div><b>${esc(r.mobileNumber)}</b> · ${esc(r.operator)}<small>${esc(fmtDate(r.createdAt))}</small></div><div class="right"><b>₹${esc(r.amount)}</b><br><span class="st ${ST[s]?s:"pending"}">${ST[s]||s}</span></div></div>`; }).join(""); }
-  function renderProfile(){ const p=S.profile; if(!p)return; $("#pName").textContent=p.name||"—"; $("#pEmail").textContent=p.email||S.user?.email||""; $("#pRef").textContent=p.referralCode||"—"; $("#pEarned").textContent=fmtNum(p.totalEarned); $("#pSpent").textContent=fmtNum(p.totalSpent); $("#pTasks").textContent=fmtNum(p.tasksCompleted); $("#pStreak").textContent=effStreak(); $("#pDev").textContent=DEVICE_ID+(p.deviceId?(p.deviceId===DEVICE_ID?" ✓":" ✗"):""); }
-  function renderLedger(){ const el=$("#ledgerList"); if(!S.ledgerLoaded)return void(el.innerHTML=`<div class="skel" style="height:60px"></div>`); if(!S.ledger.length)return void(el.innerHTML=`<div class="empty">कोई हिस्ट्री नहीं</div>`); el.innerHTML=S.ledger.map(x=>{ const n=Number(x.amount??x.coins??0),debit=n<0||/debit|spen[dt]|recharge/i.test(x.type||""); return `<div class="li"><div><b>${esc(x.note||x.description||x.type||"")}</b><small>${esc(fmtDate(x.createdAt))}</small></div><span class="amt ${debit?"minus":"plus"}">${debit?"−":"+"}${fmtNum(Math.abs(n))}</span></div>`; }).join(""); }
-  function refreshButtons(){ const cb=$("#checkinBtn"),rb=$("#rechargeBtn"); if(cb&&!cb.classList.contains("loading"))cb.disabled=!S.profile||checkedToday(); if(rb&&!rb.classList.contains("loading"))rb.disabled=S.cfg.rechargeEnabled===false; }
-
-  let authMode="login";
-  $("#authTabs").addEventListener("click",e=>{const b=e.target.closest("button[data-mode]");if(!b)return;authMode=b.dataset.mode;$$("#authTabs button").forEach(x=>x.classList.toggle("on",x===b));$("#authSubmit").textContent=authMode==="login"?"Login करें":"अकाउंट बनाएं";$("#forgotBtn").hidden=authMode!=="login";});
-  const authMsg = e => AUTH_ERR[e?.code] || ("लॉगिन समस्या: "+(e?.code||e?.message||""));
-  $("#authForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("#email").value.trim(),pw=$("#password").value;if(!email||!pw)return toast("ईमेल और पासवर्ड डालें","error");await busy($("#authSubmit"),async()=>{try{if(authMode==="login")await signInWithEmailAndPassword(auth,email,pw);else await createUserWithEmailAndPassword(auth,email,pw);}catch(err){toast(authMsg(err),"error");}});});
-  $("#forgotBtn").addEventListener("click",async()=>{const email=$("#email").value.trim();if(!email)return toast("ईमेल डालें","error");try{await sendPasswordResetEmail(auth,email);toast("रीसेट ईमेल भेजा 📧","success");}catch(err){toast(authMsg(err),"error");}});
-  const logout = ()=>signOut(auth).catch(e=>toast(authMsg(e),"error"));
-  $("#logoutBtn").addEventListener("click",logout); $("#initLogout").addEventListener("click",logout);
-  $("#initFormEl").addEventListener("submit",async e=>{e.preventDefault();const name=$("#initName").value.trim(),rc=$("#initRef").value.trim().toUpperCase();if(name.length<2)return toast("नाम डालें","error");await busy($("#initBtn"),async()=>{try{const body={name,deviceId:DEVICE_ID,language:"hi"};if(rc)body.referralCode=rc;const r=await api("initProfile",body);S.justCreated=r.referralCode||S.profile?.referralCode||"—";route();}catch(err){toast(err.message,"error");}});});
-  $("#initCopy").addEventListener("click",()=>copyWithToast($("#initCode").textContent));
-  $("#initGo").addEventListener("click",()=>{S.justCreated=null;route();renderAll();setTab("home");});
-  $("#checkinBtn").addEventListener("click",()=>busy($("#checkinBtn"),async()=>{try{const r=await api("dailyCheckin",{});S.optCheckin=istDay();renderHome();toast(`🎉 +${r.coins} कॉइन्स! स्ट्रीक: ${r.streak}`,"success");Ads.maybeInterstitial();}catch(err){if(err.code==="ALREADY_CHECKED_IN"){S.optCheckin=istDay();renderHome();}toast(err.message,"error");}}));
-  $("#refCopy").addEventListener("click",()=>copyWithToast($("#hRef").textContent));
-  $("#pCopy").addEventListener("click",()=>copyWithToast($("#pRef").textContent));
-  $("#refShare").addEventListener("click",()=>{const code=S.profile?.referralCode;if(!code)return;navigator.share?.({title:"KaamCash",text:`KaamCash पर काम करें! रेफरल कोड: ${code}`}).catch(()=>{});});
-  $("#devResetBtn").addEventListener("click",async()=>{if(!(await confirmDialog("Device Reset?","रिसेट रिक्वेस्ट भेजी जाएगी।","भेजें")))return;await busy($("#devResetBtn"),async()=>{try{await api("requestDeviceReset",{deviceId:DEVICE_ID});toast("✅ भेज दी","success");}catch(err){toast(err.message,"error");}});});
-  $("#delBtn").addEventListener("click",async()=>{if(!(await confirmDialog("अकाउंट डिलीट?","डिलीशन रिक्वेस्ट भेजी जाएगी।","हाँ",true)))return;await busy($("#delBtn"),async()=>{try{await api("requestAccountDeletion",{});toast("✅ भेज दी","success");}catch(err){toast(err.message,"error");}});});
-
-  let sheetOpen=false;
-  function openSheet(html){ $("#sheetBody").innerHTML=html; $("#sheet").hidden=false; document.body.classList.add("noscroll"); if(!sheetOpen){try{history.pushState({kcSheet:1},"");}catch{}} sheetOpen=true; }
-  function closeSheetNow(){ if(S.proofUnsub){try{S.proofUnsub();}catch{}S.proofUnsub=null;} $("#sheet").hidden=true;$("#sheetBody").innerHTML="";document.body.classList.remove("noscroll");sheetOpen=false; }
-  function closeSheet(){ if(sheetOpen&&history.state?.kcSheet)history.back();else closeSheetNow(); }
-  window.addEventListener("popstate",()=>{if(sheetOpen)closeSheetNow();});
-  $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet();});
-
-  function compressImage(file,maxW=800,q=0.7){ return new Promise((res,rej)=>{ const url=URL.createObjectURL(file),img=new Image(); img.onload=()=>{ URL.revokeObjectURL(url); const k=Math.min(1,maxW/img.naturalWidth),w=Math.round(img.naturalWidth*k),h=Math.round(img.naturalHeight*k),c=document.createElement("canvas"); c.width=w;c.height=h; const x=c.getContext("2d"); x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h); res(c.toDataURL("image/jpeg",q)); }; img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("IMG"));}; img.src=url; }); }
-  function openTask(id){
-    const t=S.tasks.find(x=>x.id===id); if(!t||!S.user)return;
-    const needsProof=!!t.requiresProof, url=safeUrl(t.playStoreUrl), uid=S.user.uid; let proofImg=null;
-    openSheet(`<div class="row sb"><h3>${esc(t.title)}</h3><button class="xbtn" id="sClose">✕</button></div>
-      <div class="meta">${taskBadge(t)}<span class="reward"><span class="coin">K</span>+${fmtNum(t.rewardCoins)}</span></div>
-      ${t.description?`<p class="mut">${esc(t.description)}</p>`:""}
-      ${t.instructions?`<div class="instr">${esc(t.instructions)}</div>`:""}
-      ${url?`<a class="btn ghost" href="${esc(url)}" target="_blank">▶ Play Store</a>`:""}
-      ${needsProof?`<div id="pmsg" class="note" hidden></div><div id="pform" class="stack" hidden><label class="filebtn" for="pfile"><span id="pfileLbl">📷 स्क्रीनशॉट चुनें</span><input id="pfile" type="file" accept="image/*"></label><img id="ppreview" class="preview" hidden><textarea id="ptext" class="input" placeholder="नोट (optional)"></textarea><button id="psubmit" class="btn amber">प्रूफ जमा करें</button></div><div id="claimWrap" hidden><button id="claimBtn" class="btn">🎁 Claim Reward</button></div>`:`<button id="claimBtn" class="btn" style="margin-top:10px">🎁 Claim Reward</button>`}`);
-    $("#sClose").onclick=closeSheet;
-    $("#claimBtn").onclick=()=>busy($("#claimBtn"),async()=>{try{const r=await api("completeTask",{taskId:t.id});toast(`🎉 +${r.coins??t.rewardCoins} कॉइन्स!`,"success");Ads.maybeInterstitial();if(!needsProof)closeSheet();}catch(err){toast(err.message,"error");}});
-    if(!needsProof)return;
-    const setState=(st)=>{ const msg=$("#pmsg"),form=$("#pform"),claim=$("#claimWrap"); if(!msg)return; msg.hidden=form.hidden=claim.hidden=true; const note=(cls,txt)=>{msg.className="note "+cls;msg.textContent=txt;msg.hidden=false;}; if(st==="pending")note("warn","⏳ Verification Pending"); else if(st==="verified"){note("ok","✅ Verified! अब क्लेम करें");claim.hidden=false;} else if(st==="used")note("ok","🎉 आज पूरा हो गया"); else{ if(st==="rejected")note("bad","❌ Reject — दोबारा भेजें"); form.hidden=false; } };
-    setState("none");
-    S.proofUnsub=onSnapshot(doc(db,"taskProofs",`${uid}_${t.id}_${istDay()}`),snap=>snap.exists()?setState(String(snap.data().status||"pending").toLowerCase()):setState("none"),()=>setState("none"));
-    $("#pfile").addEventListener("change",async()=>{const f=$("#pfile").files[0];if(!f)return;try{proofImg=await compressImage(f);const pv=$("#ppreview");pv.src=proofImg;pv.hidden=false;$("#pfileLbl").textContent="🔄 फोटो बदलें";}catch{toast("फोटो error","error");}});
-    $("#psubmit").onclick=()=>busy($("#psubmit"),async()=>{const text=$("#ptext").value.trim();if(!proofImg&&!text)return toast(ERR.PROOF_REQUIRED,"error");try{const body={taskId:t.id};if(text)body.proofText=text;if(proofImg)body.screenshotBase64=proofImg;await api("submitTaskProof",body);toast("✅ जमा हो गया","success");setState("pending");Ads.maybeInterstitial();}catch(err){if(err.code==="PROOF_ALREADY_SUBMITTED")setState("pending");toast(err.message,"error");}});
-  }
-
-  onAuthStateChanged(auth,user=>{ stopSession(); S.user=user; S.authReady=true; if(user)startSession(user); else $("#password").value=""; route(); });
-  setTab("home");
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
+const msOf = (v) => v?.toMillis ? v.toMillis() : (typeof v === 'number' ? v : null);
+const fmt = n => Number(n || 0).toLocaleString('en-IN');
+const errText = e => (e && e.code ? e.code + ': ' : '') + ((e && e.message) || String(e));
+function toast(msg, bad) {
+  const t = document.createElement('div'); t.className = 'sa-toast' + (bad ? ' bad' : ''); t.textContent = msg;
+  $('#sa-toasts').append(t); setTimeout(() => t.remove(), bad ? 8000 : 3200);
 }
+const fail = (e, w) => { console.error(e); toast((w ? w + ': ' : '') + errText(e), true); };
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+  toast('Copied');
+}
+function openDlg(html, ready) { const d = $('#sa-dlg'); d.innerHTML = html; if (!d.open) d.showModal(); if (ready) ready(d); }
+const closeDlg = () => { const d = $('#sa-dlg'); if (d.open) d.close(); };
+const fld = (name, label, val, o = {}) => {
+  const base = `name="${name}" ${o.req ? 'required' : ''} ${o.ro ? 'readonly' : ''} ${o.ph ? `placeholder="${esc(o.ph)}"` : ''}`;
+  let inner;
+  if (o.opts) inner = `<select ${base}>${o.opts.map(([v,l]) => `<option value="${esc(v)}" ${v === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  else if (o.area) inner = `<textarea ${base} rows="${o.rows || 4}">${esc(val)}</textarea>`;
+  else inner = `<input ${base} type="${o.type || 'text'}" value="${esc(val)}" autocomplete="off">`;
+  return `<label class="f ${o.full ? 'full' : ''}">${esc(label)}${inner}${o.hint ? `<span class="hint">${esc(o.hint)}</span>` : ''}</label>`;
+};
+const formData = (form) => Object.fromEntries([...new FormData(form).entries()].map(([k,v]) => [k, typeof v === 'string' ? v.trim() : v]));
+const dlgForm = (title, fields, saveLabel = 'Save') => `<form id="df"><h2>${esc(title)}</h2><div class="form">${fields}</div>
+  <div class="row" style="margin-top:14px"><button class="primary" type="submit">${esc(saveLabel)}</button><button type="button" data-close>Cancel</button></div></form>`;
+function toJ(v){ if(v&&typeof v.toMillis==='function')return{__timestamp:new Date(v.toMillis()).toISOString()}; if(Array.isArray(v))return v.map(toJ); if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,toJ(x)])); return v; }
+function fromJ(v){ if(Array.isArray(v))return v.map(fromJ); if(v&&typeof v==='object'){ if(typeof v.__timestamp==='string'&&Object.keys(v).length===1)return Timestamp.fromDate(new Date(v.__timestamp)); return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fromJ(x)])); } return v; }
+
+const P = {
+  kaamcash: { name:'kaamcash', label:'KaamCash', ownerUid:'T9Zn5PudwUZlDoVzVmoIlMTJ6zC2', cfg:{ ...KCFG } },
+  sout: { name:'sout', label:'Sout Al Haq USA', ownerUid:'DX6ND8Z13bPQ0hh9FUU9DWCIcuP2',
+    cfg: { apiKey:"AIzaSyBdWXB1m5x1eEX4o1lqG_x35NDwzjbhr9E", authDomain:"sout-al-haq.firebaseapp.com", databaseURL:"https://sout-al-haq-default-rtdb.firebaseio.com", projectId:"sout-al-haq", storageBucket:"sout-al-haq.firebasestorage.app", messagingSenderId:"284709254950", appId:"1:284709254950:web:e1704ed1f5e714ba5bb3e7" } },
+  mewat: { name:'mewat', label:'Mewat Connect', ownerUid:'khCUfdItxCgpAxQZiy2wu2ryMgG2',
+    cfg: { apiKey:'AIzaSyB6qjtZkTSZNnx2an59FXLq13sCHrYPH8w', authDomain:'mewat-connect-community.firebaseapp.com', projectId:'mewat-connect-community', storageBucket:'mewat-connect-community.firebasestorage.app', messagingSenderId:'46913709556', appId:'1:46913709556:web:e0a57f568276b9104245a1', measurementId:'G-0XNNWZL0Z6' } },
+  qalivo: { name:'qalivo', label:'QALIVO', ownerUid:'',
+    cfg: { apiKey:'AIzaSyDnuSF7f4mYd3YAQ6D08pALsZFzEyGoO2o', authDomain:'qalivo-audio.firebaseapp.com', databaseURL:'https://qalivo-audio-default-rtdb.firebaseio.com', projectId:'qalivo-audio', storageBucket:'qalivo-audio.firebasestorage.app', messagingSenderId:'56097966339', appId:'1:56097966339:web:33e12240c44d7504fa4136', measurementId:'G-MKP893XJ6R' } }
+};
+
+const SOUT_APP_ID = 'sout_al_haq_usa';
+const SUBS = {
+  kaamcash: [['proofs','Proofs'],['recharges','Recharges'],['tasks','Tasks'],['users','Users'],['config','Config'],['ads','Ads Control']],
+  sout: [['banners','Banners'],['duas','Duas'],['azkar','Azkar'],['rabbana','Rabbana'],['durood','Durood'],['hadith','Hadith'],['khutba','Khutba'],['bayaan','Bayaan'],['articles','Articles'],['quran_pdf','Quran PDF'],['ramadan','Ramadan'],['videos','Short Videos'],['affiliates','Shop'],['courses','Courses'],['lessons','Lessons'],['course_access','Course Access'],['nikah','Nikah Queue'],['moderation','Interests/Reports'],['settings','App Settings'],['sout_users','Users']],
+  mewat: [['posts','Posts'],['apps','Apps'],['appFields','App Fields']],
+  qalivo: [['tracks','Tracks'],['categories','Categories'],['config','Config']]
+};
+
+for (const p of Object.values(P)) {
+  try {
+    p.app = initializeApp(p.cfg, p.name);
+    p.auth = getAuth(p.app); p.db = getFirestore(p.app);
+    p.user = null; p.admin = null; p.state = 'loading'; p.fail = null;
+    onAuthStateChanged(p.auth, u => {
+      p.user = u || null; p.admin = null; p.fail = null; p.state = u ? 'checking' : 'signedout';
+      if (u) checkAdmin(p); else renderIfCurrent(p);
+    });
+  } catch (e) { p.state='failed'; p.fail=['Init fail', errText(e)]; }
+}
+const Dp = (p, ...seg) => doc(p.db, ...seg);
+const Cp = (p, ...seg) => collection(p.db, ...seg);
+
+const route = () => {
+  const h = location.hash.replace('#admin', '#/kaamcash');
+  const [, app, sub] = h.split('/');
+  const a = ['kaamcash','sout','mewat','qalivo'].includes(app) ? app : 'kaamcash';
+  const list = SUBS[a];
+  return [a, (list.find(s => s[0] === sub) || list[0])[0]];
+};
+const curProject = () => P[route()[0]];
+const renderIfCurrent = p => { if (curProject() === p) saRender(); else renderHeader(); };
+
+async function checkAdmin(p) {
+  const u = p.user;
+  try {
+    const ref = Dp(p, 'central_admins', u.uid);
+    let s = await withTimeout(getDoc(ref), 15000, `${p.cfg.projectId}: timeout`);
+    if (!s.exists() && p.ownerUid && u.uid === p.ownerUid) {
+      try { await setDoc(ref, { role:'superadmin', active:true, email:u.email||'', createdAt:Date.now() }); s = await getDoc(ref); } catch {}
+    }
+    if (p.user !== u) return;
+    if (!s.exists()) { p.state='failed'; p.fail=['Admin doc missing', `[${p.cfg.projectId}] central_admins/${u.uid}`]; }
+    else if (s.data().active === false) { p.state='failed'; p.fail=['Admin inactive', `${p.cfg.projectId} active=false`]; }
+    else { p.admin = s.data(); p.state='ready'; }
+  } catch (e) { p.state='failed'; p.fail=['Admin check fail', errText(e)]; }
+  renderIfCurrent(p);
+}
+function renderHeader() {
+  const cp = curProject();
+  $('#who').innerHTML = Object.values(P).map(p => `<span><span class="dot ${p.state==='ready'?'ok':''}"></span>${esc(p.label)}: ${esc(p.user ? p.user.email || p.user.uid : 'sign in')}</span>`).join(' &nbsp; ');
+  const so = $('#signout'); so.hidden = !cp.user; so.textContent = 'Sign out · ' + cp.label; so.onclick = () => signOut(cp.auth);
+}
+function sessionView(p) {
+  const v = $('#sa-view');
+  if (p.state === 'loading' || p.state === 'checking') return void (v.innerHTML = `<div class="empty">${esc(p.label)} check…</div>`);
+  if (p.state === 'signedout') {
+    v.innerHTML = `<div class="card center"><h1>${esc(p.label)} — Sign in</h1>
+      <div class="muted" style="font-size:12px">Project: ${esc(p.cfg.projectId)}</div>
+      <p class="err" id="lerr"></p>
+      <label class="f">Email<input name="email" id="lgEmail" type="email" value="alhaqapp.official@gmail.com"></label>
+      <label class="f" style="margin-top:8px">Password<input name="password" id="lgPass" type="password"></label>
+      <button class="primary" id="lgBtn" style="margin-top:10px;width:100%">Sign in</button></div>`;
+    const doL = async () => {
+      const btn=$('#lgBtn'); btn.disabled=true; $('#lerr').textContent='';
+      try { await signInWithEmailAndPassword(p.auth, $('#lgEmail').value.trim(), $('#lgPass').value); }
+      catch (e) { $('#lerr').textContent = errText(e); btn.disabled=false; }
+    };
+    $('#lgBtn').onclick = doL;
+    $('#lgPass').onkeydown = e => { if (e.key==='Enter') doL(); };
+    return;
+  }
+  const [t,d]=p.fail||['Error',''], uid=p.user?p.user.uid:'-';
+  v.innerHTML = `<div class="card center"><h1 class="err">${esc(t)}</h1><pre>${esc(d)}</pre>
+    <p><b>UID (${esc(p.cfg.projectId)}):</b></p><pre>${esc(uid)}</pre>
+    <div class="row"><button class="primary" id="cp">Copy UID</button><button id="rt">Retry</button><button id="so">Sign out</button></div></div>`;
+  $('#cp').onclick = () => copyText(uid);
+  $('#rt').onclick = () => { p.state='checking'; checkAdmin(p); };
+  $('#so').onclick = () => signOut(p.auth);
+}
+
+async function saRender() {
+  const [app, sub] = route(), p = curProject();
+  renderHeader();
+  const mainTabs = [['kaamcash','KaamCash'],['sout','Sout Al Haq USA'],['mewat','Mewat Connect'],['qalivo','QALIVO']];
+  $('#tabs').innerHTML = mainTabs.map(([k,l]) => `<button class="tab ${k===app?'on':''}" data-go="#/${k}/${SUBS[k][0][0]}">${l}</button>`).join('');
+  $('#tabs').onclick = e => { const b=e.target.closest('[data-go]'); if(b) location.hash=b.dataset.go; };
+  $('#subs').innerHTML = SUBS[app].map(([k,l]) => `<button class="sub ${k===sub?'on':''}" data-go="#/${app}/${k}">${l}</button>`).join('');
+  $('#subs').onclick = e => { const b=e.target.closest('[data-go]'); if(b) location.hash=b.dataset.go; };
+  if (p.state !== 'ready') return sessionView(p);
+  $('#sa-view').innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    if (app === 'kaamcash') {
+      if (sub === 'proofs') return saKCProofs();
+      if (sub === 'recharges') return saKCRecharges();
+      if (sub === 'tasks') return saKCTasks();
+      if (sub === 'users') return saKCUsers();
+      if (sub === 'config') return saKCConfig();
+      if (sub === 'ads') return saKCAds();
+    }
+    if (app === 'sout') return saSout(sub);
+    if (app === 'mewat') return saGeneric(P.mewat, sub === 'apps' ? 'apps' : 'appFields');
+    if (app === 'qalivo') return saGeneric(P.qalivo, sub === 'tracks' ? 'qalivo_tracks' : sub === 'categories' ? 'qalivo_categories' : 'qalivo_config');
+  } catch (e) { $('#sa-view').innerHTML = `<div class="card"><h2 class="err">Load fail</h2><pre>${esc(errText(e))}</pre><button id="rl">Retry</button></div>`; $('#rl').onclick = saRender; }
+}
+document.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeDlg(); });
+
+async function kcApi(name, body={}) {
+  const token = await P.kaamcash.user.getIdToken(true);
+  const res = await fetch(`${API_BASE}/api/${name}`, { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}, body:JSON.stringify(body) });
+  const data = await res.json().catch(()=>({})); if(!res.ok) throw new Error(data.error||'HTTP_'+res.status); return data;
+}
+async function saKCProofs() {
+  const snap = await getDocs(Cp(P.kaamcash,'taskProofs'));
+  const list = snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>(p.status||'pending')==='pending');
+  $('#sa-view').innerHTML = list.length ? list.map(p=>`<article class="card"><div class="row between"><h3>${esc(p.taskId)}</h3><div class="row"><button class="primary" data-pv="${esc(p.id)}">Verify</button><button class="danger" data-pr="${esc(p.id)}">Reject</button></div></div><div class="muted">${esc(p.userId)} | ${esc(p.day)} | ${esc(p.proofText||'')}</div></article>`).join('') : '<div class="empty">कोई pending proof नहीं</div>';
+  $('#sa-view').onclick = async e => { const b=e.target.closest('button'); if(!b)return; const id=b.dataset.pv||b.dataset.pr, p=list.find(x=>x.id===id); if(!p)return; await kcApi('adminVerifyTaskProof',{uid:p.userId,taskId:p.taskId,day:p.day,action:b.dataset.pv?'verified':'rejected'}); toast('Done'); saKCProofs(); };
+}
+async function saKCRecharges() {
+  const snap = await getDocs(Cp(P.kaamcash,'rechargeRequests'));
+  const list = snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>['pending','processing'].includes(String(r.status||'pending').toLowerCase()));
+  $('#sa-view').innerHTML = list.length ? list.map(r=>`<article class="card"><div class="row between"><h3>₹${esc(r.amount)} → ${esc(r.mobileNumber)}</h3><div class="row"><button class="primary" data-rs="${esc(r.id)}">Success</button><button class="danger" data-rr="${esc(r.id)}">Reject</button></div></div><div class="muted">${esc(r.operator)} · ${esc(r.circle)}</div></article>`).join('') : '<div class="empty">कोई pending recharge नहीं</div>';
+  $('#sa-view').onclick = async e => { const b=e.target.closest('button'); if(!b)return; const id=b.dataset.rs||b.dataset.rr; if(b.dataset.rr && !confirm('Refund होगा, पक्का?'))return; await kcApi('adminSetRechargeStatus',{requestId:id,status:b.dataset.rs?'success':'rejected'}); toast('Done'); saKCRecharges(); };
+}
+async function saKCTasks() {
+  const snap = await getDocs(Cp(P.kaamcash,'tasks'));
+  const list = snap.docs.map(d=>({id:d.id,...d.data()}));
+  $('#sa-view').innerHTML = `<div class="card"><h3>नया Task</h3><input id="ktTitle" placeholder="Title"><input id="ktReward" type="number" value="50" placeholder="Coins"><button id="ktAdd" class="primary" style="margin-top:6px">+ Add Task</button></div>` + list.map(t=>`<article class="card"><h3>${esc(t.title)} <span class="pill ${t.status==='active'?'on':'off'}">${esc(t.status)}</span></h3><div class="muted">Reward: ${fmt(t.rewardCoins)}</div></article>`).join('');
+  $('#ktAdd').onclick = async () => { await addDoc(Cp(P.kaamcash,'tasks'),{title:$('#ktTitle').value.trim(),description:'',instructions:'',taskType:'simple',appName:'',playStoreUrl:'',rewardCoins:Number($('#ktReward').value)||50,dailyLimit:1,requiresProof:false,status:'active',createdAt:serverTimestamp()}); toast('Added'); saKCTasks(); };
+}
+async function saKCUsers() {
+  const snap = await getDocs(Cp(P.kaamcash,'users'));
+  const list = snap.docs.map(d=>({uid:d.id,...d.data()}));
+  $('#sa-view').innerHTML = list.map(u=>`<article class="card"><div class="row between"><h3>${esc(u.name||'User')}</h3><span class="muted">${esc(u.email||'')}</span></div><div class="muted">Coins: ${fmt(u.coins)} | ${esc(u.status||'—')}</div><div class="row" style="margin-top:6px"><button class="danger" data-ru="${esc(u.uid)}">Reset Device</button></div></article>`).join('');
+  $('#sa-view').onclick = async e => { const b=e.target.closest('[data-ru]'); if(!b)return; if(!confirm('Reset?'))return; await kcApi('adminResetDevice',{uid:b.dataset.ru}); toast('Done'); };
+}
+async function saKCConfig() {
+  const s = await getDoc(Dp(P.kaamcash,'adminConfig','general')), c = s.exists()?s.data():{};
+  $('#sa-view').innerHTML = `<div class="card"><h3>KaamCash Config</h3><label class="f"><input type="checkbox" id="kMaint" ${c.maintenanceMode?'checked':''}> Maintenance</label><label class="f">Coins per Rupee<input id="kRate" type="number" value="${c.coinsPerRupee??2}"></label><label class="f">Referral Bonus<input id="kRef" type="number" value="${c.referralBonus??50}"></label><button id="kSave" class="primary" style="margin-top:8px">Save</button></div><pre>${esc(JSON.stringify(toJ(c),null,2))}</pre>`;
+  $('#kSave').onclick = async () => { const m=$('#kMaint').checked; await setDoc(Dp(P.kaamcash,'adminConfig','general'),{maintenanceMode:m,appStatus:m?'maintenance':'active',coinsPerRupee:Number($('#kRate').value)||2,referralBonus:Number($('#kRef').value)||50,updatedAt:serverTimestamp()},{merge:true}); toast('Saved'); saKCConfig(); };
+}
+
+const ADS_DEFAULT = { enabled:false, testMode:true, banner:{enabled:false,adUnitId:'',position:'bottom',refreshSeconds:60,screens:{home:true,tasks:true,recharge:false,profile:false}}, interstitial:{enabled:false,adUnitId:'',showAfterActions:3,cooldownSeconds:120}, rewarded:{enabled:false,adUnitId:'',rewardCoins:10}, screenRules:{home:{banner:true,native:false,interstitial:false},tasks:{banner:true,native:false,interstitial:true},recharge:{banner:false,native:false,interstitial:false},profile:{banner:false,native:false,interstitial:false}} };
+const SCREEN_LABELS = { home:'🏠 Home', tasks:'🎯 Tasks', recharge:'📱 Recharge', profile:'👤 Profile' };
+async function saKCAds() {
+  const s = await getDoc(Dp(P.kaamcash,'adminConfig','ads_config'));
+  const c = { ...ADS_DEFAULT, ...(s.exists()?s.data():{}) };
+  $('#sa-view').innerHTML = `<div class="card"><div class="row between"><h3>📢 AdMob Control</h3><span class="pill ${c.enabled?'on':'off'}">${c.enabled?'GLOBAL ON':'GLOBAL OFF'}</span></div>
+    <label class="f"><input type="checkbox" id="adGlobal" ${c.enabled?'checked':''}> <b>Master Switch</b></label>
+    <label class="f"><input type="checkbox" id="adTest" ${c.testMode?'checked':''}> Test Mode</label></div>
+    <div class="card"><h3>🟦 Banner</h3><label class="f"><input type="checkbox" id="adBannerEn" ${c.banner?.enabled?'checked':''}> Banner Enabled</label><label class="f">Ad Unit ID<input id="adBannerId" value="${esc(c.banner?.adUnitId||'')}"></label>
+    ${Object.entries(SCREEN_LABELS).map(([k,l])=>`<label class="f"><input type="checkbox" data-bs="${k}" ${c.banner?.screens?.[k]?'checked':''}> ${l}</label>`).join('')}</div>
+    <div class="card"><h3>🟨 Interstitial</h3><label class="f"><input type="checkbox" id="adInterEn" ${c.interstitial?.enabled?'checked':''}> Enabled</label><label class="f">Ad Unit ID<input id="adInterId" value="${esc(c.interstitial?.adUnitId||'')}"></label></div>
+    <div class="card"><h3>🎯 Per-Screen Rules</h3><table style="width:100%;font-size:13px"><thead><tr><th>Screen</th><th>Banner</th><th>Interstitial</th></tr></thead><tbody>${Object.entries(SCREEN_LABELS).map(([k,l])=>`<tr><td>${l}</td>
+    <td style="text-align:center"><input type="checkbox" data-sr="${k}" data-t="banner" ${c.screenRules?.[k]?.banner?'checked':''}></td>
+    <td style="text-align:center"><input type="checkbox" data-sr="${k}" data-t="interstitial" ${c.screenRules?.[k]?.interstitial?'checked':''}></td></tr>`).join('')}</tbody></table></div>
+    <button id="adSave" class="primary">💾 Save Ads Config</button>`;
+  $('#adSave').onclick = async () => {
+    const rules = {}; document.querySelectorAll('[data-sr]').forEach(el=>{ rules[el.dataset.sr]=rules[el.dataset.sr]||{}; rules[el.dataset.sr][el.dataset.t]=el.checked; });
+    const screens = {}; document.querySelectorAll('[data-bs]').forEach(el=>screens[el.dataset.bs]=el.checked);
+    await setDoc(Dp(P.kaamcash,'adminConfig','ads_config'), {
+      enabled:$('#adGlobal').checked, testMode:$('#adTest').checked,
+      banner:{...(c.banner||{}), enabled:$('#adBannerEn').checked, adUnitId:$('#adBannerId').value.trim(), screens},
+      interstitial:{...(c.interstitial||{}), enabled:$('#adInterEn').checked, adUnitId:$('#adInterId').value.trim()},
+      screenRules:rules, updatedAt:serverTimestamp()
+    }, { merge:true });
+    toast('✅ Ads saved'); saKCAds();
+  };
+}
+
+const SOUT_SCHEMA = {
+  banners:{col:'sout_banners',label:'Banners',fields:[{k:'title',t:'text'},{k:'imageUrl',t:'url'},{k:'linkUrl',t:'url'},{k:'placement',t:'text',def:'home'}]},
+  duas:{col:'sout_duas',label:'Duas',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'},{k:'translations.ur',t:'textarea'},{k:'translations.hi',t:'textarea'},{k:'audioUrl',t:'url'},{k:'category',t:'text'}]},
+  azkar:{col:'sout_azkar',label:'Azkar',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'},{k:'audioUrl',t:'url'}]},
+  rabbana:{col:'sout_rabbana',label:'Rabbana',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'}]},
+  durood:{col:'sout_durood',label:'Durood',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'}]},
+  hadith:{col:'sout_hadith',label:'Hadith',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'}]},
+  khutba:{col:'sout_khutba',label:'Khutba',fields:[{k:'title',t:'text'},{k:'description',t:'textarea'},{k:'audioUrl',t:'url'},{k:'pdfUrl',t:'url'}]},
+  bayaan:{col:'sout_bayaan',label:'Bayaan',fields:[{k:'title',t:'text'},{k:'description',t:'textarea'},{k:'audioUrl',t:'url'}]},
+  articles:{col:'sout_articles',label:'Articles',fields:[{k:'title',t:'text'},{k:'content',t:'textarea'},{k:'imageUrl',t:'url'}]},
+  quran_pdf:{col:'sout_quran_pdf',label:'Quran PDF',fields:[{k:'title',t:'text'},{k:'pdfUrl',t:'url'},{k:'lines',t:'number',def:15}]},
+  ramadan:{col:'sout_ramadan',label:'Ramadan',fields:[{k:'title',t:'text'},{k:'content',t:'textarea'}]},
+  videos:{col:'sout_videos',label:'Short Videos',fields:[{k:'title',t:'text'},{k:'youtubeId',t:'text'},{k:'thumbnailUrl',t:'url'},{k:'isShort',t:'bool',def:true}]},
+  affiliates:{col:'sout_affiliates',label:'Shop',fields:[{k:'title',t:'text'},{k:'price',t:'number'},{k:'imageUrl',t:'url'},{k:'linkUrl',t:'url'}]},
+  courses:{col:'sout_courses',label:'Courses',fields:[{k:'title',t:'text'},{k:'price',t:'number'},{k:'isFree',t:'bool'}]},
+  lessons:{col:'sout_lessons',label:'Lessons',fields:[{k:'courseId',t:'text'},{k:'title',t:'text'},{k:'youtubeId',t:'text'}]},
+  course_access:{col:'sout_course_access',label:'Course Access',special:'course'},
+  nikah:{col:'sout_nikah_profiles',label:'Nikah Queue',special:'nikah'},
+  moderation:{col:'sout_reports',label:'Moderation',special:'moderation'},
+  settings:{col:'sout_app_settings',label:'App Settings',fields:[{k:'defaultReciter',t:'text'}],fixedDoc:'main'},
+  sout_users:{col:'sout_users',label:'Users',readonly:true,fields:[{k:'name',t:'text'},{k:'email',t:'text'}]}
+};
+function soutFieldHtml(f, d) {
+  const val = f.k.split('.').reduce((o,k)=>o?.[k], d) ?? f.def ?? '';
+  if (f.t === 'bool') return `<label class="f"><input type="checkbox" name="${esc(f.k)}" ${val ? 'checked' : ''}> ${esc(f.k)}</label>`;
+  if (f.t === 'textarea') return fld(f.k, f.k, val, { area:true, rows:3, full:true });
+  if (f.t === 'number') return fld(f.k, f.k, val, { type:'number' });
+  if (f.t === 'url') return `<label class="f">${esc(f.k)}<input name="${esc(f.k)}" type="url" value="${esc(val)}"></label>`;
+  return fld(f.k, f.k, val, {});
+}
+async function saSout(sub) {
+  const schema = SOUT_SCHEMA[sub];
+  if (schema.special === 'nikah') {
+    const snap = await getDocs(Cp(P.sout,'sout_nikah_profiles'));
+    const pending = snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.isActive===false || p.status==='pending');
+    $('#sa-view').innerHTML = pending.length ? pending.map(p=>`<article class="card"><h3>${esc(p.name||p.id)}</h3><div class="muted">${esc(p.gender||'')} ${esc(p.age||'')} ${esc(p.location||'')}</div><div class="row" style="margin-top:8px"><button class="primary" data-na="${esc(p.id)}">Approve</button><button class="danger" data-nr="${esc(p.id)}">Reject</button></div></article>`).join('') : '<div class="empty">कोई pending नहीं</div>';
+    $('#sa-view').onclick = async e=>{ const b=e.target.closest('button'); if(!b)return; const id=b.dataset.na||b.dataset.nr; await updateDoc(Dp(P.sout,'sout_nikah_profiles',id),{isActive:!!b.dataset.na,status:b.dataset.na?'approved':'rejected',appId:SOUT_APP_ID}); toast('Done'); saSout('nikah'); };
+    return;
+  }
+  if (schema.special === 'course') {
+    $('#sa-view').innerHTML = `<div class="card"><h3>🔓 Course Unlock</h3><input id="cuEmail" placeholder="User Email"><input id="cuCourseId" placeholder="Course ID" style="margin-top:6px"><button id="cuBtn" class="primary" style="margin-top:8px">Unlock</button></div>`;
+    $('#cuBtn').onclick = async ()=>{ const snap=await getDocs(query(Cp(P.sout,'sout_users'),where('email','==',$('#cuEmail').value.trim().toLowerCase()))); if(snap.empty)return toast('User नहीं मिला',true); const uid=snap.docs[0].id, cid=$('#cuCourseId').value.trim(); await setDoc(Dp(P.sout,'sout_course_access',`${uid}_${cid}`),{uid,courseId:cid,appId:SOUT_APP_ID,isActive:true,updatedAt:serverTimestamp()},{merge:true}); toast('✅ Unlocked'); };
+    return;
+  }
+  const snap = await getDocs(Cp(P.sout, schema.col));
+  const docs = snap.docs.map(d=>({id:d.id,...d.data()}));
+  $('#sa-view').innerHTML = `<div class="bar"><button class="primary" id="saAdd">+ Add ${esc(schema.label)}</button><span class="muted">${docs.length} docs</span></div>` + (docs.length ? docs.map(d=>`<article class="card"><div class="row between"><h3>${esc(d.title||d.name||d.email||d.id)} <span class="pill ${d.isActive!==false?'on':'off'}">${d.isActive!==false?'Active':'Inactive'}</span></h3><div class="row">${schema.readonly?'':`<button data-se="${esc(d.id)}">Edit</button>`}<button data-st="${esc(d.id)}">${d.isActive!==false?'Off':'On'}</button><button class="danger" data-sd="${esc(d.id)}">Delete</button></div></div><div class="muted mono">${esc(d.appId||'')}</div></article>`).join('') : '<div class="empty">कोई document नहीं</div>');
+  $('#saAdd').onclick = () => {
+    openDlg(dlgForm('New ' + schema.label, schema.fields.map(f=>soutFieldHtml(f,{})).join('')), (dlg)=>{
+      $('#df',dlg).onsubmit = async e => {
+        e.preventDefault(); const data = { appId:SOUT_APP_ID, isActive:true, updatedAt:serverTimestamp() };
+        for (const f of schema.fields) { const el=e.target.elements[f.k]; if(!el)continue; let v=f.t==='bool'?el.checked:(f.t==='number'?Number(el.value)||0:el.value.trim()); if(f.k.includes('.')){const[a,b]=f.k.split('.');data[a]={...(data[a]||{}),[b]:v};}else data[f.k]=v; }
+        if (schema.fixedDoc) await setDoc(Dp(P.sout,schema.col,schema.fixedDoc),{...data,createdAt:serverTimestamp()},{merge:true});
+        else await addDoc(Cp(P.sout,schema.col),{...data,createdAt:serverTimestamp()});
+        closeDlg(); toast('Saved'); saSout(sub);
+      };
+    });
+  };
+  $('#sa-view').onclick = async e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    const id=b.dataset.se||b.dataset.st||b.dataset.sd; const d=docs.find(x=>x.id===id); if(!d)return;
+    if(b.dataset.se){ openDlg(dlgForm('Edit ' + d.id, schema.fields.map(f=>soutFieldHtml(f,d)).join('')), (dlg)=>{ $('#df',dlg).onsubmit = async ev=>{ ev.preventDefault(); const data={appId:SOUT_APP_ID,updatedAt:serverTimestamp()}; for(const f of schema.fields){const el=ev.target.elements[f.k];if(!el)continue;let v=f.t==='bool'?el.checked:(f.t==='number'?Number(el.value)||0:el.value.trim());if(f.k.includes('.')){const[a,b2]=f.k.split('.');data[a]={...(data[a]||{}),[b2]:v};}else data[f.k]=v;} await updateDoc(Dp(P.sout,schema.col,d.id),data); closeDlg(); toast('Updated'); saSout(sub); }; }); }
+    if(b.dataset.st){ await updateDoc(Dp(P.sout,schema.col,id),{isActive:!(d.isActive!==false),appId:SOUT_APP_ID,updatedAt:serverTimestamp()}); saSout(sub); }
+    if(b.dataset.sd && confirm('Delete?')){ await deleteDoc(Dp(P.sout,schema.col,id)); toast('Deleted'); saSout(sub); }
+  };
+}
+async function saGeneric(p, colName) {
+  const snap = await getDocs(Cp(p, colName));
+  const docs = snap.docs.map(d=>({id:d.id,...d.data()}));
+  $('#sa-view').innerHTML = `<div class="bar"><button class="primary" id="gAdd">+ Add</button><span class="muted">${docs.length} docs</span></div>` + docs.map(d=>`<article class="card"><div class="row between"><h3 class="mono">${esc(d.title||d.id)}</h3><button class="danger" data-gd="${esc(d.id)}">Delete</button></div><pre>${esc(JSON.stringify(toJ(d),null,1).slice(0,200))}</pre></article>`).join('');
+  $('#gAdd').onclick = ()=>{ openDlg(dlgForm('New Document', `<label class="f full">JSON<textarea class="code" name="json">{\n  \n}</textarea></label>`), (dlg)=>{ $('#df',dlg).onsubmit=async e=>{ e.preventDefault(); const data=fromJ(JSON.parse(e.target.json.value||'{}')); await addDoc(Cp(p,colName),data); closeDlg(); toast('Added'); saRender(); }; }); };
+  $('#sa-view').onclick = async e=>{ const b=e.target.closest('[data-gd]'); if(!b)return; if(confirm('Delete?')){ await deleteDoc(Dp(p,colName,b.dataset.gd)); saRender(); } };
+}
+
+window.addEventListener('hashchange', saRender);
+$('#boot').hidden = true;
+$('#sa-app').hidden = false;
+if (!location.hash.startsWith('#/')) location.hash = '#/kaamcash/ads';
+saRender();
 </script>
 </body>
 </html>
-  
