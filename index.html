@@ -160,4 +160,49 @@ async function loadAds(id){try{const d=await db.collection("apps").doc(id).colle
 async function saveAds(){const id=$("adsApp").value,x={admobAppId:$("adAppId").value.trim(),interstitialFrequency:Number($("adFrequency").value)||3,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};["banner","interstitial","rewarded","native","appOpen"].forEach(k=>{x[k+"Enabled"]=$(k+"On").checked;x[k+"AdUnitId"]=$(k+"Id").value.trim();});try{await db.collection("apps").doc(id).collection("admob").doc("config").set(x,{merge:true});msg("AdMob settings central registry mein save ho gayi. App-side remote config integration alag se karni hogi.","success");}catch(e){msg("AdMob save failed: "+e.message,"error");}}
 function adminsPage(){$("contentArea").innerHTML=`<h2>Admin Roles</h2><div class="notice">Superadmin access abhi aapke central_admins/{UID} document aur Firestore Rules se verify hota hai. Is panel se roles create/update nahi honge, kyunki current security rules admin documents ke client-side writes block karte hain.</div><p>Recommended roles: <b>superadmin</b>, <b>operator</b>, <b>content_manager</b>, <b>support</b>. Role provisioning secure trusted backend se karna hoga.</p>`;}
 function settingsPage(){$("contentArea").innerHTML=`<h2>System Settings</h2><div class="card"><h3>Firebase separation</h3><p class="muted">Central project: mewat-central-admin. App content projects are kept separate.</p><p>Known app configs: Mewat Connect, KaamCash, Sout Al Haq, QALIVO.</p><p>Pending Web App configs: Nanhe Learning Hub and Sout Al Qalb.</p></div><div class="notice">Media file upload service is not active yet because Cloudflare Worker code has not been created. Use direct media URLs until that integration is ready.</div><div class="card"><h3>App project login requirement</h3><p>Central login ke baad panel selected app ke Firebase Authentication mein bhi same email/password se sign in karta hai. Har app project mein central admin email ka Auth user create aur verify hona chahiye.</p><p class="muted small">Password sirf active browser session ki memory mein rehta hai; localStorage ya Firestore mein save nahi hota. Har app project ke Firestore rules mein admin_content collection ko verified admin email ke liye explicitly allow karein. Database ko public read/write na karein.</p></div><div class="card"><h3>Firestore collection used by this panel</h3><code>admin_content</code><p class="muted small">This panel stores content metadata in each configured app project. Existing app collections are not overwritten.</p></div>`;}
-</script></body></html>
+// ===== PATCH: app session restore + password fallback =====
+const appDbCache={};
+function waitAuthReady(authObj){return new Promise(res=>{const un=authObj.onAuthStateChanged(()=>{un();res();});});}
+
+ensureAppDb=function(a){
+  if(!appDbCache[a.id]){
+    appDbCache[a.id]=_connectAppDb(a).catch(e=>{delete appDbCache[a.id];throw e;});
+  }
+  return appDbCache[a.id];
+};
+
+async function _connectAppDb(a){
+  const cfg=APP_CONFIGS[a.id]||a.firebaseConfig;
+  if(!cfg)throw new Error("[CFG_MISSING] Firebase config missing for "+(a.appName||a.id));
+  const name="app_"+a.id;
+  if(!firebase.apps.some(x=>x.name===name))firebase.initializeApp(cfg,name);
+  const sApp=firebase.app(name),sAuth=sApp.auth();
+  const cu=auth.currentUser;
+  if(!cu)throw new Error("[CENTRAL_NO_USER] Central session nahi mila. Dobara login karein.");
+
+  await waitAuthReady(sAuth);            // saved session restore hone tak ruko
+  let tu=sAuth.currentUser;
+  if(tu&&tu.email!==cu.email){await sAuth.signOut();tu=null;}
+
+  if(!tu){
+    if(!appAdminPassword){
+      const pw=prompt("App project ("+cfg.projectId+") ke liye "+cu.email+" ka password dalein (sirf is session ke liye):");
+      if(!pw)throw new Error("[APP_PASSWORD_REQUIRED] Password nahi diya. Project: "+cfg.projectId);
+      appAdminPassword=pw;
+    }
+    try{tu=(await sAuth.signInWithEmailAndPassword(cu.email,appAdminPassword)).user;}
+    catch(e){
+      if(["auth/wrong-password","auth/invalid-credential","auth/user-not-found"].includes(e.code))appAdminPassword="";
+      throw new Error("["+(e.code||"APP_SIGNIN_FAILED")+"] "+cu.email+" ka user project "+cfg.projectId+" mein nahi hai ya password galat hai.");
+    }
+  }
+  if(!tu.emailVerified){
+    try{await tu.sendEmailVerification();}catch(_){}
+    throw new Error("[EMAIL_NOT_VERIFIED] "+cu.email+" project "+cfg.projectId+" mein verify nahi hai. Verification mail bhej di gayi.");
+  }
+  return sApp.firestore();
+}
+
+// logout par cache saaf
+auth.onAuthStateChanged(u=>{if(!u)for(const k in appDbCache)delete appDbCache[k];});
+// ===== END PATCH =====</script></body></html>
