@@ -13,7 +13,7 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">MEWAT DIGITAL STUDIO <small>MASTER ADMIN PANEL · BUILD 1.0</small></div><div class="row" style="flex:0 0 auto"><span id="who" class="muted small"></span><button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button></div></header>
+<header class="top"><div class="brand">MEWAT DIGITAL STUDIO <small>MASTER ADMIN PANEL · BUILD 1.1</small></div><div class="row" style="flex:0 0 auto"><span id="who" class="muted small"></span><button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button></div></header>
 <div class="wrap">
 <section id="loginView" class="login">
 <h2>Admin Login</h2><p class="muted">Central Mewat Digital Studio account se sign in karein.</p>
@@ -34,16 +34,17 @@
 <main class="main"><div id="message"></div><div id="contentArea"></div>
 <div class="footer">Mewat Digital Studio · Central control only. App content is written to its own configured Firebase project.</div></main>
 </div></section></div>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const CENTRAL_CONFIG={apiKey:"AIzaSyAc-xWxx2hhE49C2rcKfY1U7Wg_aSOnaGI",authDomain:"mewat-central-admin.firebaseapp.com",databaseURL:"https://mewat-central-admin-default-rtdb.firebaseio.com",projectId:"mewat-central-admin",storageBucket:"mewat-central-admin.firebasestorage.app",messagingSenderId:"731435437491",appId:"1:731435437491:web:3fca754738a6389f098fc6",measurementId:"G-HHEEXNNZCL"};
 const APP_CONFIGS={
- mewat_connect_community:{apiKey:"AIzaSyD7oYAHtMY9PYA0Pd1iUXP4TZzcbcojSY",authDomain:"mewat-connect-community.firebaseapp.com",databaseURL:"https://mewat-connect-community-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"mewat-connect-community",storageBucket:"mewat-connect-community.firebasestorage.app",messagingSenderId:"46913709556",appId:"1:46913709556:web:e0a57f568276b9104245a1",measurementId:"G-0XNNWZL0Z6"},
- kaamcash:{apiKey:"AIzaSyCgo0HDmonUs-jIOCzd2YH9qYwJVQ_gkEE",authDomain:"kaamcash-15073.firebaseapp.com",databaseURL:"https://kaamcash-15073-default-rtdb.firebaseio.com",projectId:"kaamcash-15073",storageBucket:"kaamcash-15073.firebasestorage.app",messagingSenderId:"217641256131",appId:"1:217641256131:web:d3f5b1566a4d7f986d0e76",measurementId:"G-3XYD29SC9D"},
- al_haq_pro:{apiKey:"AIzaSyBdWXB1m5x1eEX4o1lqG_x35NDwzjbhr9E",authDomain:"sout-al-haq.firebaseapp.com",databaseURL:"https://sout-al-haq-default-rtdb.firebaseio.com",projectId:"sout-al-haq",storageBucket:"sout-al-haq.firebasestorage.app",messagingSenderId:"284709254950",appId:"1:284709254950:web:d69f4722ce60d7835bb3e7"},
- qalivo:{apiKey:"AIzaSyDnuSF7f4mYd3YAQ6D08pALsZFzEyGoO2o",authDomain:"qalivo-audio.firebaseapp.com",databaseURL:"https://qalivo-audio-default-rtdb.firebaseio.com",projectId:"qalivo-audio",storageBucket:"qalivo-audio.firebasestorage.app",messagingSenderId:"56097966339",appId:"1:56097966339:web:33e12240c44d7504fa4136",measurementId:"G-MKP893XJ6R"}
+mewat_connect_community:{apiKey:"AIzaSyD7oYAHtMY9PYA0Pd1iUXP4TZzcbcojSY",authDomain:"mewat-connect-community.firebaseapp.com",databaseURL:"https://mewat-connect-community-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"mewat-connect-community",storageBucket:"mewat-connect-community.firebasestorage.app",messagingSenderId:"46913709556",appId:"1:46913709556:web:e0a57f568276b9104245a1",measurementId:"G-0XNNWZL0Z6"},
+kaamcash:{apiKey:"AIzaSyCgo0HDmonUs-jIOCzd2YH9qYwJVQ_gkEE",authDomain:"kaamcash-15073.firebaseapp.com",databaseURL:"https://kaamcash-15073-default-rtdb.firebaseio.com",projectId:"kaamcash-15073",storageBucket:"kaamcash-15073.firebasestorage.app",messagingSenderId:"217641256131",appId:"1:217641256131:web:d3f5b1566a4d7f986d0e76",measurementId:"G-3XYD29SC9D"},
+al_haq_pro:{apiKey:"AIzaSyBdWXB1m5x1eEX4o1lqG_x35NDwzjbhr9E",authDomain:"sout-al-haq.firebaseapp.com",databaseURL:"https://sout-al-haq-default-rtdb.firebaseio.com",projectId:"sout-al-haq",storageBucket:"sout-al-haq.firebasestorage.app",messagingSenderId:"284709254950",appId:"1:284709254950:web:d69f4722ce60d7835bb3e7"},
+qalivo:{apiKey:"AIzaSyDnuSF7f4mYd3YAQ6D08pALsZFzEyGoO2o",authDomain:"qalivo-audio.firebaseapp.com",databaseURL:"https://qalivo-audio-default-rtdb.firebaseio.com",projectId:"qalivo-audio",storageBucket:"qalivo-audio.firebasestorage.app",messagingSenderId:"56097966339",appId:"1:56097966339:web:33e12240c44d7504fa4136",measurementId:"G-MKP893XJ6R"}
 };
 const DEFAULT_APPS=[
 {id:"al_haq_pro",appName:"Al Haq Pro: Quran Athan Prayer",firebaseProjectId:"sout-al-haq",status:"active"},
@@ -54,85 +55,167 @@ const DEFAULT_APPS=[
 {id:"sout_al_qalb",appName:"Sout Al Qalb",firebaseProjectId:"sout-al-qalb",status:"planned"}
 ];
 const MODULES={
- al_haq_pro:["Daily Duaa","Darood","Hadith","Quran PDF","Khutba","Bayan","Article","Masjid Finder","Halal Dictionary","Islamic Learning","Nikah Profile","Shop Affiliate","Short Videos","Audio Library"],
- mewat_connect_community:["News","Jobs","Education","Business","Events","Help","Community"],
- qalivo:["Hamd","Naat","Quran"],
- kaamcash:["Tasks","App Offers","Users","Coin Ledger","Recharge Requests","Referrals","Notifications","Task Proofs","Device Management","Reports","App Settings"],
- nanhe_learning_hub:["Classes","Subjects","Lessons","Videos","Study Materials","Quizzes","Questions","Results","Students"],
- sout_al_qalb:["AI Friends","Human Friends","Voice Chat","Text Chat","User Profiles","Messages","Audio Settings"]
+al_haq_pro:["Daily Duaa","Darood","Hadith","Quran PDF","Khutba","Bayan","Article","Masjid Finder","Halal Dictionary","Islamic Learning","Nikah Profile","Shop Affiliate","Short Videos","Audio Library"],
+mewat_connect_community:["News","Jobs","Education","Business","Events","Help","Community"],
+qalivo:["Hamd","Naat","Quran"],
+kaamcash:["Tasks","App Offers","Users","Coin Ledger","Recharge Requests","Referrals","Notifications","Task Proofs","Device Management","Reports","App Settings"],
+nanhe_learning_hub:["Classes","Subjects","Lessons","Videos","Study Materials","Quizzes","Questions","Results","Students"],
+sout_al_qalb:["AI Friends","Human Friends","Voice Chat","Text Chat","User Profiles","Messages","Audio Settings"]
 };
+
 const app=firebase.initializeApp(CENTRAL_CONFIG,"central");const auth=app.auth(),db=app.firestore();
-let apps=DEFAULT_APPS.slice(),selectedApp=apps[0],secondary={};
-// Password stays in memory only; it is never written to localStorage or Firestore.
+let apps=DEFAULT_APPS.slice(),selectedApp=apps[0];
+// Password sirf memory mein rehta hai; localStorage ya Firestore mein kabhi save nahi hota.
 let appAdminPassword="";
+const appDbCache={};          // appId -> Promise<Firestore>
+const VERIF_COOLDOWN_MS=10*60*1000;
+
 const $=id=>document.getElementById(id);
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function msg(t,type="notice"){ $("message").innerHTML=`<div class="notice ${type}">${esc(t)}</div>`;window.scrollTo({top:0,behavior:"smooth"});}
+function msg(t,type="notice",extraHtml=""){$("message").innerHTML=`<div class="notice ${type}">${esc(t)}${extraHtml}</div>`;window.scrollTo({top:0,behavior:"smooth"});}
 function hideMsg(){$("message").innerHTML="";}
-async function ensureAppDb(a){
- const cfg=APP_CONFIGS[a.id] || a.firebaseConfig;
- if(!cfg)throw new Error("Firebase Web Config missing for "+(a.appName||a.id)+". Is app ka Web App config add karna baaki hai.");
- const name="app_"+a.id;
- if(!firebase.apps.some(x=>x.name===name))firebase.initializeApp(cfg,name);
- const secondaryApp=firebase.app(name),secondaryAuth=secondaryApp.auth();
- const centralUser=auth.currentUser;
- if(!centralUser)throw new Error("Central Admin session expired. Dobara login karein.");
- let targetUser=secondaryAuth.currentUser;
- if(targetUser && targetUser.email!==centralUser.email){await secondaryAuth.signOut();targetUser=null;}
- if(!targetUser){
-  if(!appAdminPassword)throw new Error("App Firebase session available nahi hai. Logout karke central email aur password se dobara login karein.");
-  try{
-   const result=await secondaryAuth.signInWithEmailAndPassword(centralUser.email,appAdminPassword);
-   targetUser=result.user;
-  }catch(e){
-   if(e.code==="auth/user-not-found"||e.code==="auth/invalid-credential"||e.code==="auth/wrong-password"){
-    throw new Error("Is app ke Firebase Authentication mein "+centralUser.email+" ka account maujood nahi hai ya password match nahi karta. Pehle isi email ka user is app project mein banayein.");
-   }
-   throw e;
-  }
- }
- if(!targetUser.emailVerified){
-  try{await targetUser.sendEmailVerification();}catch(e){console.warn("Verification email:",e);}
-  throw new Error("Is app project mein "+centralUser.email+" ka email verify nahi hai. Verification email bheji gayi hai. Email verify karke dobara try karein.");
- }
- return secondaryApp.firestore();
+
+// ---------- Error helpers ----------
+function appErr(code,message){const e=new Error(message);e.code=code;return e;}
+function projectOf(a){return (APP_CONFIGS[a.id]||a.firebaseConfig||{}).projectId||a.firebaseProjectId||"n/a";}
+function errText(e,a){return `[${e.code||"ERR"}] ${e.message} | project: ${projectOf(a)} | app: ${a.id}`;}
+function verifyBox(){return `<div class="row" style="margin-top:10px"><button onclick="refreshVerification()">Refresh Verification Status</button><button class="secondary" onclick="sendVerificationOnce()">Verification mail bhejein</button></div>`;}
+function errHtml(prefix,e,a){
+  let extra="";
+  if(e.code==="EMAIL_NOT_VERIFIED")extra=verifyBox();
+  else if(e.code==="permission-denied")extra='<div class="hint">Firestore rules mein admin_content ke liye is email/UID ko allow karein aur Rules Publish karein.</div>';
+  return `<div class="notice error">${esc(prefix+errText(e,a))}${extra}</div>`;
 }
+
+// ---------- App Firebase session manager ----------
+function waitAuthReady(authObj){return new Promise(res=>{const un=authObj.onAuthStateChanged(()=>{un();res();});});}
+
+function ensureAppDb(a){
+  if(!appDbCache[a.id])appDbCache[a.id]=connectAppDb(a).catch(e=>{delete appDbCache[a.id];throw e;});
+  return appDbCache[a.id];
+}
+
+async function connectAppDb(a){
+  const cfg=APP_CONFIGS[a.id]||a.firebaseConfig;
+  if(!cfg)throw appErr("CFG_MISSING","Firebase Web Config missing for "+(a.appName||a.id)+". Is app ka Web App config add karna baaki hai.");
+  const name="app_"+a.id;
+  if(!firebase.apps.some(x=>x.name===name))firebase.initializeApp(cfg,name);
+  const sApp=firebase.app(name),sAuth=sApp.auth();
+  const cu=auth.currentUser;
+  if(!cu)throw appErr("CENTRAL_NO_USER","Central Admin session nahi mila. Dobara login karein.");
+
+  await waitAuthReady(sAuth);                 // saved session restore hone tak ruko
+  let tu=sAuth.currentUser;
+  if(tu&&tu.email!==cu.email){await sAuth.signOut();tu=null;}
+
+  if(!tu){
+    if(!appAdminPassword){
+      const pw=prompt("App project ("+cfg.projectId+") ke liye "+cu.email+" ka password dalein (sirf is session ke liye):");
+      if(!pw)throw appErr("APP_PASSWORD_REQUIRED","Password nahi diya gaya.");
+      appAdminPassword=pw;
+    }
+    try{tu=(await sAuth.signInWithEmailAndPassword(cu.email,appAdminPassword)).user;}
+    catch(e){
+      if(["auth/wrong-password","auth/invalid-credential","auth/user-not-found"].includes(e.code))appAdminPassword="";
+      throw appErr(e.code||"APP_SIGNIN_FAILED",cu.email+" ka user is app project mein nahi hai ya password galat hai.");
+    }
+  }
+
+  if(!tu.emailVerified){
+    try{await tu.reload();await tu.getIdToken(true);}catch(_){}   // verification link ke baad status refresh
+    tu=sAuth.currentUser||tu;
+    if(!tu.emailVerified)throw appErr("EMAIL_NOT_VERIFIED",cu.email+" is app project mein verify nahi hai. Mail ka link kholein, phir 'Refresh Verification Status' dabayein.");
+  }
+  return sApp.firestore();
+}
+
+// Firestore operation + ek baar auto-retry (token refresh ke saath) permission/auth error par
+async function withRetry(a,fn){
+  try{return await fn(await ensureAppDb(a));}
+  catch(e){
+    if(e.code==="permission-denied"||e.code==="unauthenticated"){
+      try{const u=firebase.app("app_"+a.id).auth().currentUser;if(u){await u.reload();await u.getIdToken(true);}}catch(_){}
+      return await fn(await ensureAppDb(a));
+    }
+    throw e;
+  }
+}
+
+async function refreshVerification(){
+  const a=selectedApp,name="app_"+a.id;
+  if(!firebase.apps.some(x=>x.name===name))return msg("App session nahi mila. Page reload karein.","error");
+  const u=firebase.app(name).auth().currentUser;
+  if(!u)return msg("App session nahi mila. Page reload karke dobara try karein.","error");
+  try{await u.reload();await u.getIdToken(true);}
+  catch(e){return msg("Refresh failed: ["+(e.code||"ERR")+"] "+e.message,"error");}
+  if(u.emailVerified){delete appDbCache[a.id];msg("Verified ✓ ("+u.email+") — project "+projectOf(a),"success");loadItems();}
+  else msg("Abhi bhi verify nahi hai. Mail ka link kholne ke baad dobara dabayein.","error",verifyBox());
+}
+
+async function sendVerificationOnce(){
+  const a=selectedApp,name="app_"+a.id;
+  const u=firebase.apps.some(x=>x.name===name)?firebase.app(name).auth().currentUser:null;
+  if(!u)return msg("App session nahi mila. Page reload karein.","error");
+  const key="verifMailAt_"+u.uid;let last=0;
+  try{last=Number(localStorage.getItem(key)||0);}catch(_){}
+  const left=VERIF_COOLDOWN_MS-(Date.now()-last);
+  if(left>0)return msg("Mail abhi bheji ja chuki hai. "+Math.ceil(left/60000)+" minute baad dobara try karein. Spam folder bhi dekhein.","error",verifyBox());
+  try{await u.sendEmailVerification();try{localStorage.setItem(key,String(Date.now()));}catch(_){}msg("Verification mail bhej di gayi. Inbox/Spam check karein, phir Refresh Verification Status dabayein.","success",verifyBox());}
+  catch(e){msg("Mail send failed: ["+(e.code||"ERR")+"] "+e.message,"error");}
+}
+
+// ---------- Central auth ----------
 async function login(){
- const email=$("email").value.trim(),password=$("password").value;
- $("loginMsg").textContent="Signing in…";
- appAdminPassword=password;
- try{await auth.signInWithEmailAndPassword(email,password);}
- catch(e){appAdminPassword="";$("loginMsg").textContent=e.message;}
+  const email=$("email").value.trim(),password=$("password").value;
+  $("loginMsg").textContent="Signing in…";
+  appAdminPassword=password;
+  try{await auth.signInWithEmailAndPassword(email,password);}
+  catch(e){appAdminPassword="";$("loginMsg").textContent=e.message;}
 }
 async function logout(){
- appAdminPassword="";
- for(const a of apps){const name="app_"+a.id;if(firebase.apps.some(x=>x.name===name)){try{await firebase.app(name).auth().signOut();}catch(e){console.warn(e);}}}
- await auth.signOut();
+  appAdminPassword="";
+  for(const k in appDbCache)delete appDbCache[k];
+  for(const a of apps){const name="app_"+a.id;if(firebase.apps.some(x=>x.name===name)){try{await firebase.app(name).auth().signOut();}catch(e){console.warn(e);}}}
+  await auth.signOut();
 }
-auth.onAuthStateChanged(async user=>{if(!user){$("loginView").classList.remove("hidden");$("appView").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("who").textContent="";return;}
-try{const d=await db.collection("central_admins").doc(user.uid).get();if(!d.exists||d.data().active!==true||d.data().role!=="superadmin"){await auth.signOut();$("loginMsg").textContent="Access denied: active superadmin account required.";return;}
-$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");$("who").textContent=user.email||"Superadmin";await loadApps();page("dashboard");}catch(e){$("loginView").classList.remove("hidden");$("loginMsg").textContent="Admin verification failed: "+e.message;}});
+auth.onAuthStateChanged(async user=>{
+  if(!user){for(const k in appDbCache)delete appDbCache[k];$("loginView").classList.remove("hidden");$("appView").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("who").textContent="";return;}
+  try{
+    const d=await db.collection("central_admins").doc(user.uid).get();
+    if(!d.exists||d.data().active!==true||d.data().role!=="superadmin"){await auth.signOut();$("loginMsg").textContent="Access denied: active superadmin account required.";return;}
+    $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");$("who").textContent=user.email||"Superadmin";
+    await loadApps();page("dashboard");
+  }catch(e){$("loginView").classList.remove("hidden");$("loginMsg").textContent="Admin verification failed: "+e.message;}
+});
+
 async function loadApps(){try{const snap=await db.collection("apps").get();if(!snap.empty){apps=snap.docs.map(x=>({id:x.id,...x.data()}));}else{apps=DEFAULT_APPS.slice();}}catch(e){apps=DEFAULT_APPS.slice();console.warn(e);}selectedApp=apps[0];}
+
 function page(p,btn){hideMsg();document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));({dashboard:dashboardPage,apps:appsPage,content:contentPage,ads:adsPage,admins:adminsPage,settings:settingsPage}[p]||dashboardPage)();}
-function dashboardPage(){$("contentArea").innerHTML=`<h2>Master Dashboard</h2><p class="muted">Central admin overview · app data stays in separate Firebase projects.</p><div class="grid">${apps.map(a=>`<div class="card"><div class="pill">${esc(a.status||"unknown")}</div><h3>${esc(a.appName||a.id)}</h3><div class="muted small">${esc(a.firebaseProjectId||"Project not set")}</div><p><button class="secondary" onclick="openContent('${esc(a.id)}')">Manage App</button></p></div>`).join("")}</div><h3 class="section">System status</h3><div class="notice">Central login and app registry are connected. Content access also signs in to each selected app Firebase project separately. File uploads need the later Telegram/Cloudflare upload service; URL-based content can be saved now.</div>`;}
+
+function dashboardPage(){$("contentArea").innerHTML=`<h2>Master Dashboard</h2><p class="muted">Central admin overview · app data stays in separate Firebase projects.</p><div class="grid">${apps.map(a=>`<div class="card"><div class="pill">${esc(a.status||"unknown")}</div><h3>${esc(a.appName||a.id)}</h3><div class="muted small">${esc(a.firebaseProjectId||"Project not set")}</div><p><button class="secondary" onclick="openContent('${esc(a.id)}')">Manage App</button></p></div>`).join("")}</div><h3 class="section">System status</h3><div class="notice">Central login and app registry are connected. Content access selected app ke Firebase project mein alag se sign in karta hai (session reload ke baad bhi restore hota hai). File uploads ke liye baad mein Telegram/Cloudflare service chahiye; URL-based content abhi save ho sakta hai.</div>`;}
+
 function appsPage(){$("contentArea").innerHTML=`<h2>Apps Registry</h2><p class="muted">Existing apps and future app registration.</p><div id="appList">${apps.map(a=>`<div class="item"><div><strong>${esc(a.appName||a.id)}</strong><span class="muted small">${esc(a.id)} · ${esc(a.firebaseProjectId||"No project")}</span></div><button class="secondary" onclick="openContent('${esc(a.id)}')">Manage</button></div>`).join("")}</div><h3 class="section">＋ Add App</h3><div class="grid"><div class="field"><label>App Name</label><input id="newName" placeholder="New app name"></div><div class="field"><label>Unique App ID (lowercase)</label><input id="newId" placeholder="new_app_id"></div><div class="field"><label>Firebase Project ID</label><input id="newProject" placeholder="firebase-project-id"></div></div><div class="field"><label>Firebase Web App Config JSON (optional)</label><textarea id="newConfig" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea><div class="hint">Firebase Console → Project settings → Your apps → Web app → SDK setup and configuration. JSON bharne par future app isi panel se connect ho sakti hai.</div></div><div class="field"><label>Status</label><select id="newStatus"><option value="planned">Planned</option><option value="active">Active</option></select></div><button onclick="addApp()">Save New App</button><div class="hint">Firebase config optional hai; bina config ke app registry mein add hogi, lekin content connection tab tak nahi chalega.</div>`;}
+
 async function addApp(){
- const name=$("newName").value.trim(),id=$("newId").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"_"),project=$("newProject").value.trim(),status=$("newStatus").value;
- if(!name||!id||!project)return msg("App Name, App ID aur Firebase Project ID bharein.","error");
- if(apps.some(a=>a.id===id))return msg("Ye App ID pehle se registered hai.","error");
- let firebaseConfig=null;const rawConfig=$("newConfig").value.trim();
- if(rawConfig){try{firebaseConfig=JSON.parse(rawConfig);if(!firebaseConfig.projectId||firebaseConfig.projectId!==project||!firebaseConfig.apiKey||!firebaseConfig.appId)throw new Error("Config mein apiKey, appId aur matching projectId zaroori hain.");}catch(e){return msg("Firebase Config JSON invalid: "+e.message,"error");}}
- try{
-  const record={appName:name,appId:id,firebaseProjectId:project,status,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-  if(firebaseConfig)record.firebaseConfig=firebaseConfig;
-  await db.collection("apps").doc(id).set(record);
-  await db.collection("app_modules").doc(id).set({appId:id,enabled:true,modules:[],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-  apps.push({id,appName:name,firebaseProjectId:project,status,firebaseConfig});
-  msg("App central registry mein add ho gaya. Har app ka Firebase project alag hi rahega.","success");appsPage();
- }catch(e){msg("App save failed: "+e.message,"error");}
+const name=$("newName").value.trim(),id=$("newId").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"_"),project=$("newProject").value.trim(),status=$("newStatus").value;
+if(!name||!id||!project)return msg("App Name, App ID aur Firebase Project ID bharein.","error");
+if(apps.some(a=>a.id===id))return msg("Ye App ID pehle se registered hai.","error");
+let firebaseConfig=null;const rawConfig=$("newConfig").value.trim();
+if(rawConfig){try{firebaseConfig=JSON.parse(rawConfig);if(!firebaseConfig.projectId||firebaseConfig.projectId!==project||!firebaseConfig.apiKey||!firebaseConfig.appId)throw new Error("Config mein apiKey, appId aur matching projectId zaroori hain.");}catch(e){return msg("Firebase Config JSON invalid: "+e.message,"error");}}
+try{
+const record={appName:name,appId:id,firebaseProjectId:project,status,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+if(firebaseConfig)record.firebaseConfig=firebaseConfig;
+await db.collection("apps").doc(id).set(record);
+await db.collection("app_modules").doc(id).set({appId:id,enabled:true,modules:[],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+apps.push({id,appName:name,firebaseProjectId:project,status,firebaseConfig});
+msg("App central registry mein add ho gaya. Har app ka Firebase project alag hi rahega.","success");appsPage();
+}catch(e){msg("App save failed: "+e.message,"error");}
 }
+
 function openContent(id){selectedApp=apps.find(a=>a.id===id)||apps[0];page("content");}
+
 function contentPage(){const a=selectedApp||apps[0];$("contentArea").innerHTML=`<h2>Content Management</h2><div class="field"><label>Select App</label><select id="contentApp" onchange="selectedApp=apps.find(a=>a.id===this.value);contentPage()">${apps.map(x=>`<option value="${esc(x.id)}" ${x.id===a.id?"selected":""}>${esc(x.appName||x.id)}</option>`).join("")}</select></div><div class="tabs">${(MODULES[a.id]||["General Content"]).map((m,i)=>`<button class="${i===0?"active":""}" onclick="setModule('${esc(m)}',this)">${esc(m)}</button>`).join("")}</div><div id="formArea"></div><h3 class="section">Recent saved items</h3><div id="savedItems">Loading…</div>`;setModule((MODULES[a.id]||["General Content"])[0],document.querySelector(".tabs button"));loadItems();}
+
 let currentModule="";
 function fieldsFor(appId,module){
 const common=[["title","Title","text"],["description","Description","textarea"]];
@@ -149,60 +232,59 @@ if(appId==="qalivo")return [...common,["speaker","Kiska Bayan Hai (Speaker / Rec
 if(appId==="kaamcash")return [...common,["taskApp","Task / App","text"],["appUrl","App URL","url"],["apkUrl","App APK URL","url"],["apkFile","App APK Upload","file"],["logoUrl","Logo URL","url"],["logoFile","Logo Upload","file"],["testingUrl","App Testing URL Link","url"],["coin","Coin Reward","number"],["category","Category","select:Install App,Signup,Survey,Other"],["instructions","Task Instructions","textarea"],["proofType","Task Proof Type","select:Screenshot,URL,Text,Other"],["totalLimit","Total Task Limit","number"],["perUserLimit","Per User Limit","number"],["startDate","Start Date","date"],["endDate","End Date","date"],["status","Status","select:Draft,Active,Paused,Completed"]];
 return [...common,["content","Content","textarea"],["imageUrl","Image URL","url"],["videoUrl","Video URL","url"],["audioUrl","Audio URL","url"],["pdfUrl","PDF URL","url"]];
 }
+
 function setModule(m,btn){currentModule=m;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b===btn));const fs=fieldsFor(selectedApp.id,m);$("formArea").innerHTML=`<h3>${esc(m)} — Add / Edit</h3><form id="entryForm" onsubmit="saveContent(event)"><div class="grid">${fs.map(([key,label,type])=>fieldHtml(key,label,type)).join("")}</div><div class="field"><label>Publish Status</label><select id="publishStatus"><option value="draft">Draft</option><option value="published">Published</option><option value="unpublished">Unpublished</option></select></div><div class="row"><button type="submit">Save Content</button><button type="button" class="secondary" onclick="document.getElementById('entryForm').reset()">Clear Form</button></div><div class="hint">File chooser abhi file ka naam select karega; actual upload connector Cloudflare/Telegram service banne ke baad enable hoga. Filhaal URL fields se media link save karein.</div></form>`;}
+
 function fieldHtml(k,l,t){if(t==="check")return `<div class="field"><label class="check"><input name="${k}" type="checkbox" value="true"> ${esc(l)}</label></div>`;if(t==="textarea")return `<div class="field"><label>${esc(l)}</label><textarea name="${k}" placeholder="${esc(l)}"></textarea></div>`;if(t==="file")return `<div class="field filebox"><label>${esc(l)}</label><input name="${k}" type="file" accept="${k.toLowerCase().includes("image")||k.toLowerCase().includes("logo")||k.toLowerCase().includes("thumbnail")?".jpg,.jpeg,.png,.webp":k.toLowerCase().includes("video")?".mp4,.webm":k.toLowerCase().includes("audio")?".mp3,.m4a,.wav":k.toLowerCase().includes("pdf")?".pdf":k.toLowerCase().includes("apk")?".apk": "*/*"}"><div class="hint">File upload service abhi connect nahi hai.</div></div>`;if(t.startsWith("select:"))return `<div class="field"><label>${esc(l)}</label><select name="${k}">${t.slice(7).split(",").map(x=>`<option>${esc(x)}</option>`).join("")}</select></div>`;return `<div class="field"><label>${esc(l)}</label><input name="${k}" type="${t}" placeholder="${esc(l)}" ${t==="number"?'min="0"':""}></div>`;}
-async function saveContent(e){e.preventDefault();const a=selectedApp;let ad;try{ad=await ensureAppDb(a);}catch(err){return msg("App connection failed: "+err.message,"error");}const data={};new FormData(e.target).forEach((v,k)=>{if(v instanceof File){if(v.name)data[k+"SelectedFileName"]=v.name;}else data[k]=v;});for(const [k,l,t] of fieldsFor(a.id,currentModule)){if(t==="check")data[k]=!!e.target.elements[k]?.checked;}data.appId=a.id;data.appName=a.appName||a.id;data.module=currentModule;data.status=$("publishStatus").value;data.createdAt=firebase.firestore.FieldValue.serverTimestamp();data.updatedAt=firebase.firestore.FieldValue.serverTimestamp();try{await ad.collection("admin_content").add(data);msg("Content metadata "+a.appName+" ke Firebase project mein save ho gaya. File upload abhi pending integration hai.","success");e.target.reset();loadItems();}catch(err){msg("Content save failed: "+err.message,"error");}}
-async function loadItems(){const a=selectedApp;try{const ad=await ensureAppDb(a);const s=await ad.collection("admin_content").where("module","==",currentModule).limit(20).get();$("savedItems").innerHTML=s.empty?'<p class="muted">Abhi koi saved item nahi.</p>':s.docs.map(d=>{const x=d.data();return `<div class="item"><div><strong>${esc(x.title||"(No title)")}</strong><span class="muted small">${esc(x.description||"")} · ${esc(x.status||"draft")}</span></div><button class="danger" onclick="deleteItem('${d.id}')">Delete</button></div>`}).join("");}catch(e){$("savedItems").innerHTML=`<div class="notice error">Read failed: ${esc(e.message)}. App ke Firestore rules/permissions check karne honge.</div>`;}}
-async function deleteItem(id){if(!confirm("Is content record ko delete karein?"))return;try{const ad=await ensureAppDb(selectedApp);await ad.collection("admin_content").doc(id).delete();msg("Record deleted.","success");loadItems();}catch(e){msg("Delete failed: "+e.message,"error");}}
+
+// ---------- Save / Read / Delete ----------
+async function saveContent(e){
+  e.preventDefault();
+  const a=selectedApp,form=e.target;
+  const data={};
+  new FormData(form).forEach((v,k)=>{if(v instanceof File){if(v.name)data[k+"SelectedFileName"]=v.name;}else data[k]=v;});
+  for(const [k,l,t] of fieldsFor(a.id,currentModule)){if(t==="check")data[k]=!!form.elements[k]?.checked;}
+  data.appId=a.id;data.appName=a.appName||a.id;data.module=currentModule;data.status=$("publishStatus").value;
+  data.createdAt=firebase.firestore.FieldValue.serverTimestamp();data.updatedAt=firebase.firestore.FieldValue.serverTimestamp();
+  msg("Saving… ("+projectOf(a)+")","notice");
+  try{
+    const ref=await withRetry(a,ad=>ad.collection("admin_content").add(data));
+    msg("Saved ✓ "+(a.appName||a.id)+" → "+projectOf(a)+"/admin_content ("+ref.id+")","success");
+    form.reset();loadItems();
+  }catch(err){
+    console.error("Save failed",err);
+    $("message").innerHTML=errHtml("Save failed: ",err,a)+'<div class="hint">Aapka form data safe hai, clear nahi kiya gaya. Fix ke baad dobara Save dabayein.</div>';
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+}
+
+async function loadItems(){
+  const a=selectedApp;
+  try{
+    const s=await withRetry(a,ad=>ad.collection("admin_content").where("module","==",currentModule).limit(20).get());
+    $("savedItems").innerHTML=s.empty?'<p class="muted">Abhi koi saved item nahi.</p>':s.docs.map(d=>{const x=d.data();return `<div class="item"><div><strong>${esc(x.title||"(No title)")}</strong><span class="muted small">${esc(x.description||"")} · ${esc(x.status||"draft")}</span></div><button class="danger" onclick="deleteItem('${d.id}')">Delete</button></div>`}).join("");
+  }catch(e){
+    console.error("Read failed",e);
+    $("savedItems").innerHTML=errHtml("Read failed: ",e,a);
+  }
+}
+
+async function deleteItem(id){
+  if(!confirm("Is content record ko delete karein?"))return;
+  const a=selectedApp;
+  try{await withRetry(a,ad=>ad.collection("admin_content").doc(id).delete());msg("Record deleted.","success");loadItems();}
+  catch(e){$("message").innerHTML=errHtml("Delete failed: ",e,a);window.scrollTo({top:0,behavior:"smooth"});}
+}
+
+// ---------- AdMob ----------
 function adsPage(){$("contentArea").innerHTML=`<h2>All Apps — AdMob Control</h2><p class="muted">Har app ki ad settings alag save hongi. AdMob IDs apne AdMob account se paste karein.</p><div class="field"><label>Select App</label><select id="adsApp" onchange="loadAdForm()">${apps.map(a=>`<option value="${esc(a.id)}">${esc(a.appName||a.id)}</option>`).join("")}</select></div><div id="adForm"></div>`;loadAdForm();}
 function loadAdForm(){const id=$("adsApp").value;const a=apps.find(x=>x.id===id);$("adForm").innerHTML=`<h3>${esc(a.appName||id)}</h3><div class="field"><label>AdMob App ID</label><input id="adAppId" placeholder="ca-app-pub-...~..."></div><div class="grid">${["banner","interstitial","rewarded","native","appOpen"].map(k=>`<div class="card"><label class="check"><input type="checkbox" id="${k}On"> ${k} Ads ON</label><div class="field"><label>${k} Ad Unit ID</label><input id="${k}Id" placeholder="ca-app-pub-.../..."></div></div>`).join("")}</div><div class="field"><label>Interstitial frequency (after N actions)</label><input id="adFrequency" type="number" min="1" value="3"></div><button onclick="saveAds()">Save AdMob Settings</button><div class="hint">Settings central Firestore apps/{appId}/admob mein save hongi. App ko in settings ko read karne ke liye separately integrate karna hoga.</div>`;loadAds(id);}
 async function loadAds(id){try{const d=await db.collection("apps").doc(id).collection("admob").doc("config").get();if(!d.exists)return;const x=d.data();$("adAppId").value=x.admobAppId||"";$("adFrequency").value=x.interstitialFrequency||3;["banner","interstitial","rewarded","native","appOpen"].forEach(k=>{$(k+"On").checked=!!x[k+"Enabled"];$(k+"Id").value=x[k+"AdUnitId"]||"";});}catch(e){console.warn(e);}}
 async function saveAds(){const id=$("adsApp").value,x={admobAppId:$("adAppId").value.trim(),interstitialFrequency:Number($("adFrequency").value)||3,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};["banner","interstitial","rewarded","native","appOpen"].forEach(k=>{x[k+"Enabled"]=$(k+"On").checked;x[k+"AdUnitId"]=$(k+"Id").value.trim();});try{await db.collection("apps").doc(id).collection("admob").doc("config").set(x,{merge:true});msg("AdMob settings central registry mein save ho gayi. App-side remote config integration alag se karni hogi.","success");}catch(e){msg("AdMob save failed: "+e.message,"error");}}
+
 function adminsPage(){$("contentArea").innerHTML=`<h2>Admin Roles</h2><div class="notice">Superadmin access abhi aapke central_admins/{UID} document aur Firestore Rules se verify hota hai. Is panel se roles create/update nahi honge, kyunki current security rules admin documents ke client-side writes block karte hain.</div><p>Recommended roles: <b>superadmin</b>, <b>operator</b>, <b>content_manager</b>, <b>support</b>. Role provisioning secure trusted backend se karna hoga.</p>`;}
-function settingsPage(){$("contentArea").innerHTML=`<h2>System Settings</h2><div class="card"><h3>Firebase separation</h3><p class="muted">Central project: mewat-central-admin. App content projects are kept separate.</p><p>Known app configs: Mewat Connect, KaamCash, Sout Al Haq, QALIVO.</p><p>Pending Web App configs: Nanhe Learning Hub and Sout Al Qalb.</p></div><div class="notice">Media file upload service is not active yet because Cloudflare Worker code has not been created. Use direct media URLs until that integration is ready.</div><div class="card"><h3>App project login requirement</h3><p>Central login ke baad panel selected app ke Firebase Authentication mein bhi same email/password se sign in karta hai. Har app project mein central admin email ka Auth user create aur verify hona chahiye.</p><p class="muted small">Password sirf active browser session ki memory mein rehta hai; localStorage ya Firestore mein save nahi hota. Har app project ke Firestore rules mein admin_content collection ko verified admin email ke liye explicitly allow karein. Database ko public read/write na karein.</p></div><div class="card"><h3>Firestore collection used by this panel</h3><code>admin_content</code><p class="muted small">This panel stores content metadata in each configured app project. Existing app collections are not overwritten.</p></div>`;}
-// ===== PATCH: app session restore + password fallback =====
-const appDbCache={};
-function waitAuthReady(authObj){return new Promise(res=>{const un=authObj.onAuthStateChanged(()=>{un();res();});});}
 
-ensureAppDb=function(a){
-  if(!appDbCache[a.id]){
-    appDbCache[a.id]=_connectAppDb(a).catch(e=>{delete appDbCache[a.id];throw e;});
-  }
-  return appDbCache[a.id];
-};
-
-async function _connectAppDb(a){
-  const cfg=APP_CONFIGS[a.id]||a.firebaseConfig;
-  if(!cfg)throw new Error("[CFG_MISSING] Firebase config missing for "+(a.appName||a.id));
-  const name="app_"+a.id;
-  if(!firebase.apps.some(x=>x.name===name))firebase.initializeApp(cfg,name);
-  const sApp=firebase.app(name),sAuth=sApp.auth();
-  const cu=auth.currentUser;
-  if(!cu)throw new Error("[CENTRAL_NO_USER] Central session nahi mila. Dobara login karein.");
-
-  await waitAuthReady(sAuth);            // saved session restore hone tak ruko
-  let tu=sAuth.currentUser;
-  if(tu&&tu.email!==cu.email){await sAuth.signOut();tu=null;}
-
-  if(!tu){
-    if(!appAdminPassword){
-      const pw=prompt("App project ("+cfg.projectId+") ke liye "+cu.email+" ka password dalein (sirf is session ke liye):");
-      if(!pw)throw new Error("[APP_PASSWORD_REQUIRED] Password nahi diya. Project: "+cfg.projectId);
-      appAdminPassword=pw;
-    }
-    try{tu=(await sAuth.signInWithEmailAndPassword(cu.email,appAdminPassword)).user;}
-    catch(e){
-      if(["auth/wrong-password","auth/invalid-credential","auth/user-not-found"].includes(e.code))appAdminPassword="";
-      throw new Error("["+(e.code||"APP_SIGNIN_FAILED")+"] "+cu.email+" ka user project "+cfg.projectId+" mein nahi hai ya password galat hai.");
-    }
-  }
-  if(!tu.emailVerified){
-    try{await tu.sendEmailVerification();}catch(_){}
-    throw new Error("[EMAIL_NOT_VERIFIED] "+cu.email+" project "+cfg.projectId+" mein verify nahi hai. Verification mail bhej di gayi.");
-  }
-  return sApp.firestore();
-}
-
-// logout par cache saaf
-auth.onAuthStateChanged(u=>{if(!u)for(const k in appDbCache)delete appDbCache[k];});
-// ===== END PATCH =====</script></body></html>
+function settingsPage(){$("contentArea").innerHTML=`<h2>System Settings</h2><div class="card"><h3>Firebase separation</h3><p class="muted">Central project: mewat-central-admin. App content projects are kept separate.</p><p>Known app configs: Mewat Connect, KaamCash, Sout Al Haq, QALIVO.</p><p>Pending Web App configs: Nanhe Learning Hub and Sout Al Qalb.</p></div><div class="notice">Media file upload service is not active yet because Cloudflare Worker code has not been created. Use direct media URLs until that integration is ready.</div><div class="card"><h3>App project login requirement</h3><p>Central login ke baad panel selected app ke Firebase Authentication mein bhi same email se sign in karta hai. Har app project mein central admin email ka Auth user create aur <b>verify</b> hona chahiye (ya rules mein UID check use karein).</p><p class="muted small">App session browser mein restore hota hai. Agar restore na ho to password ka prompt aata hai; password sirf memory mein rehta hai, localStorage ya Firestore mein save nahi hota. Verification mail sirf button dabane par jati hai, 10 minute mein ek baar.</p></div><div class="card"><h3>Firestore collection used by this panel</h3><code>admin_content</code><p class="muted small">This panel stores content metadata in each configured app project. Existing app collections are not overwritten.</p></div>`;}
+</script>
+</body>
+</html>
