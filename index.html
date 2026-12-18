@@ -240,8 +240,8 @@ const centralApp = firebase.initializeApp(CENTRAL_CONFIG, "central");
 const auth = centralApp.auth();
 const db = centralApp.firestore();
 
-let apps = DEFAULT_APPS.slice();
-let selectedApp = apps[0];
+apps = DEFAULT_APPS.slice();
+selectedApp = apps[0];
 const secondary = {};            // appKey -> { app, auth, db, projectId, email }
 const appPasswords = new Map();  // appKey -> password (memory only)
 
