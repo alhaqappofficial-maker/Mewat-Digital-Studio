@@ -1,357 +1,114 @@
-/**
- * mewat-image-proxy  (Cloudflare Worker, ES module)  v2
- *
- * POST /upload  multipart: file, kind(image|audio|video|pdf), app   -> { ok, url, fileId, name, size, kind, mime }
- *     Auth (any ONE):
- *       Authorization: Bearer <Firebase ID token>   (panel; uid must be in ADMIN_UIDS)
- *       X-Upload-Secret: <KaamCash_UPLOAD_SECRET>   (server to server, e.g. KaamCash backend)
- *       X-Api-Key: <SEND_API_KEY>                   (server to server)
- * POST /send    same as /upload, or JSON {"text":"..."} -> Telegram message.  Auth: X-Api-Key or X-Upload-Secret only.
- * GET  /f/<fileId>/<name.ext>   public streaming proxy (Range supported). Bot token never leaves the Worker.
- * GET  /image?file_id=<id>      legacy alias of /f/ (images only)
- * GET  /health
- *
- * SECRETS (Dashboard > Settings > Variables and Secrets > type "Secret"):
- *   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, SEND_API_KEY, KaamCash_UPLOAD_SECRET,
- *   FIREBASE_DATABASE_URL (optional), FIREBASE_DB_AUTH (optional, RTDB auth token/secret for logging)
- * VARIABLES (plain text, not sensitive):
- *   ALLOWED_ORIGINS, FIREBASE_PROJECT_IDS, ADMIN_UIDS, MAX_UPLOAD_MB (default/max 20)
- */
-const JWK_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
-const HARD_MAX_MB = 20;
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mewat Digital Studio · Master Admin</title>
+<style>
+:root{--g:#f2c85b;--bg:#04261c}*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:15px system-ui,sans-serif;color:#f4efdc;min-height:100vh;background:radial-gradient(800px 500px at 10% -10%,#12805a66,transparent),var(--bg)}
+.card{background:linear-gradient(160deg,#ffffff1f,#0e4a3699);border:1px solid #f2c85b88;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 4px 0 #6b4a0e,0 14px 22px #0008}
+h1,h2,h3{background:linear-gradient(#fff2b8,var(--g) 50%,#a9781f);-webkit-background-clip:text;background-clip:text;color:transparent}
+input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border-radius:10px;border:1px solid #f2c85b66;background:#02180fcc;color:inherit;font:inherit}
+label{font-size:12px;color:#a9c4b5}small{color:#a9c4b5}
+.btn{cursor:pointer;border:1px solid #6b4a0e;border-radius:10px;padding:9px 14px;font-weight:700;color:#2b1c00;background:linear-gradient(#ffe58f,var(--g) 50%,#c8922c);box-shadow:0 3px 0 #7a5410}
+.btn:active{transform:translateY(3px);box-shadow:none}.btn.r{color:#fff;background:linear-gradient(#f0786f,#a02a22);border-color:#4a0f0a;box-shadow:0 3px 0 #4a0f0a}.btn.s{padding:5px 10px;font-size:13px}.btn:disabled{opacity:.5}
+#login{min-height:100vh;display:grid;place-items:center;padding:16px}#login .card{width:100%;max-width:380px}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#04261cee;position:sticky;top:0;z-index:5;border-bottom:1px solid #f2c85b66}header b{flex:1;color:var(--g)}header select{width:auto;margin:0}
+nav{display:flex;gap:6px;padding:8px 12px;overflow-x:auto}nav .btn{flex:none;opacity:.7}nav .btn.on{opacity:1}
+main{padding:0 12px 40px;max-width:760px;margin:auto}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.b{display:inline-block;padding:2px 9px;border-radius:99px;border:1px solid var(--g);font-size:11px;margin:3px 4px 3px 0}.ok{border-color:#4fe0a0;color:#8dffc8}.no{border-color:#e0584f;color:#ff9d96}
+#toast{position:fixed;top:10px;left:10px;right:10px;z-index:99;display:grid;gap:6px;pointer-events:none}#toast div{background:#06382a;border:1px solid var(--g);padding:10px;border-radius:10px}#toast .e{border-color:#e0584f;background:#3a1210}
+</style></head><body>
+<div id="toast"></div>
+<section id="login" hidden><form id="lf" class="card"><h1>Mewat Digital Studio</h1><small>Master Admin Panel</small><br><br>
+<input id="em" type="email" placeholder="Admin email" required autocomplete="username"><input id="pw" type="password" placeholder="Password" required autocomplete="current-password"><button class="btn" id="lb" style="width:100%">Login</button></form></section>
+<div id="app" hidden><header><b>MEWAT DIGITAL STUDIO</b><small id="bld"></small><select id="appsel"></select></header><nav id="tabs"></nav><main id="view"></main></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,query,where,limit,getDocs,updateDoc,deleteDoc,doc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const BUILD="1.3";
+// FILL: Firebase Console > mewat-central-admin > Project settings > Your apps > Web app
+const CENTRAL={apiKey:"PASTE_CENTRAL_API_KEY",authDomain:"mewat-central-admin.firebaseapp.com",projectId:"mewat-central-admin",storageBucket:"PASTE",messagingSenderId:"PASTE",appId:"PASTE"};
+const MC={apiKey:"AIzaSyB6qjtZkTSZNnx2an59FXLq13sCHrYPH8w",authDomain:"mewat-connect-community.firebaseapp.com",projectId:"mewat-connect-community",storageBucket:"mewat-connect-community.firebasestorage.app",messagingSenderId:"46913709556",appId:"1:46913709556:web:e0a57f568276b9104245a1"};
+const API="https://mewat-central-admin-api.alhaqapp-official.workers.dev",UP="https://mewat-image-proxy.alhaqapp-official.workers.dev";
+const NAMES={"sout-al-haq":"Sout Al Haq","mewat-connect-community":"Mewat Connect: Community","qalivo-audio":"QALIVO","kaamcash-15073":"KaamCash","sout-al-qalb":"Sout Al Qalb","nanhe-learning-hub":"Nanhe Learning Hub"};
+const auth=getAuth(initializeApp(CENTRAL)),mapp=initializeApp(MC,"mc"),mauth=getAuth(mapp),mdb=getFirestore(mapp);
+const $=(s)=>document.querySelector(s);
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(n,v)}k.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c instanceof Node?c:document.createTextNode(c))});return e};
+const toast=(m,err)=>{const d=h("div",{class:err?"e":""},m);$("#toast").append(d);setTimeout(()=>d.remove(),5000)};
+let PW="",appId="qalivo-audio",tab="dash";
 
-const KINDS = {
-  image: { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" },
-  audio: { mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", wav: "audio/wav" },
-  video: { mp4: "video/mp4", webm: "video/webm" },
-  pdf: { pdf: "application/pdf" },
-};
-const MIME_BY_EXT = Object.assign({}, ...Object.values(KINDS));
+async function api(path,o={}){const hd={Authorization:"Bearer "+await auth.currentUser.getIdToken()};let body;
+  if(o.body){hd["Content-Type"]="application/json";body=JSON.stringify(o.body)}
+  const c=new AbortController(),tm=setTimeout(()=>c.abort(),60000);
+  try{const r=await fetch(API+path,{method:o.method||"GET",headers:hd,body,signal:c.signal});let j=null;try{j=await r.json()}catch(e){}
+    if(!r.ok){const e=new Error((j&&j.message)||"API "+r.status);e.code=j&&j.error;throw e}return j}
+  catch(e){if(e.name==="AbortError")throw new Error("API timeout");if(e.message==="Failed to fetch")throw new Error("API unreachable ya CORS block (ALLOWED_ORIGINS check karo)");throw e}
+  finally{clearTimeout(tm)}}
+async function upload(file){if(file.size>20*1024*1024)throw new Error("File 20 MB se badi hai");
+  const fd=new FormData();fd.append("file",file);let r;
+  try{r=await fetch(UP+"/upload",{method:"POST",headers:{Authorization:"Bearer "+await auth.currentUser.getIdToken()},body:fd})}catch(e){throw new Error("Upload service unreachable ya CORS block")}
+  let j=null;try{j=await r.json()}catch(e){}if(!r.ok||!j||!j.success)throw new Error((j&&j.error)||"Upload failed "+r.status);return j.url}
 
-let cachedKeys = [];
-let keysExpiry = 0;
-const hits = new Map();
+// ---------- Auth ----------
+$("#lf").onsubmit=async e=>{e.preventDefault();const b=$("#lb");b.disabled=true;
+  try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value);PW=$("#pw").value;$("#pw").value=""}catch(x){toast(x.code==="auth/invalid-credential"?"Wrong email ya password":x.message,1)}b.disabled=false};
+onAuthStateChanged(auth,u=>{$("#login").hidden=!!u;$("#app").hidden=!u;if(u)show()});
 
-class HttpError extends Error {
-  constructor(status, code, message) { super(message || code); this.status = status; this.code = code; }
-}
+// ---------- Shell ----------
+$("#bld").textContent="BUILD "+BUILD;
+$("#appsel").append(...Object.entries(NAMES).map(([id,n])=>h("option",{value:id},n)));$("#appsel").value=appId;
+$("#appsel").onchange=e=>{appId=e.target.value;show()};
+const TABS=[["dash","Dashboard"],["content","Content Upload"],["posts","Connect Posts"],["out","Logout"]];
+$("#tabs").append(...TABS.map(([k,l])=>h("button",{class:"btn s","data-k":k,onclick:async()=>{if(k==="out"){PW="";await signOut(mauth).catch(()=>{});return signOut(auth)}tab=k;show()}},l)));
+function show(){document.querySelectorAll("#tabs .btn").forEach(b=>b.classList.toggle("on",b.dataset.k===tab));
+  const v=$("#view");v.replaceChildren(h("p",{},"Loading..."));({dash,content,posts})[tab](v).catch(e=>v.replaceChildren(h("div",{class:"card"},"Error: "+e.message)))}
 
-const list = (v) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
-const enc = new TextEncoder();
-async function safeEqual(a, b) {
-  if (!a || !b) return false;
-  const [x, y] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
-  const p = new Uint8Array(x), q = new Uint8Array(y);
-  let d = 0; for (let i = 0; i < p.length; i++) d |= p[i] ^ q[i];
-  return d === 0;
-}
-const b64uBytes = (s) => {
-  const t = s.replace(/-/g, "+").replace(/_/g, "/");
-  return Uint8Array.from(atob(t + "=".repeat((4 - (t.length % 4)) % 4)), (c) => c.charCodeAt(0));
-};
-const b64uJson = (s) => JSON.parse(new TextDecoder().decode(b64uBytes(s)));
+// ---------- Dashboard ----------
+async function dash(v){const[a,b]=await Promise.all([fetch(API+"/health").then(r=>r.json()).catch(()=>null),fetch(UP+"/health").then(r=>r.json()).catch(()=>null)]);
+  const chip=(t,ok)=>h("span",{class:"b "+(ok?"ok":"no")},t);
+  v.replaceChildren(h("div",{class:"card"},h("h3",{},"Services"),chip("Central API",!!(a&&a.ok)),chip("Upload service",!!(b&&b.ok&&b.telegram)),h("br"),h("small",{},"Build "+BUILD+" · "+auth.currentUser.email)),
+    h("div",{class:"card"},h("h3",{},"Apps"),Object.entries(NAMES).map(([id,n])=>chip(n+((a&&a.apps&&a.apps[id])?"":" · Config Pending"),!!(a&&a.apps&&a.apps[id])))))}
 
-async function firebaseKeys() {
-  if (cachedKeys.length && Date.now() < keysExpiry) return cachedKeys;
-  const r = await fetch(JWK_URL);
-  if (!r.ok) throw new HttpError(503, "AUTH_KEYS_UNAVAILABLE", "Login keys unavailable, try again.");
-  cachedKeys = (await r.json()).keys || [];
-  keysExpiry = Date.now() + 300000;
-  return cachedKeys;
-}
+// ---------- Content ----------
+async function content(v){const F={};const fld=(k,l,el)=>{F[k]=el;return[h("label",{},l),el]};
+  const mod=h("input",{list:"mods",placeholder:"Hamd / Naat / Quran / Task..."});
+  const status=h("select",{},h("option",{value:"draft"},"draft"),h("option",{value:"published"},"published"));
+  const feat=h("input",{type:"checkbox",style:"width:auto"});
+  const mk=(k,t)=>h("input",{type:t||"text"});
+  const up=(k,label,accept)=>{const f=h("input",{type:"file",accept}),msg=h("small",{});
+    f.onchange=async()=>{const x=f.files[0];if(!x)return;msg.textContent="Uploading...";try{F[k].value=await upload(x);msg.textContent="Upload ho gaya, link bhar diya."}catch(e){msg.textContent="Upload fail: "+e.message+". URL manually paste kar sakte ho.";f.value=""}};return[h("label",{},label),f,msg]};
+  const form=h("form",{class:"card"},h("datalist",{id:"mods"},["Hamd","Naat","Quran","Tasks","Offers"].map(x=>h("option",{value:x}))),
+    h("h3",{},"New item · "+NAMES[appId]),...fld("module","Module",mod),...fld("category","Category",mk()),...fld("title","Title *",mk()),...fld("description","Description",h("textarea",{rows:3})),
+    ...fld("speaker","Speaker / Reciter",mk()),...fld("language","Language",mk()),...fld("duration","Duration",mk()),
+    ...up("audioUrl","Audio file (MP3/M4A/AAC/OGG/WAV, max 20 MB)","audio/*"),...fld("audioUrl","Audio URL",mk("url")),
+    ...up("imageUrl","Image / logo file (JPG/PNG/WEBP, max 20 MB)","image/jpeg,image/png,image/webp"),...fld("imageUrl","Image URL",mk("url")),
+    h("label",{},"Featured "),feat,...fld("status","Status",status),h("small",{},"APK: file upload nahi hota, direct link URL field mein daalo."),h("br"),h("button",{class:"btn",id:"sv"},"Save"));
+  const list=h("div",{class:"card"},"Loading...");
+  const load=async()=>{try{const{items}=await api("/content?app="+appId+"&limit=20");list.replaceChildren(h("div",{class:"row"},h("h3",{style:"flex:1"},"Recent saved items"),h("button",{type:"button",class:"btn s",onclick:load},"Refresh")),
+    ...(items.length?items.map(it=>h("div",{class:"row",style:"margin:6px 0"},h("span",{style:"flex:1"},(it.title||it.id)+" · "+(it.module||"")+" "),h("span",{class:"b "+(it.status==="published"?"ok":"")},it.status||""),
+      h("button",{type:"button",class:"btn r s",onclick:async()=>{if(!confirm("Delete karna hai?"))return;try{await api("/content?app="+appId+"&id="+encodeURIComponent(it.id),{method:"DELETE"});toast("Deleted");load()}catch(e){toast(e.message,1)}}},"Delete"))):[h("small",{},"Abhi koi item nahi")]))}
+    catch(e){list.replaceChildren(h("p",{},e.code==="app_not_configured"?"Config Pending: is app ka SA secret abhi wire nahi hua.":"Error: "+e.message),h("button",{type:"button",class:"btn s",onclick:load},"Retry"))}};
+  form.onsubmit=async e=>{e.preventDefault();const t=F.title.value.trim();if(t.length<2)return toast("Title daalo",1);
+    const d={appId,appName:NAMES[appId],module:F.module.value.trim(),category:F.category.value.trim(),title:t,description:F.description.value.trim(),speaker:F.speaker.value.trim(),language:F.language.value.trim(),duration:F.duration.value.trim(),audioUrl:F.audioUrl.value.trim(),imageUrl:F.imageUrl.value.trim(),featured:feat.checked,status:F.status.value,updatedAt:new Date().toISOString()};
+    if(d.status==="published"&&!d.audioUrl&&!d.imageUrl)return toast("Published ke liye audio ya image URL zaroori hai",1);
+    for(const k of["audioUrl","imageUrl"])if(d[k]&&!/^https:\/\/\S+$/.test(d[k]))return toast(k+" https:// se shuru hona chahiye",1);
+    const b=$("#sv");b.disabled=true;try{await api("/content?app="+appId,{method:"POST",body:{data:d}});toast("Saved"+(d.audioUrl||d.imageUrl?" (media link attached)":""));load()}catch(x){toast(x.message,1)}b.disabled=false};
+  v.replaceChildren(form,list);load()}
 
-async function verifyIdToken(token, projectIds) {
-  const parts = String(token || "").split(".");
-  if (parts.length !== 3) throw new HttpError(401, "LOGIN_REQUIRED", "Login required.");
-  let header, claims;
-  try { header = b64uJson(parts[0]); claims = b64uJson(parts[1]); } catch { throw new HttpError(401, "LOGIN_REQUIRED", "Login required."); }
-  if (header.alg !== "RS256" || !header.kid) throw new HttpError(401, "LOGIN_REQUIRED", "Login required.");
-  let jwk = (await firebaseKeys()).find((k) => k.kid === header.kid);
-  if (!jwk) { cachedKeys = []; keysExpiry = 0; jwk = (await firebaseKeys()).find((k) => k.kid === header.kid); }
-  if (!jwk) throw new HttpError(401, "LOGIN_REQUIRED", "Login required.");
-/**
- * mewat-image-proxy  (Cloudflare Worker, ES module)  v2
- *
- * POST /upload  multipart: file, kind(image|audio|video|pdf), app   -> { ok, url, fileId, name, size, kind, mime }
- *     Auth (any ONE):
- *       Authorization: Bearer <Firebase ID token>   (panel; uid must be in ADMIN_UIDS)
- *       X-Upload-Secret: <KaamCash_UPLOAD_SECRET>   (server to server, e.g. KaamCash backend)
- *       X-Api-Key: <SEND_API_KEY>                   (server to server)
- * POST /send    same as /upload, or JSON {"text":"..."} -> Telegram message.  Auth: X-Api-Key or X-Upload-Secret only.
- * GET  /f/<fileId>/<name.ext>   public streaming proxy (Range supported). Bot token never leaves the Worker.
- * GET  /image?file_id=<id>      legacy alias of /f/ (images only)
- * GET  /health
- *
- * SECRETS (Dashboard > Settings > Variables and Secrets > type "Secret"):
- *   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, SEND_API_KEY, KaamCash_UPLOAD_SECRET,
- *   FIREBASE_DATABASE_URL (optional), FIREBASE_DB_AUTH (optional, RTDB auth token/secret for logging)
- * VARIABLES (plain text, not sensitive):
- *   ALLOWED_ORIGINS, FIREBASE_PROJECT_IDS, ADMIN_UIDS, MAX_UPLOAD_MB (default/max 20)
- */
-const JWK_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
-const HARD_MAX_MB = 20;
-
-const KINDS = {
-  image: { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" },
-  audio: { mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", wav: "audio/wav" },
-  video: { mp4: "video/mp4", webm: "video/webm" },
-  pdf: { pdf: "application/pdf" },
-};
-const MIME_BY_EXT = Object.assign({}, ...Object.values(KINDS));
-
-let cachedKeys = [];
-let keysExpiry = 0;
-const hits = new Map();
-
-class HttpError extends Error {
-  constructor(status, code, message) { super(message || code); this.status = status; this.code = code; }
-}
-
-const list = (v) => String(v || "").split(",").map((x) => x.trim()).filter(Boolean);
-const enc = new TextEncoder();
-async function safeEqual(a, b) {
-  if (!a || !b) return false;
-  const [x, y] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
-  const p = new Uint8Array(x), q = new Uint8Array(y);
-  let d = 0; for (let i = 0; i < p.length; i++) d |= p[i] ^ q[i];
-  return d === 0;
-}
-const b64uBytes = (s) => {
-  const t = s.replace(/-/g, "+").replace(/_/g, "/");
-  return Uint8Array.from(atob(t + "=".repeat((4 - (t.length % 4)) % 4)), (c) => c.charCodeAt(0));
-};
-const b64uJson = (s) => JSON.parse(new TextDecoder().decode(b64uBytes(s)));
-
-async function firebaseKeys() {
-  if (cachedKeys.length && Date.now() < keysExpiry) return cachedKeys;
-  const r = await fetch(JWK_URL);
-  if (!r.ok) throw new HttpError(503, "AUTH_KEYS_UNAVAILABLE", "Login keys unavailable, try again.");
-  cachedKeys = (await r.json()).keys || [];
-  keysExpiry = Date.now() + 300000;
-  return cachedKeys;
-}
-
-async function verifyIdToken(token, projectIds) {
-  const parts = String(token || "").split(".");
-  if (parts.length !== 3) throw new HttpError(401, "LOGIN_REQUIRED", "Login required.");
-  let header, claims;
-  try { header = b64uJson(parts[0]); claims = b64uJson(parts[1]); } catch { throw new HttpError(401, "LOGIN_REQUIRED", "Login required."); }
-  if (header.alg !== "RS256" || !header.kid) throw new HttpError(401, "LOGIN_REQUIRED", "Login required.");
-  let jwk = (await firebaseKeys()).find((k) => k.kid === header.kid);
-  if (!jwk) { cachedKeys = []; keysExpiry = 0; jwk = (await firebaseKeys()).find((k) => k.kid === header.kid); }
-  if (!jwk) throw new HttpError(401, "LOGIN_REQUIRED", "Login required.");
-  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64uBytes(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
-  const now = Math.floor(Date.now() / 1000);
-  if (!ok || !projectIds.includes(claims.aud) || claims.iss !== `https://securetoken.google.com/${claims.aud}` ||
-      !claims.sub || !(claims.exp > now) || claims.iat > now + 60) {
-    throw new HttpError(401, "LOGIN_REQUIRED", "Login expired or invalid.");
-  }
-  return claims;
-}
-
-function sniffOk(ext, b) {
-  const s = (i, t) => [...t].every((c, k) => b[i + k] === c.charCodeAt(0));
-  switch (ext) {
-    case "jpg": case "jpeg": return b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
-    case "png": return b[0] === 0x89 && s(1, "PNG");
-    case "webp": return s(0, "RIFF") && s(8, "WEBP");
-    case "mp3": return s(0, "ID3") || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0);
-    case "m4a": case "mp4": return s(4, "ftyp");
-    case "ogg": return s(0, "OggS");
-    case "wav": return s(0, "RIFF") && s(8, "WAVE");
-    case "webm": return b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3;
-    case "pdf": return s(0, "%PDF");
-    default: return false;
-  }
-}
-
-function safeName(name, ext) {
-  let n = String(name || "").replace(/^.*[\\/]/, "").replace(/[^A-Za-z0-9._-]/g, "_").replace(/^\.+/, "");
-  const dot = n.lastIndexOf(".");
-  const base = (dot > 0 ? n.slice(0, dot) : n).slice(0, 60) || "upload";
-  return `${base}.${ext}`;
-}
-
-function corsFor(request, env) {
-  const origin = request.headers.get("Origin") || "";
-  const norm = (x) => String(x).trim().replace(/\/+$/, "").toLowerCase();
-  const allowed = list(env.ALLOWED_ORIGINS).map(norm);
-  return { origin, allowed: !!origin && allowed.includes(norm(origin)) };
-}
-
-function json(body, status, extra = {}) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", ...extra },
-  });
-}
-
-function rateLimit(id, max) {
-  const now = Date.now(), e = hits.get(id);
-  if (hits.size > 500) for (const [k, v] of hits) if (now > v.reset) hits.delete(k);
-  if (!e || now > e.reset) hits.set(id, { n: 1, reset: now + 60000 });
-  else if (++e.n > max) throw new HttpError(429, "TOO_MANY_REQUESTS", "Too many requests, wait a minute.");
-}
-
-async function authenticate(request, env, allowFirebase) {
-  const h = request.headers;
-  const sec = h.get("x-upload-secret"), key = h.get("x-api-key");
-  if (sec) {
-    if (await safeEqual(sec, env.KaamCash_UPLOAD_SECRET)) return { id: "secret:upload", via: "upload-secret" };
-    throw new HttpError(401, "LOGIN_REQUIRED", "Invalid credentials.");
-  }
-  if (key) {
-    if (await safeEqual(key, env.SEND_API_KEY)) return { id: "secret:send", via: "api-key" };
-    throw new HttpError(401, "LOGIN_REQUIRED", "Invalid credentials.");
-  }
-  if (!allowFirebase) throw new HttpError(401, "LOGIN_REQUIRED", "Login required.");
-  const projects = list(env.FIREBASE_PROJECT_IDS), admins = list(env.ADMIN_UIDS);
-  if (!projects.length || !admins.length) throw new HttpError(503, "CONFIG_REQUIRED", "Upload service is not configured yet.");
-  const a = h.get("authorization") || "";
-  const claims = await verifyIdToken(a.startsWith("Bearer ") ? a.slice(7) : "", projects);
-  if (!admins.includes(claims.sub)) throw new HttpError(403, "NOT_ALLOWED", "This account may not upload.");
-  return { id: "uid:" + claims.sub, via: "firebase", uid: claims.sub };
-}
-
-async function logMeta(env, entry) {
-  if (!env.FIREBASE_DATABASE_URL) return;
-  try {
-    const base = String(env.FIREBASE_DATABASE_URL).replace(/\/+$/, "");
-    const r = await fetch(`${base}/mediaUploads.json${env.FIREBASE_DB_AUTH ? "?auth=" + encodeURIComponent(env.FIREBASE_DB_AUTH) : ""}`, {
-      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(entry),
-    });
-    if (!r.ok) console.warn("metadata log failed, status", r.status);
-  } catch { console.warn("metadata log unreachable"); }
-}
-
-async function handleUpload(request, env, corsHeaders, ctx, allowFirebase = true) {
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) throw new HttpError(503, "CONFIG_REQUIRED", "Upload service is not configured yet.");
-  const who = await authenticate(request, env, allowFirebase);
-  rateLimit(who.id, 30);
-
-  const maxMb = Math.min(HARD_MAX_MB, Number(env.MAX_UPLOAD_MB) || HARD_MAX_MB), maxBytes = maxMb * 1024 * 1024;
-  const declared = Number(request.headers.get("content-length") || 0);
-  if (declared > maxBytes + 1024 * 1024) throw new HttpError(413, "TOO_LARGE", `File is bigger than ${maxMb} MB.`);
-
-  let form;
-  try { form = await request.formData(); } catch { throw new HttpError(400, "BAD_REQUEST", "Send multipart/form-data."); }
-  const file = form.get("file");
-  if (!file || typeof file === "string" || typeof file.arrayBuffer !== "function") throw new HttpError(400, "FILE_REQUIRED", "No file received.");
-  if (file.size === 0) throw new HttpError(400, "EMPTY_FILE", "File is empty.");
-  if (file.size > maxBytes) throw new HttpError(413, "TOO_LARGE", `File is bigger than ${maxMb} MB.`);
-
-  const ext = (String(file.name || "").split(".").pop() || "").toLowerCase();
-  let kind = String(form.get("kind") || "").toLowerCase();
-  if (!kind) kind = Object.keys(KINDS).find((k) => KINDS[k][ext]) || "";
-  if (!KINDS[kind] || !KINDS[kind][ext]) throw new HttpError(415, "TYPE_NOT_ALLOWED", `File type .${ext || "?"} is not allowed for ${kind || "this upload"}.`);
-  const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
-  if (!sniffOk(ext, head)) throw new HttpError(415, "TYPE_MISMATCH", "File content does not match its extension.");
-
-  const name = safeName(file.name, ext), app = String(form.get("app") || "").replace(/[^A-Za-z0-9_ -]/g, "").slice(0, 40);
-  const fd = new FormData();
-  fd.append("chat_id", env.TELEGRAM_CHAT_ID);
-  fd.append("disable_notification", "true");
-  fd.append("caption", `${kind} | ${app || "-"} | ${name}`.slice(0, 200));
-  fd.append("document", new File([file], name, { type: KINDS[kind][ext] }), name);
-
-  let tg, data;
-  try {
-    tg = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendDocument`, { method: "POST", body: fd });
-    data = await tg.json();
-  } catch { throw new HttpError(502, "TELEGRAM_UNREACHABLE", "Telegram did not respond."); }
-  if (!tg.ok || !data.ok) {
-    const wait = data && data.parameters && data.parameters.retry_after;
-    throw new HttpError(wait ? 503 : 502, wait ? "TELEGRAM_BUSY" : "TELEGRAM_REJECTED", wait ? `Telegram busy, retry in ${wait}s.` : "Telegram rejected the file.");
-  }
-  const m = data.result || {};
-  const media = m.document || m.audio || m.video || m.animation;
-  if (!media || !media.file_id) throw new HttpError(502, "TELEGRAM_BAD_RESPONSE", "Telegram gave no file id.");
-
-  const origin = new URL(request.url).origin;
-  const url = `${origin}/f/${media.file_id}/${encodeURIComponent(name)}`;
-  const work = logMeta(env, { url, fileId: media.file_id, name, size: file.size, kind, app: app || null, by: who.via, uid: who.uid || null, at: Date.now() });
-  if (ctx && ctx.waitUntil) ctx.waitUntil(work);
-  return json({
-    ok: true, url, fileId: media.file_id,
-    name, size: file.size, kind, mime: KINDS[kind][ext],
-  }, 200, corsHeaders);
-}
-
-async function handleSend(request, env, cors, ctx) {
-  const ct = request.headers.get("content-type") || "";
-  if (!ct.includes("application/json")) return handleUpload(request, env, cors, ctx, false);
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) throw new HttpError(503, "CONFIG_REQUIRED", "Not configured.");
-  const who = await authenticate(request, env, false);
-  rateLimit(who.id, 30);
-  let body; try { body = await request.json(); } catch { throw new HttpError(400, "BAD_REQUEST", "Invalid JSON."); }
-  const text = String((body && body.text) || "").slice(0, 3500);
-  if (!text) throw new HttpError(400, "TEXT_REQUIRED", "text is required.");
-  let r; try {
-    r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }) });
-  } catch { throw new HttpError(502, "TELEGRAM_UNREACHABLE", "Telegram did not respond."); }
-  if (!r.ok) throw new HttpError(502, "TELEGRAM_REJECTED", "Telegram rejected the message.");
-  return json({ ok: true }, 200, cors);
-}
-
-async function handleFile(request, env, id, name, sniffFromPath) {
-  if (!env.TELEGRAM_BOT_TOKEN) throw new HttpError(503, "CONFIG_REQUIRED", "Not configured.");
-  if (!/^[A-Za-z0-9_-]{20,200}$/.test(id)) throw new HttpError(404, "NOT_FOUND", "Not found.");
-  const ext = (name.split(".").pop() || "").toLowerCase();
-  const meta = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/getFile?file_id=${id}`);
-  const md = await meta.json().catch(() => null);
-  if (!meta.ok || !md || !md.ok || !md.result || !md.result.file_path) throw new HttpError(404, "NOT_FOUND", "File not found.");
-  const pathExt = (md.result.file_path.split(".").pop() || "").toLowerCase();
-  const useExt = sniffFromPath ? (KINDS.image[pathExt] ? pathExt : "") : ext;
-  if (sniffFromPath && !useExt) throw new HttpError(404, "NOT_FOUND", "Not an image.");
-  const headers = {};
-  const range = request.headers.get("range");
-  if (range && /^bytes=\d*-\d*$/.test(range)) headers.range = range;
-  const up = await fetch(`https://api.telegram.org/file/bot${env.TELEGRAM_BOT_TOKEN}/${md.result.file_path}`, { headers });
-  if (!up.ok && up.status !== 206) throw new HttpError(404, "NOT_FOUND", "File not found.");
-  const out = new Headers({
-    "content-type": MIME_BY_EXT[useExt] || "application/octet-stream",
-    "accept-ranges": "bytes",
-    "cache-control": "public, max-age=3600",
-    "x-content-type-options": "nosniff",
-    "access-control-allow-origin": "*",
-    "content-disposition": MIME_BY_EXT[useExt] ? "inline" : "attachment",
-  });
-  for (const k of ["content-length", "content-range"]) if (up.headers.get(k)) out.set(k, up.headers.get(k));
-  return new Response(request.method === "HEAD" ? null : up.body, { status: up.status, headers: out });
-}
-
-export default {
-  async fetch(request, env, ctx) {
-    const { origin, allowed } = corsFor(request, env);
-    const cors = allowed ? { "access-control-allow-origin": origin, vary: "Origin" } : { vary: "Origin" };
-    try {
-      const url = new URL(request.url);
-      if (request.method === "OPTIONS") {
-        return new Response(null, { status: 204, headers: allowed ? { ...cors, "access-control-allow-methods": "POST, GET, OPTIONS", "access-control-allow-headers": "authorization, content-type", "access-control-max-age": "86400" } : cors });
-      }
-      if (request.method === "GET" && (url.pathname === "/health" || url.pathname === "/")) {
-        return json({ ok: true, service: "Mewat Media Upload", configured: !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID), panelAuth: !!(list(env.FIREBASE_PROJECT_IDS).length && list(env.ADMIN_UIDS).length), serverAuth: !!(env.SEND_API_KEY || env.KaamCash_UPLOAD_SECRET), metadataLog: !!env.FIREBASE_DATABASE_URL }, 200, cors);
-      }
-      if (request.method === "POST" && url.pathname === "/upload") {
-        if (origin && !allowed) throw new HttpError(403, "ORIGIN_NOT_ALLOWED", "Origin not allowed.");
-        return await handleUpload(request, env, cors, ctx);
-      }
-      if (request.method === "POST" && url.pathname === "/send") {
-        if (origin && !allowed) throw new HttpError(403, "ORIGIN_NOT_ALLOWED", "Origin not allowed.");
-        return await handleSend(request, env, cors, ctx);
-      }
-      if (request.method === "GET" && url.pathname === "/image") {
-        const id = url.searchParams.get("file_id") || "";
-        return await handleFile(request, env, id, "image.jpg", true);
-      }
-      const m = url.pathname.match(/^\/f\/([A-Za-z0-9_-]+)\/([^/]+)$/);
-      if (m && (request.method === "GET" || request.method === "HEAD")) return await handleFile(request, env, m[1], decodeURIComponent(m[2]));
-      throw new HttpError(404, "NOT_FOUND", "Not found.");
-    } catch (e) {
-      if (e instanceof HttpError) return json({ ok: false, error: e.code, message: e.message }, e.status, cors);
-      console.error("internal error", e && e.message ? String(e.message).slice(0, 200) : "");
-      return json({ ok: false, error: "SERVER_ERROR", message: "Server error." }, 500, cors);
-    }
-  },
-};￼Enter
+// ---------- Mewat Connect posts (direct Firestore, same admin login) ----------
+async function posts(v){
+  if(!mauth.currentUser){if(!PW){const p=h("input",{type:"password",placeholder:"Password dobara daalo"});
+    return v.replaceChildren(h("div",{class:"card"},h("p",{},"Mewat Connect project mein sign in karna hai."),p,h("button",{class:"btn",onclick:()=>{PW=p.value;show()}},"Connect")))}
+    try{await signInWithEmailAndPassword(mauth,auth.currentUser.email,PW)}catch(e){PW="";throw new Error("Mewat Connect login fail ("+(e.code||e.message)+"). Isi email/password ka user is project ke Auth mein hona chahiye.")}}
+  let f="";let all=[];const list=h("div",{});
+  const draw=()=>{const r=all.filter(p=>!f||p.status===f);list.replaceChildren(...(r.length?r.map(p=>{const set=async s=>{try{await updateDoc(doc(mdb,"posts",p.id),{status:s});toast("Post "+s);load()}catch(e){toast(e.code==="permission-denied"?"Permission denied (rules/UID check karo)":e.message,1)}};
+    return h("div",{class:"card"},h("h3",{},p.title||"(no title)"),h("small",{},(p.userName||"Admin")+" · "+p.area+" · "+p.category),h("p",{style:"margin:6px 0;white-space:pre-wrap"},(p.description||"").slice(0,300)),
+      p.imageUrl&&/^https?:\/\//.test(p.imageUrl)?h("a",{href:p.imageUrl,target:"_blank",rel:"noopener",style:"color:var(--g)"},"Image link"):"",h("br"),h("span",{class:"b "+(p.status==="approved"?"ok":p.status==="rejected"?"no":"")},p.status),
+      h("div",{class:"row"},p.status!=="approved"?h("button",{class:"btn s",onclick:()=>set("approved")},"Approve"):"",p.status!=="rejected"?h("button",{class:"btn r s",onclick:()=>set("rejected")},"Reject"):"",
+        h("button",{class:"btn r s",onclick:async()=>{if(!confirm("Delete karna hai?"))return;try{await deleteDoc(doc(mdb,"posts",p.id));toast("Deleted");load()}catch(e){toast(e.message,1)}}},"Delete")))}):[h("div",{class:"card"},"Koi post nahi")]))};
+  async function load(){try{const s=await getDocs(query(collection(mdb,"posts"),where("appId","==","mewat_connect"),limit(100)));
+    all=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0)-(a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0));draw()}
+    catch(e){list.replaceChildren(h("div",{class:"card"},e.code==="permission-denied"?"permission-denied: is user ka UID rules ke admin UID se match karna chahiye.":"Error: "+e.message))}}
+  const chips=h("div",{class:"row"},[["","All"],["pending","Pending"],["approved","Approved"],["rejected","Rejected"]].map(([k,l])=>h("button",{class:"btn s",onclick:()=>{f=k;draw()}},l)),h("button",{class:"btn s",onclick:load},"Refresh"));
+  v.replaceChildren(h("h3",{},"Mewat Connect: Community · Posts"),chips,list);await load()}
+</script></body></html>
