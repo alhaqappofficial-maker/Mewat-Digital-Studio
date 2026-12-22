@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1015">
+<title>Super Admin — KaamCash | Sout Al Haq | Mewat | QALIVO</title>
+<style>
+html{color-scheme:dark}
+body{margin:0;background:#0b1015;color:#e8edf2;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:0}
+.muted{color:#8d9bab}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.boot{padding:48px 20px;text-align:center;color:#8d9bab}
+header{position:sticky;top:0;z-index:20;background:rgba(11,16,21,.94);backdrop-filter:blur(8px);border-bottom:1px solid #243040}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700}
+.logo{width:30px;height:30px;border-radius:8px;background:#2dd4bf;color:#04201c;display:grid;place-items:center;font-weight:800;font-size:15px}
+.sp{flex:1}.who{font-size:12.5px;color:#8d9bab;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto}
+.tab,.sub{white-space:nowrap;text-decoration:none;padding:8px 14px;border-radius:99px;border:1px solid #243040;color:#e8edf2;font-size:14px;background:#131a22;cursor:pointer}
+.tab.on{background:#2dd4bf;color:#04201c;border-color:#2dd4bf;font-weight:700}
+.subs{display:flex;gap:6px;padding:12px 16px 0;overflow-x:auto;flex-wrap:wrap}
+.sub{padding:6px 12px;font-size:12.5px}.sub.on{border-color:#2dd4bf;color:#2dd4bf;font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.card{background:#131a22;border:1px solid #243040;border-radius:12px;padding:14px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.pill{border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;background:#18212b;color:#8d9bab;white-space:nowrap}
+.pill.approved,.pill.on{background:#0e2e1f;color:#47cd89}
+.pill.pending{background:#3a2d0a;color:#fbbf24}
+.pill.rejected,.pill.off{background:#3b1512;color:#f97066}
+button,.btn{font:inherit;font-size:13.5px;border:1px solid #243040;background:#18212b;color:#e8edf2;padding:8px 13px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-block;width:auto;margin:0}
+button:hover{border-color:#2dd4bf}button:disabled{opacity:.5;pointer-events:none}
+.primary{background:#2dd4bf;color:#04201c;border-color:#2dd4bf;font-weight:700}
+.danger{color:#f97066}
+input,select,textarea{font:inherit;font-size:14.5px;width:100%;padding:9px 11px;border:1px solid #243040;border-radius:9px;background:#0e141b;color:#e8edf2;box-sizing:border-box}
+input[type=checkbox]{width:auto}textarea{min-height:80px;resize:vertical}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8d9bab;margin-right:5px}.dot.ok{background:#47cd89}
+textarea.code{font-family:ui-monospace,monospace;font-size:12.5px;min-height:200px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin:0}
+label.f .hint{font-weight:400;color:#8d9bab;font-size:12px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form .full{grid-column:1/-1}
+.thumb{width:52px;height:52px;border-radius:9px;object-fit:cover;background:#18212b;flex:none}
+.empty{text-align:center;color:#8d9bab;padding:30px 12px}.err{color:#f97066}
+pre{background:#0e141b;border:1px solid #243040;border-radius:9px;padding:10px;overflow:auto;font-size:12px;margin:8px 0;white-space:pre-wrap;word-break:break-all}
+dialog{border:1px solid #243040;border-radius:14px;background:#131a22;color:#e8edf2;width:min(680px,94vw);max-height:92vh;padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#sa-toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:260;width:min(440px,92vw)}
+.sa-toast{background:#e8edf2;color:#0b1015;padding:10px 14px;border-radius:10px;font-size:14px;word-break:break-word}.sa-toast.bad{background:#f97066;color:#fff}
+.center{max-width:430px;margin:6vh auto;padding:0 16px}
+@media (max-width:640px){.form{grid-template-columns:1fr}main{padding:12px}.who{max-width:100%;order:3;flex-basis:100%;white-space:normal}}
+</style>
+</head>
+<body>
+<div id="sa-root">
+  <div id="boot" class="boot">Loading…</div>
+  <div id="sa-app" hidden>
+    <header>
+      <div class="top">
+        <div class="brand"><span class="logo">S</span><span>Super Admin</span></div><div class="sp"></div>
+        <span class="who" id="who"></span><button id="signout">Sign out</button>
+      </div>
+      <nav class="tabs" id="tabs"></nav>
+    </header>
+    <nav class="subs" id="subs"></nav>
+    <main id="sa-view"></main>
+  </div>
+  <dialog id="sa-dlg"></dialog>
+  <div id="sa-toasts"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, collection, query, where, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const KCFG = {
+  apiKey: "AIzaSyCgo0HDmonUs-jIOCzd2YH9qYwJVQ_gkEE",
+  authDomain: "kaamcash-15073.firebaseapp.com",
+  databaseURL: "https://kaamcash-15073-default-rtdb.firebaseio.com",
+  projectId: "kaamcash-15073",
+  storageBucket: "kaamcash-15073.firebasestorage.app",
+  messagingSenderId: "217641256131",
+  appId: "1:217641256131:web:d3f5b1566a4d7f986d0e76",
+  measurementId: "G-3XYD29SC9D"
+};
+const API_BASE = "https://kaamcash-api.onrender.com";
+// Mewat Connect posts collection (seen in Firebase console screenshot, 18 Dec 2026).
+const MEWAT_POSTS_COL = 'posts';
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
+const fmt = n => Number(n || 0).toLocaleString('en-IN');
+const errText = e => (e && e.code ? e.code + ': ' : '') + ((e && e.message) || String(e));
+// number from input; falls back only when empty/invalid (0 is kept)
+const num = (v, def) => { const s = String(v ?? '').trim(); if (s === '') return def; const n = Number(s); return Number.isFinite(n) ? n : def; };
+function toast(msg, bad) {
+  const t = document.createElement('div'); t.className = 'sa-toast' + (bad ? ' bad' : ''); t.textContent = msg;
+  $('#sa-toasts').append(t); setTimeout(() => t.remove(), bad ? 8000 : 3200);
+}
+const fail = (e, w) => { console.error(e); toast((w ? w + ': ' : '') + errText(e), true); };
+// wraps an async action: disables the button, shows errors
+async function act(btn, fn) {
+  if (btn) { if (btn.disabled) return; btn.disabled = true; }
+  try { return await fn(); } catch (e) { fail(e); } finally { if (btn) btn.disabled = false; }
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+  toast('Copied');
+}
+function openDlg(html, ready) { const d = $('#sa-dlg'); d.innerHTML = html; if (!d.open) d.showModal(); if (ready) ready(d); }
+const closeDlg = () => { const d = $('#sa-dlg'); if (d.open) d.close(); };
+const fld = (name, label, val, o = {}) => {
+  const base = `name="${name}" ${o.req ? 'required' : ''} ${o.ro ? 'readonly' : ''} ${o.ph ? `placeholder="${esc(o.ph)}"` : ''}`;
+  let inner;
+  if (o.opts) inner = `<select ${base}>${o.opts.map(([v,l]) => `<option value="${esc(v)}" ${v === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  else if (o.area) inner = `<textarea ${base} rows="${o.rows || 4}">${esc(val)}</textarea>`;
+  else inner = `<input ${base} type="${o.type || 'text'}" value="${esc(val)}" autocomplete="off">`;
+  return `<label class="f ${o.full ? 'full' : ''}">${esc(label)}${inner}${o.hint ? `<span class="hint">${esc(o.hint)}</span>` : ''}</label>`;
+};
+const dlgForm = (title, fields, saveLabel = 'Save') => `<form id="df"><h2>${esc(title)}</h2><div class="form">${fields}</div>
+  <div class="row" style="margin-top:14px"><button class="primary" type="submit">${esc(saveLabel)}</button><button type="button" data-close>Cancel</button></div></form>`;
+function toJ(v){ if(v&&typeof v.toMillis==='function')return{__timestamp:new Date(v.toMillis()).toISOString()}; if(Array.isArray(v))return v.map(toJ); if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,toJ(x)])); return v; }
+function fromJ(v){ if(Array.isArray(v))return v.map(fromJ); if(v&&typeof v==='object'){ if(typeof v.__timestamp==='string'&&Object.keys(v).length===1)return Timestamp.fromDate(new Date(v.__timestamp)); return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fromJ(x)])); } return v; }
+
+const P = {
+  kaamcash: { name:'kaamcash', label:'KaamCash', ownerUid:'T9Zn5PudwUZlDoVzVmoIlMTJ6zC2', cfg:{ ...KCFG } },
+  sout: { name:'sout', label:'Sout Al Haq USA', ownerUid:'DX6ND8Z13bPQ0hh9FUU9DWCIcuP2',
+    cfg: { apiKey:"AIzaSyBdWXB1m5x1eEX4o1lqG_x35NDwzjbhr9E", authDomain:"sout-al-haq.firebaseapp.com", databaseURL:"https://sout-al-haq-default-rtdb.firebaseio.com", projectId:"sout-al-haq", storageBucket:"sout-al-haq.firebasestorage.app", messagingSenderId:"284709254950", appId:"1:284709254950:web:e1704ed1f5e714ba5bb3e7" } },
+  mewat: { name:'mewat', label:'Mewat Connect', ownerUid:'khCUfdItxCgpAxQZiy2wu2ryMgG2',
+    cfg: { apiKey:'AIzaSyB6qjtZkTSZNnx2an59FXLq13sCHrYPH8w', authDomain:'mewat-connect-community.firebaseapp.com', projectId:'mewat-connect-community', storageBucket:'mewat-connect-community.firebasestorage.app', messagingSenderId:'46913709556', appId:'1:46913709556:web:e0a57f568276b9104245a1', measurementId:'G-0XNNWZL0Z6' } },
+  qalivo: { name:'qalivo', label:'QALIVO', ownerUid:'',
+    cfg: { apiKey:'AIzaSyDnuSF7f4mYd3YAQ6D08pALsZFzEyGoO2o', authDomain:'qalivo-audio.firebaseapp.com', databaseURL:'https://qalivo-audio-default-rtdb.firebaseio.com', projectId:'qalivo-audio', storageBucket:'qalivo-audio.firebasestorage.app', messagingSenderId:'56097966339', appId:'1:56097966339:web:33e12240c44d7504fa4136', measurementId:'G-MKP893XJ6R' } }
+};
+
+const SOUT_APP_ID = 'sout_al_haq_usa';
+const SUBS = {
+  kaamcash: [['proofs','Proofs'],['recharges','Recharges'],['tasks','Tasks'],['users','Users'],['config','Config'],['ads','Ads Control']],
+  sout: [['banners','Banners'],['duas','Duas'],['azkar','Azkar'],['rabbana','Rabbana'],['durood','Durood'],['hadith','Hadith'],['khutba','Khutba'],['bayaan','Bayaan'],['articles','Articles'],['quran_pdf','Quran PDF'],['ramadan','Ramadan'],['videos','Short Videos'],['affiliates','Shop'],['courses','Courses'],['lessons','Lessons'],['course_access','Course Access'],['nikah','Nikah Queue'],['moderation','Interests/Reports'],['settings','App Settings'],['sout_users','Users']],
+  mewat: [['posts','Posts'],['apps','Apps'],['appFields','App Fields']],
+  qalivo: [['tracks','Tracks'],['categories','Categories'],['config','Config']]
+};
+
+for (const p of Object.values(P)) {
+  try {
+    p.app = initializeApp(p.cfg, p.name);
+    p.auth = getAuth(p.app); p.db = getFirestore(p.app);
+    p.user = null; p.admin = null; p.state = 'loading'; p.fail = null;
+    onAuthStateChanged(p.auth, u => {
+      p.user = u || null; p.admin = null; p.fail = null; p.state = u ? 'checking' : 'signedout';
+      if (u) checkAdmin(p); else renderIfCurrent(p);
+    });
+  } catch (e) { p.state='failed'; p.fail=['Init fail', errText(e)]; }
+}
+const Dp = (p, ...seg) => doc(p.db, ...seg);
+const Cp = (p, ...seg) => collection(p.db, ...seg);
+
+const route = () => {
+  const h = location.hash.replace('#admin', '#/kaamcash');
+  const [, app, sub] = h.split('/');
+  const a = ['kaamcash','sout','mewat','qalivo'].includes(app) ? app : 'kaamcash';
+  const list = SUBS[a];
+  return [a, (list.find(s => s[0] === sub) || list[0])[0]];
+};
+const curProject = () => P[route()[0]];
+const renderIfCurrent = p => { if (curProject() === p) saRender(); else renderHeader(); };
+
+async function checkAdmin(p) {
+  const u = p.user;
+  try {
+    const ref = Dp(p, 'central_admins', u.uid);
+    let s = await withTimeout(getDoc(ref), 15000, `${p.cfg.projectId}: timeout`);
+    // SECURITY NOTE: this first-run bootstrap is only a frontend check. Firestore rules must forbid it for everyone except the owner.
+    if (!s.exists() && p.ownerUid && u.uid === p.ownerUid) {
+      try { await setDoc(ref, { role:'superadmin', active:true, email:u.email||'', createdAt:Date.now() }); s = await getDoc(ref); } catch {}
+    }
+    if (p.user !== u) return;
+    if (!s.exists()) { p.state='failed'; p.fail=['Admin doc missing', `[${p.cfg.projectId}] central_admins/${u.uid}`]; }
+    else if (s.data().active === false) { p.state='failed'; p.fail=['Admin inactive', `${p.cfg.projectId} active=false`]; }
+    else { p.admin = s.data(); p.state='ready'; }
+  } catch (e) { p.state='failed'; p.fail=['Admin check fail', errText(e)]; }
+  renderIfCurrent(p);
+}
+function renderHeader() {
+  const cp = curProject();
+  $('#who').innerHTML = Object.values(P).map(p => `<span><span class="dot ${p.state==='ready'?'ok':''}"></span>${esc(p.label)}: ${esc(p.user ? p.user.email || p.user.uid : 'sign in')}</span>`).join(' &nbsp; ');
+  const so = $('#signout'); so.hidden = !cp.user; so.textContent = 'Sign out · ' + cp.label; so.onclick = () => signOut(cp.auth);
+}
+function sessionView(p) {
+  const v = $('#sa-view');
+  if (p.state === 'loading' || p.state === 'checking') return void (v.innerHTML = `<div class="empty">${esc(p.label)} check…</div>`);
+  if (p.state === 'signedout') {
+    v.innerHTML = `<div class="card center"><h1>${esc(p.label)} — Sign in</h1>
+      <div class="muted" style="font-size:12px">Project: ${esc(p.cfg.projectId)}</div>
+      <p class="err" id="lerr"></p>
+      <label class="f">Email<input name="email" id="lgEmail" type="email" autocomplete="username"></label>
+      <label class="f" style="margin-top:8px">Password<input name="password" id="lgPass" type="password" autocomplete="current-password"></label>
+      <button class="primary" id="lgBtn" style="margin-top:10px;width:100%">Sign in</button></div>`;
+    const doL = async () => {
+      const btn=$('#lgBtn'); btn.disabled=true; $('#lerr').textContent='';
+      try { await signInWithEmailAndPassword(p.auth, $('#lgEmail').value.trim(), $('#lgPass').value); }
+      catch (e) { $('#lerr').textContent = errText(e); btn.disabled=false; }
+    };
+    $('#lgBtn').onclick = doL;
+    $('#lgPass').onkeydown = e => { if (e.key==='Enter') doL(); };
+    return;
+  }
+  const [t,d]=p.fail||['Error',''], uid=p.user?p.user.uid:'-';
+  v.innerHTML = `<div class="card center"><h1 class="err">${esc(t)}</h1><pre>${esc(d)}</pre>
+    <p><b>UID (${esc(p.cfg.projectId)}):</b></p><pre>${esc(uid)}</pre>
+    <div class="row"><button class="primary" id="cp">Copy UID</button><button id="rt">Retry</button><button id="so">Sign out</button></div></div>`;
+  $('#cp').onclick = () => copyText(uid);
+  $('#rt').onclick = () => { p.state='checking'; checkAdmin(p); };
+  $('#so').onclick = () => signOut(p.auth);
+}
+
+async function saRender() {
+  const [app, sub] = route(), p = curProject();
+  renderHeader();
+  const mainTabs = [['kaamcash','KaamCash'],['sout','Sout Al Haq USA'],['mewat','Mewat Connect'],['qalivo','QALIVO']];
+  $('#tabs').innerHTML = mainTabs.map(([k,l]) => `<button class="tab ${k===app?'on':''}" data-go="#/${k}/${SUBS[k][0][0]}">${l}</button>`).join('');
+  $('#tabs').onclick = e => { const b=e.target.closest('[data-go]'); if(b) location.hash=b.dataset.go; };
+  $('#subs').innerHTML = SUBS[app].map(([k,l]) => `<button class="sub ${k===sub?'on':''}" data-go="#/${app}/${k}">${l}</button>`).join('');
+  $('#subs').onclick = e => { const b=e.target.closest('[data-go]'); if(b) location.hash=b.dataset.go; };
+  if (p.state !== 'ready') return sessionView(p);
+  $('#sa-view').innerHTML = '<div class="empty">Loading…</div>';
+  $('#sa-view').onclick = null;
+  try {
+    if (app === 'kaamcash') {
+      if (sub === 'proofs') return await saKCProofs();
+      if (sub === 'recharges') return await saKCRecharges();
+      if (sub === 'tasks') return await saKCTasks();
+      if (sub === 'users') return await saKCUsers();
+      if (sub === 'config') return await saKCConfig();
+      if (sub === 'ads') return await saKCAds();
+    }
+    if (app === 'sout') return await saSout(sub);
+    if (app === 'mewat') {
+      if (sub === 'posts') return saMewatPosts();
+      return await saGeneric(P.mewat, sub === 'apps' ? 'apps' : 'appFields');
+    }
+    if (app === 'qalivo') return await saGeneric(P.qalivo, sub === 'tracks' ? 'qalivo_tracks' : sub === 'categories' ? 'qalivo_categories' : 'qalivo_config');
+  } catch (e) { $('#sa-view').innerHTML = `<div class="card"><h2 class="err">Load fail</h2><pre>${esc(errText(e))}</pre><button id="rl">Retry</button></div>`; $('#rl').onclick = saRender; }
+}
+document.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeDlg(); });
+window.addEventListener('unhandledrejection', e => fail(e.reason));
+
+async function kcApi(name, body={}) {
+  const token = await P.kaamcash.user.getIdToken(true);
+  const res = await fetch(`${API_BASE}/api/${name}`, { method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}, body:JSON.stringify(body) });
+  const data = await res.json().catch(()=>({})); if(!res.ok) throw new Error(data.error||'HTTP_'+res.status); return data;
+}
+
+async function saKCProofs() {
+  const snap = await getDocs(Cp(P.kaamcash,'taskProofs'));
+  const list = snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>(p.status||'pending')==='pending');
+  $('#sa-view').innerHTML = list.length ? list.map(p=>`<article class="card"><div class="row between"><h3>${esc(p.taskId)}</h3><div class="row"><button class="primary" data-pv="${esc(p.id)}">Verify</button><button class="danger" data-pr="${esc(p.id)}">Reject</button></div></div><div class="muted">${esc(p.userId)} | ${esc(p.day)} | ${esc(p.proofText||'')}</div></article>`).join('') : '<div class="empty">कोई pending proof नहीं</div>';
+  $('#sa-view').onclick = e => { const b=e.target.closest('button'); if(!b)return; const id=b.dataset.pv||b.dataset.pr, p=list.find(x=>x.id===id); if(!p)return;
+    act(b, async()=>{ await kcApi('adminVerifyTaskProof',{uid:p.userId,taskId:p.taskId,day:p.day,action:b.dataset.pv?'verified':'rejected'}); toast('Done'); await saKCProofs(); }); };
+}
+async function saKCRecharges() {
+  const snap = await getDocs(Cp(P.kaamcash,'rechargeRequests'));
+  const list = snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>['pending','processing'].includes(String(r.status||'pending').toLowerCase()));
+  $('#sa-view').innerHTML = list.length ? list.map(r=>`<article class="card"><div class="row between"><h3>₹${esc(r.amount)} → ${esc(r.mobileNumber)}</h3><div class="row"><button class="primary" data-rs="${esc(r.id)}">Success</button><button class="danger" data-rr="${esc(r.id)}">Reject</button></div></div><div class="muted">${esc(r.operator)} · ${esc(r.circle)}</div></article>`).join('') : '<div class="empty">कोई pending recharge नहीं</div>';
+  $('#sa-view').onclick = e => { const b=e.target.closest('button'); if(!b)return; const id=b.dataset.rs||b.dataset.rr; if(!id)return;
+    if (b.dataset.rr && !confirm('Refund होगा, पक्का?')) return;
+    if (b.dataset.rs && !confirm('Recharge Success mark करें?')) return;
+    act(b, async()=>{ await kcApi('adminSetRechargeStatus',{requestId:id,status:b.dataset.rs?'success':'rejected'}); toast('Done'); await saKCRecharges(); }); };
+}
+
+// KaamCash tasks: existing Firestore fields kept. Edit/pause/delete added.
+async function saKCTasks() {
+  const snap = await getDocs(Cp(P.kaamcash,'tasks'));
+  const list = snap.docs.map(d=>({id:d.id,...d.data()}));
+  const taskForm = t => [
+    fld('title','Title',t.title||'',{req:true,full:true}),
+    fld('description','Description',t.description||'',{area:true,rows:3,full:true}),
+    fld('instructions','Instructions',t.instructions||'',{area:true,rows:3,full:true}),
+    fld('taskType','Task Type',t.taskType||'simple',{hint:'existing value: simple'}),
+    fld('rewardCoins','Reward Coins',t.rewardCoins??50,{type:'number'}),
+    fld('dailyLimit','Daily Limit',t.dailyLimit??1,{type:'number'}),
+    fld('appName','App Name',t.appName||''),
+    fld('playStoreUrl','Play Store URL',t.playStoreUrl||'',{type:'url'}),
+    `<label class="f"><span><input type="checkbox" name="requiresProof" ${t.requiresProof?'checked':''}> Proof required</span></label>`
+  ].join('');
+  const readTask = f => ({ title:f.title.value.trim(), description:f.description.value.trim(), instructions:f.instructions.value.trim(), taskType:f.taskType.value.trim()||'simple', rewardCoins:num(f.rewardCoins.value,0), dailyLimit:num(f.dailyLimit.value,1), appName:f.appName.value.trim(), playStoreUrl:f.playStoreUrl.value.trim(), requiresProof:f.requiresProof.checked });
+  $('#sa-view').innerHTML = `<div class="bar"><button class="primary" id="ktNew">+ Add Task</button><span class="muted">${list.length} tasks</span></div>` + (list.length ? list.map(t=>`<article class="card"><div class="row between"><h3>${esc(t.title)} <span class="pill ${t.status==='active'?'on':'off'}">${esc(t.status)}</span></h3><div class="row"><button data-te="${esc(t.id)}">Edit</button><button data-tp="${esc(t.id)}">${t.status==='active'?'Pause':'Resume'}</button><button class="danger" data-td="${esc(t.id)}">Delete</button></div></div><div class="muted">Reward: ${fmt(t.rewardCoins)} · Daily limit: ${esc(t.dailyLimit??'-')} · Proof: ${t.requiresProof?'Yes':'No'}</div></article>`).join('') : '<div class="empty">कोई task नहीं</div>');
+  $('#ktNew').onclick = () => openDlg(dlgForm('नया Task', taskForm({})), dlg => {
+    $('#df',dlg).onsubmit = e => { e.preventDefault(); const f=e.target.elements;
+      if (!f.title.value.trim()) return toast('Title ज़रूरी है', true);
+      act(e.submitter, async()=>{ await addDoc(Cp(P.kaamcash,'tasks'),{...readTask(f),status:'active',createdAt:serverTimestamp()}); closeDlg(); toast('Added'); await saKCTasks(); }); };
+  });
+  $('#sa-view').onclick = e => { const b=e.target.closest('button'); if(!b||b.id==='ktNew')return;
+    const id=b.dataset.te||b.dataset.tp||b.dataset.td, t=list.find(x=>x.id===id); if(!t)return;
+    if (b.dataset.te) return openDlg(dlgForm('Edit Task', taskForm(t)), dlg => {
+      $('#df',dlg).onsubmit = ev => { ev.preventDefault(); const f=ev.target.elements;
+        if (!f.title.value.trim()) return toast('Title ज़रूरी है', true);
+        act(ev.submitter, async()=>{ await updateDoc(Dp(P.kaamcash,'tasks',id),{...readTask(f),updatedAt:serverTimestamp()}); closeDlg(); toast('Updated'); await saKCTasks(); }); };
+    });
+    if (b.dataset.tp) return act(b, async()=>{ await updateDoc(Dp(P.kaamcash,'tasks',id),{status:t.status==='active'?'paused':'active',updatedAt:serverTimestamp()}); await saKCTasks(); });
+    if (b.dataset.td && confirm('Task delete करें?')) return act(b, async()=>{ await deleteDoc(Dp(P.kaamcash,'tasks',id)); toast('Deleted'); await saKCTasks(); });
+  };
+}
+async function saKCUsers() {
+  const snap = await getDocs(Cp(P.kaamcash,'users'));
+  const list = snap.docs.map(d=>({uid:d.id,...d.data()}));
+  $('#sa-view').innerHTML = list.length ? list.map(u=>`<article class="card"><div class="row between"><h3>${esc(u.name||'User')}</h3><span class="muted">${esc(u.email||'')}</span></div><div class="muted">Coins: ${fmt(u.coins)} | ${esc(u.status||'—')}</div><div class="row" style="margin-top:6px"><button class="danger" data-ru="${esc(u.uid)}">Reset Device</button></div></article>`).join('') : '<div class="empty">कोई user नहीं</div>';
+  $('#sa-view').onclick = e => { const b=e.target.closest('[data-ru]'); if(!b)return; if(!confirm('Reset?'))return;
+    act(b, async()=>{ await kcApi('adminResetDevice',{uid:b.dataset.ru}); toast('Done'); }); };
+}
+async function saKCConfig() {
+  const s = await getDoc(Dp(P.kaamcash,'adminConfig','general')), c = s.exists()?s.data():{};
+  $('#sa-view').innerHTML = `<div class="card"><h3>KaamCash Config</h3><label class="f"><span><input type="checkbox" id="kMaint" ${c.maintenanceMode?'checked':''}> Maintenance</span></label><label class="f">Coins per Rupee<input id="kRate" type="number" value="${c.coinsPerRupee??2}"></label><label class="f">Referral Bonus<input id="kRef" type="number" value="${c.referralBonus??50}"></label><button id="kSave" class="primary" style="margin-top:8px">Save</button></div><pre>${esc(JSON.stringify(toJ(c),null,2))}</pre>`;
+  $('#kSave').onclick = e => act(e.currentTarget, async()=>{ const m=$('#kMaint').checked; await setDoc(Dp(P.kaamcash,'adminConfig','general'),{maintenanceMode:m,appStatus:m?'maintenance':'active',coinsPerRupee:num($('#kRate').value,2),referralBonus:num($('#kRef').value,50),updatedAt:serverTimestamp()},{merge:true}); toast('Saved'); await saKCConfig(); });
+}
+
+const ADS_DEFAULT = { enabled:false, testMode:true, banner:{enabled:false,adUnitId:'',position:'bottom',refreshSeconds:60,screens:{home:true,tasks:true,recharge:false,profile:false}}, interstitial:{enabled:false,adUnitId:'',showAfterActions:3,cooldownSeconds:120}, rewarded:{enabled:false,adUnitId:'',rewardCoins:10}, screenRules:{home:{banner:true,native:false,interstitial:false},tasks:{banner:true,native:false,interstitial:true},recharge:{banner:false,native:false,interstitial:false},profile:{banner:false,native:false,interstitial:false}} };
+const SCREEN_LABELS = { home:'🏠 Home', tasks:'🎯 Tasks', recharge:'📱 Recharge', profile:'👤 Profile' };
+async function saKCAds() {
+  const s = await getDoc(Dp(P.kaamcash,'adminConfig','ads_config'));
+  const c = { ...ADS_DEFAULT, ...(s.exists()?s.data():{}) };
+  // one source of truth for banner-per-screen: screenRules (banner.screens is derived on save)
+  $('#sa-view').innerHTML = `<div class="card"><div class="row between"><h3>📢 AdMob Control</h3><span class="pill ${c.enabled?'on':'off'}">${c.enabled?'GLOBAL ON':'GLOBAL OFF'}</span></div>
+    <label class="f"><span><input type="checkbox" id="adGlobal" ${c.enabled?'checked':''}> <b>Master Switch</b></span></label>
+    <label class="f"><span><input type="checkbox" id="adTest" ${c.testMode?'checked':''}> Test Mode</span></label></div>
+    <div class="card"><h3>🟦 Banner</h3><label class="f"><span><input type="checkbox" id="adBannerEn" ${c.banner?.enabled?'checked':''}> Banner Enabled</span></label><label class="f">Ad Unit ID<input id="adBannerId" value="${esc(c.banner?.adUnitId||'')}"></label></div>
+    <div class="card"><h3>🟨 Interstitial</h3><label class="f"><span><input type="checkbox" id="adInterEn" ${c.interstitial?.enabled?'checked':''}> Enabled</span></label><label class="f">Ad Unit ID<input id="adInterId" value="${esc(c.interstitial?.adUnitId||'')}"></label></div>
+    <div class="card"><h3>🎯 Per-Screen Rules</h3><table style="width:100%;font-size:13px"><thead><tr><th>Screen</th><th>Banner</th><th>Interstitial</th></tr></thead><tbody>${Object.entries(SCREEN_LABELS).map(([k,l])=>`<tr><td>${l}</td>
+    <td style="text-align:center"><input type="checkbox" data-sr="${k}" data-t="banner" ${c.screenRules?.[k]?.banner?'checked':''}></td>
+    <td style="text-align:center"><input type="checkbox" data-sr="${k}" data-t="interstitial" ${c.screenRules?.[k]?.interstitial?'checked':''}></td></tr>`).join('')}</tbody></table></div>
+    <button id="adSave" class="primary">💾 Save Ads Config</button>`;
+  $('#adSave').onclick = e => act(e.currentTarget, async()=>{
+    const rules = {}; document.querySelectorAll('[data-sr]').forEach(el=>{ rules[el.dataset.sr]={...(c.screenRules?.[el.dataset.sr]||{}),...(rules[el.dataset.sr]||{})}; rules[el.dataset.sr][el.dataset.t]=el.checked; });
+    const screens = {}; for (const k of Object.keys(SCREEN_LABELS)) screens[k] = !!rules[k]?.banner;
+    await setDoc(Dp(P.kaamcash,'adminConfig','ads_config'), {
+      enabled:$('#adGlobal').checked, testMode:$('#adTest').checked,
+      banner:{...(c.banner||{}), enabled:$('#adBannerEn').checked, adUnitId:$('#adBannerId').value.trim(), screens},
+      interstitial:{...(c.interstitial||{}), enabled:$('#adInterEn').checked, adUnitId:$('#adInterId').value.trim()},
+      screenRules:rules, updatedAt:serverTimestamp()
+    }, { merge:true });
+    toast('✅ Ads saved'); await saKCAds();
+  });
+}
+
+const SOUT_SCHEMA = {
+  banners:{col:'sout_banners',label:'Banners',fields:[{k:'title',t:'text'},{k:'imageUrl',t:'url'},{k:'linkUrl',t:'url'},{k:'placement',t:'text',def:'home'}]},
+  duas:{col:'sout_duas',label:'Duas',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'},{k:'translations.ur',t:'textarea'},{k:'translations.hi',t:'textarea'},{k:'audioUrl',t:'url'},{k:'category',t:'text'}]},
+  azkar:{col:'sout_azkar',label:'Azkar',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'},{k:'audioUrl',t:'url'}]},
+  rabbana:{col:'sout_rabbana',label:'Rabbana',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'}]},
+  durood:{col:'sout_durood',label:'Durood',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'}]},
+  hadith:{col:'sout_hadith',label:'Hadith',fields:[{k:'title',t:'text'},{k:'arabic',t:'textarea'},{k:'translations.en',t:'textarea'}]},
+  khutba:{col:'sout_khutba',label:'Khutba',fields:[{k:'title',t:'text'},{k:'description',t:'textarea'},{k:'audioUrl',t:'url'},{k:'pdfUrl',t:'url'}]},
+  bayaan:{col:'sout_bayaan',label:'Bayaan',fields:[{k:'title',t:'text'},{k:'description',t:'textarea'},{k:'audioUrl',t:'url'}]},
+  articles:{col:'sout_articles',label:'Articles',fields:[{k:'title',t:'text'},{k:'content',t:'textarea'},{k:'imageUrl',t:'url'}]},
+  quran_pdf:{col:'sout_quran_pdf',label:'Quran PDF',fields:[{k:'title',t:'text'},{k:'pdfUrl',t:'url'},{k:'lines',t:'number',def:15}]},
+  ramadan:{col:'sout_ramadan',label:'Ramadan',fields:[{k:'title',t:'text'},{k:'content',t:'textarea'}]},
+  videos:{col:'sout_videos',label:'Short Videos',fields:[{k:'title',t:'text'},{k:'youtubeId',t:'text'},{k:'thumbnailUrl',t:'url'},{k:'isShort',t:'bool',def:true}]},
+  affiliates:{col:'sout_affiliates',label:'Shop',fields:[{k:'title',t:'text'},{k:'price',t:'number'},{k:'imageUrl',t:'url'},{k:'linkUrl',t:'url'}]},
+  courses:{col:'sout_courses',label:'Courses',fields:[{k:'title',t:'text'},{k:'price',t:'number'},{k:'isFree',t:'bool'}]},
+  lessons:{col:'sout_lessons',label:'Lessons',fields:[{k:'courseId',t:'text'},{k:'title',t:'text'},{k:'youtubeId',t:'text'}]},
+  course_access:{col:'sout_course_access',label:'Course Access',special:'course'},
+  nikah:{col:'sout_nikah_profiles',label:'Nikah Queue',special:'nikah'},
+  moderation:{col:'sout_reports',label:'Moderation',fields:[],readonly:true,noAdd:true,fixedFieldsNote:true},
+  settings:{col:'sout_app_settings',label:'App Settings',fields:[{k:'defaultReciter',t:'text'}],fixedDoc:'main'},
+  sout_users:{col:'sout_users',label:'Users',readonly:true,noAdd:true,noToggle:true,noDelete:true,fields:[{k:'name',t:'text'},{k:'email',t:'text'}]}
+};
+function soutFieldHtml(f, d) {
+  const val = f.k.split('.').reduce((o,k)=>o?.[k], d) ?? f.def ?? '';
+  if (f.t === 'bool') return `<label class="f"><span><input type="checkbox" name="${esc(f.k)}" ${val ? 'checked' : ''}> ${esc(f.k)}</span></label>`;
+  if (f.t === 'textarea') return fld(f.k, f.k, val, { area:true, rows:3, full:true });
+  if (f.t === 'number') return fld(f.k, f.k, val, { type:'number' });
+  if (f.t === 'url') return `<label class="f">${esc(f.k)}<input name="${esc(f.k)}" type="url" value="${esc(val)}"></label>`;
+  return fld(f.k, f.k, val, {});
+}
+function readFieldValue(f, el) { return f.t==='bool' ? el.checked : (f.t==='number' ? num(el.value,0) : el.value.trim()); }
+// new doc: nested objects. edit: flat dotted paths so updateDoc changes ONLY those keys (other languages are preserved)
+function collectNew(schema, form) {
+  const data = {};
+  for (const f of schema.fields) { const el=form.elements[f.k]; if(!el)continue; const v=readFieldValue(f,el);
+    if (f.k.includes('.')) { const [a,b]=f.k.split('.'); data[a]={...(data[a]||{}),[b]:v}; } else data[f.k]=v; }
+  return data;
+}
+function collectEdit(schema, form) {
+  const data = {};
+  for (const f of schema.fields) { const el=form.elements[f.k]; if(!el)continue; data[f.k]=readFieldValue(f,el); }
+  return data;
+}
+async function saSout(sub) {
+  const schema = SOUT_SCHEMA[sub];
+  if (schema.special === 'nikah') {
+    const snap = await getDocs(Cp(P.sout,'sout_nikah_profiles'));
+    const pending = snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.status==='pending' || (p.isActive===false && p.status!=='rejected' && p.status!=='approved'));
+    $('#sa-view').innerHTML = pending.length ? pending.map(p=>`<article class="card"><h3>${esc(p.name||p.id)}</h3><div class="muted">${esc(p.gender||'')} ${esc(p.age||'')} ${esc(p.location||'')}</div><div class="row" style="margin-top:8px"><button class="primary" data-na="${esc(p.id)}">Approve</button><button class="danger" data-nr="${esc(p.id)}">Reject</button></div></article>`).join('') : '<div class="empty">कोई pending नहीं</div>';
+    $('#sa-view').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; const id=b.dataset.na||b.dataset.nr; if(!id)return;
+      act(b, async()=>{ await updateDoc(Dp(P.sout,'sout_nikah_profiles',id),{isActive:!!b.dataset.na,status:b.dataset.na?'approved':'rejected',appId:SOUT_APP_ID}); toast('Done'); await saSout('nikah'); }); };
+    return;
+  }
+  if (schema.special === 'course') {
+    $('#sa-view').innerHTML = `<div class="card"><h3>🔓 Course Unlock</h3><input id="cuEmail" placeholder="User Email"><input id="cuCourseId" placeholder="Course ID" style="margin-top:6px"><button id="cuBtn" class="primary" style="margin-top:8px">Unlock</button></div>`;
+    $('#cuBtn').onclick = e => act(e.currentTarget, async()=>{ const snap=await getDocs(query(Cp(P.sout,'sout_users'),where('email','==',$('#cuEmail').value.trim().toLowerCase()))); if(snap.empty)return toast('User नहीं मिला',true); const cid=$('#cuCourseId').value.trim(); if(!cid)return toast('Course ID ज़रूरी है',true); const uid=snap.docs[0].id; await setDoc(Dp(P.sout,'sout_course_access',`${uid}_${cid}`),{uid,courseId:cid,appId:SOUT_APP_ID,isActive:true,updatedAt:serverTimestamp()},{merge:true}); toast('✅ Unlocked'); });
+    return;
+  }
+  const snap = await getDocs(Cp(P.sout, schema.col));
+  const docs = snap.docs.map(d=>({id:d.id,...d.data()}));
+  const canEdit = !schema.readonly && schema.fields.length > 0;
+  $('#sa-view').innerHTML = `<div class="bar">${schema.noAdd?'':`<button class="primary" id="saAdd">+ Add ${esc(schema.label)}</button>`}<span class="muted">${docs.length} docs</span></div>` + (docs.length ? docs.map(d=>`<article class="card"><div class="row between"><h3>${esc(d.title||d.name||d.email||d.id)} ${schema.noToggle?'':`<span class="pill ${d.isActive!==false?'on':'off'}">${d.isActive!==false?'Active':'Inactive'}</span>`}</h3><div class="row">${canEdit?`<button data-se="${esc(d.id)}">Edit</button>`:''}${schema.noToggle?'':`<button data-st="${esc(d.id)}">${d.isActive!==false?'Off':'On'}</button>`}${schema.noDelete?'':`<button class="danger" data-sd="${esc(d.id)}">Delete</button>`}</div></div><div class="muted mono">${esc(d.appId||'')}</div>${schema.fixedFieldsNote?`<pre>${esc(JSON.stringify(toJ(d),null,1).slice(0,400))}</pre>`:''}</article>`).join('') : '<div class="empty">कोई document नहीं</div>');
+  const add = $('#saAdd');
+  if (add) add.onclick = () => {
+    if (!schema.fields.length) return toast('इस tab में Add उपलब्ध नहीं', true);
+    openDlg(dlgForm('New ' + schema.label, schema.fields.map(f=>soutFieldHtml(f,{})).join('')), (dlg)=>{
+      $('#df',dlg).onsubmit = e => { e.preventDefault();
+        act(e.submitter, async()=>{ const data = { appId:SOUT_APP_ID, isActive:true, updatedAt:serverTimestamp(), ...collectNew(schema, e.target) };
+          if (schema.fixedDoc) await setDoc(Dp(P.sout,schema.col,schema.fixedDoc),{...data,createdAt:serverTimestamp()},{merge:true});
+          else await addDoc(Cp(P.sout,schema.col),{...data,createdAt:serverTimestamp()});
+          closeDlg(); toast('Saved'); await saSout(sub); }); };
+    });
+  };
+  $('#sa-view').onclick = e=>{
+    const b=e.target.closest('button'); if(!b||b.id==='saAdd')return;
+    const id=b.dataset.se||b.dataset.st||b.dataset.sd; const d=docs.find(x=>x.id===id); if(!d)return;
+    if(b.dataset.se) return openDlg(dlgForm('Edit ' + d.id, schema.fields.map(f=>soutFieldHtml(f,d)).join('')), (dlg)=>{ $('#df',dlg).onsubmit = ev=>{ ev.preventDefault();
+      act(ev.submitter, async()=>{ await updateDoc(Dp(P.sout,schema.col,d.id),{appId:SOUT_APP_ID,updatedAt:serverTimestamp(),...collectEdit(schema, ev.target)}); closeDlg(); toast('Updated'); await saSout(sub); }); }; });
+    if(b.dataset.st) return act(b, async()=>{ await updateDoc(Dp(P.sout,schema.col,id),{isActive:!(d.isActive!==false),appId:SOUT_APP_ID,updatedAt:serverTimestamp()}); await saSout(sub); });
+    if(b.dataset.sd && confirm('Delete?')) return act(b, async()=>{ await deleteDoc(Dp(P.sout,schema.col,id)); toast('Deleted'); await saSout(sub); });
+  };
+}
+function saMewatPosts() {
+  if (MEWAT_POSTS_COL) return saGeneric(P.mewat, MEWAT_POSTS_COL);
+  $('#sa-view').innerHTML = `<div class="card"><h3>Posts</h3><p class="muted">CONFIGURATION REQUIRED: posts collection name not set.</p></div>`;
+}
+async function saGeneric(p, colName) {
+  const snap = await getDocs(Cp(p, colName));
+  const docs = snap.docs.map(d=>({id:d.id,...d.data()}));
+  $('#sa-view').innerHTML = `<div class="bar"><button class="primary" id="gAdd">+ Add</button><span class="muted">${docs.length} docs</span></div>` + docs.map(d=>`<article class="card"><div class="row between"><h3 class="mono">${esc(d.title||d.id)}</h3><button class="danger" data-gd="${esc(d.id)}">Delete</button></div><pre>${esc(JSON.stringify(toJ(d),null,1).slice(0,200))}</pre></article>`).join('');
+  $('#gAdd').onclick = ()=>{ openDlg(dlgForm('New Document', `<label class="f full">JSON<textarea class="code" name="json">{\n  \n}</textarea></label>`), (dlg)=>{ $('#df',dlg).onsubmit=e=>{ e.preventDefault();
+    act(e.submitter, async()=>{ let raw; try { raw=JSON.parse(e.target.json.value||'{}'); } catch { return toast('JSON galat hai', true); } await addDoc(Cp(p,colName),fromJ(raw)); closeDlg(); toast('Added'); await saRender(); }); }; }); };
+  $('#sa-view').onclick = e=>{ const b=e.target.closest('[data-gd]'); if(!b)return; if(confirm('Delete?')) act(b, async()=>{ await deleteDoc(Dp(p,colName,b.dataset.gd)); await saRender(); }); };
+}
+
+window.addEventListener('hashchange', saRender);
+$('#boot').hidden = true;
+$('#sa-app').hidden = false;
+if (!location.hash.startsWith('#/')) location.hash = '#/kaamcash/ads';
+saRender();
+</script>
+</body>
+</html>
